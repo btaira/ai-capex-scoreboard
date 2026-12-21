@@ -176,6 +176,9 @@ a{color:var(--accent)}
 @media print{.dials input[type=range]{display:none}.presets{display:none}}
 .illus{display:block;width:100%;max-width:720px;margin:22px auto;color:var(--ink)}
 .illus.hero{margin:18px 0 6px;max-width:100%}
+.illus-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+@media(max-width:600px){.illus-scroll .illus{min-width:550px;margin:12px 0}}
+@media print{.illus-scroll{overflow:visible;break-inside:avoid}.illus-scroll .illus{min-width:0}}
 .rule-hand{display:block;width:100%;max-width:300px;margin:34px auto 30px;opacity:.4;color:var(--ink)}
 @media print{.illus{break-inside:avoid}}
 .verbar{display:flex;align-items:center;gap:0;flex-wrap:wrap;border:2.5px solid var(--ink);
@@ -202,6 +205,33 @@ a{color:var(--accent)}
 }
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Model-only graphics: the existing model supplies every value. */
+.model-visual{margin:20px 0 0;padding:16px;border:1.5px solid var(--rule);border-radius:14px;background:var(--paper)}
+.model-visual h4{margin:0 0 6px}
+.model-visual .cap{margin:5px 0 12px}
+.model-visual .scroll{padding:3px 1px}
+.model-visual svg{width:100%;min-width:620px;max-width:none;overflow:visible}
+.model-visual .axis{font:12px var(--font-body);fill:var(--ink-soft)}
+.model-visual .axis-label{font:700 12px var(--font-body);fill:var(--ink-soft)}
+.model-visual .model-key{display:flex;flex-wrap:wrap;gap:5px 16px;margin:4px 0 10px;font-size:13px;color:var(--ink)}
+.model-key span{display:inline-flex;align-items:center;gap:6px}
+.model-key i{display:inline-block;width:25px;height:0;border-top:3px solid var(--ink);flex:none}
+.model-key .k-disc{border-top-color:var(--accent);border-top-style:dashed}
+.model-key .k-net,.model-key .k-repl{height:12px;width:12px;border:1px solid var(--ink);background:var(--good)}
+.model-key .k-repl{background:var(--warn)}
+.model-key .k-first,.model-key .k-sustained{height:10px;width:10px;border:2px solid var(--ink);background:var(--paper);border-radius:50%}
+.model-key .k-sustained{border-radius:0;transform:rotate(45deg);border-color:var(--accent)}
+#model-heat{width:100%;min-width:540px;border-collapse:separate;border-spacing:4px;font-size:13px}
+#model-heat th,#model-heat td{padding:6px 5px;text-align:center;white-space:nowrap;border:0;text-transform:none;letter-spacing:0;font-weight:700}
+#model-heat th[scope=row]{text-align:right;padding-right:8px}
+#model-heat td{border:1.5px solid var(--rule);border-radius:6px;color:var(--ink)}
+#model-heat td.current{outline:2.5px solid var(--accent);outline-offset:1px}
+#model-heat .base-hint{font-size:10px;display:block;color:var(--ink-soft);font-weight:400}
+.model-heat-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin-bottom:8px}
+.model-heat-key .heat-gradient{width:100px;height:10px;border:1px solid var(--rule);border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--warn) 36%,var(--card)),var(--card),color-mix(in srgb,var(--good) 36%,var(--card)))}
+@media(max-width:560px){.model-visual{padding:12px}.model-visual .model-key{font-size:12px;gap:6px 12px}}
+@media print{.model-visual{break-inside:avoid}.model-visual svg,#model-heat{min-width:0}.model-visual .scroll{overflow:visible}#model-heat{font-size:10px;border-spacing:2px}#model-heat th,#model-heat td{padding:3px}}
 </style>
 </head>
 <body>
@@ -209,7 +239,7 @@ a{color:var(--accent)}
 
 <header>
   <div class="verbar">
-    <span class="vb-ver">v10.4</span>
+    <span class="vb-ver">v10.5</span>
     <span class="vb-date">Updated 20 December 2026</span>
     <span class="vb-stale">Prices 11&ndash;14 Dec</span>
     <span class="vb-fresh">Next major refresh: Q4 earnings, late January 2027</span>
@@ -218,59 +248,81 @@ a{color:var(--accent)}
   <h1>Who is paying for<br>the AI build-out?</h1>
   <p class="lede">Six companies will spend roughly <strong>$875&ndash;925 billion</strong> on capex this year, up about 75% on 2025. Five of the six have stopped generating free cash flow. Three of them could pay for it out of pocket and are borrowing anyway &mdash; and between them they use <strong>five different methods</strong> to keep the borrowing off their balance sheets.</p>
 
-<svg class="illus hero" viewBox="0 0 700 250" role="img" aria-label="Hand-drawn illustration of a data centre campus: a substation and power lines on the left feed rows of server halls, with cooling towers above and a stream of tokens and dollars rising from the roof.">
-  <title>The build-out, drawn</title>
-  <desc>A substation with pylons feeds power into three long server halls. Cooling units sit on the roofs. Above the campus a scatter of small symbols represents tokens going out and dollars coming back.</desc>
-  <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 196 L46 118 L64 196 M34 170 L58 170 M38 150 L54 150 M46 118 L46 104"/>
-    <path d="M30 104 L62 104 M34 96 L58 96"/>
-    <path d="M62 104 C 110 96, 150 110, 196 104"/>
-    <path d="M62 112 C 112 106, 152 120, 196 112"/>
-    <path d="M196 196 L214 118 L232 196 M202 170 L226 170 M206 150 L222 150 M214 118 L214 104"/>
-    <path d="M198 104 L230 104 M202 96 L226 96"/>
-    <path d="M232 106 C 268 102, 290 112, 318 110"/>
-  </g>
-  <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-    <rect x="318" y="150" width="112" height="48" rx="7" fill="var(--meta)" fill-opacity=".16"/>
-    <rect x="440" y="140" width="112" height="58" rx="7" fill="var(--msft)" fill-opacity=".18"/>
-    <rect x="562" y="156" width="104" height="42" rx="7" fill="var(--amzn)" fill-opacity=".18"/>
-  </g>
-  <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
-    <path d="M334 162 L334 188 M350 162 L350 188 M366 162 L366 188 M382 162 L382 188 M398 162 L398 188 M414 162 L414 188"/>
-    <path d="M456 152 L456 188 M472 152 L472 188 M488 152 L488 188 M504 152 L504 188 M520 152 L520 188 M536 152 L536 188"/>
-    <path d="M578 168 L578 188 M594 168 L594 188 M610 168 L610 188 M626 168 L626 188 M642 168 L642 188"/>
-  </g>
-  <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
-    <path d="M340 150 L340 138 Q340 130 348 130 Q356 130 356 138 L356 150"/>
-    <path d="M396 150 L396 138 Q396 130 404 130 Q412 130 412 138 L412 150"/>
-    <path d="M466 140 L466 126 Q466 118 474 118 Q482 118 482 126 L482 140"/>
-    <path d="M522 140 L522 126 Q522 118 530 118 Q538 118 538 126 L538 140"/>
-    <path d="M596 156 L596 144 Q596 136 604 136 Q612 136 612 144 L612 156"/>
-  </g>
-  <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4">
-    <path d="M348 126 q-7 -9 0 -17 q7 -8 0 -16"/>
-    <path d="M404 116 q-7 -9 0 -17 q7 -8 0 -16"/>
-    <path d="M474 104 q-7 -9 0 -17 q7 -8 0 -16"/>
-    <path d="M530 104 q-7 -9 0 -17 q7 -8 0 -16"/>
-    <path d="M604 122 q-7 -9 0 -17 q7 -8 0 -16"/>
-  </g>
-  <g font-family="var(--font-hand)" font-size="25" fill="currentColor" opacity=".8">
-    <text x="330" y="62">tokens out</text>
-    <text x="556" y="48">$ back?</text>
-  </g>
-  <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
-    <path d="M430 66 q24 -10 48 0"/>
-    <path d="M470 60 l10 6 -10 6"/>
-    <path d="M548 66 q-26 -14 -52 -2"/>
-    <path d="M506 58 l-10 6 10 7"/>
-  </g>
-  <path d="M18 198 L682 198" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".55">
-    <text x="18" y="220">POWER IN</text>
-    <text x="326" y="220">~$50B PER GIGAWATT</text>
-    <text x="596" y="220">RETURNS?</text>
+<div class="illus-scroll" tabindex="0" role="region" aria-label="Inside an AI infrastructure build-out (scroll horizontally on small screens)">
+<svg class="illus hero" viewBox="0 0 700 338" role="img" aria-label="Inside an AI infrastructure build-out. Conceptual campus: the power grid supplies a substation and power distribution equipment, which energize server racks. A cooling plant carries heat out and fiber networking connects compute to customers. Capital is spent upfront and revenue must eventually recover it.">
+  <title>Inside an AI infrastructure build-out</title>
+  <desc>Conceptual campus: the power grid supplies a substation and power distribution equipment, which energize server racks. A cooling plant carries heat out and fiber networking connects compute to customers. Capital is spent upfront and revenue must eventually recover it.</desc>
+  <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="8" width="684" height="288" rx="20" fill="var(--card)" stroke="var(--rule)" stroke-width="2"/>
+    <!-- site plan and power feed -->
+    <path d="M24 224 L205 286 512 245 675 183 469 119 Z" fill="var(--rule)" opacity=".45"/>
+    <g stroke="currentColor" stroke-width="2.6" fill="none">
+      <path d="M23 147 L39 65 L57 147 M31 122 H51 M34 100 H48 M39 65 V51 M23 62 H55 M26 54 H52"/>
+      <path d="M55 62 Q78 64 94 84 M55 70 Q78 73 94 92"/>
+      <rect x="95" y="90" width="91" height="72" rx="6" fill="var(--card)"/>
+      <rect x="102" y="103" width="23" height="39" rx="4" fill="var(--rule)"/>
+      <rect x="150" y="103" width="23" height="39" rx="4" fill="var(--rule)"/>
+      <path d="M114 103 V93 M162 103 V93 M128 110 H146 M128 119 H146 M128 128 H146"/>
+      <path d="M186 126 H211" stroke="var(--accent)" stroke-width="5"/>
+    </g>
+    <text x="38" y="177" font-size="17" text-anchor="middle" font-weight="700">Grid</text>
+    <text x="141" y="184" font-size="16" text-anchor="middle" font-weight="700">Substation</text>
+    <!-- cutaway computing hall -->
+    <path d="M211 82 L382 28 541 82 370 138 Z" fill="var(--rule)" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M211 82 L370 138 370 253 211 197 Z" fill="var(--note-bg)" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M370 138 L541 82 541 197 370 253 Z" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M226 94 L370 144 524 94" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="7 6"/>
+    <path d="M386 232 L523 187" stroke="var(--rule)" stroke-width="3"/>
+    <!-- power equipment -->
+    <g transform="translate(231 114)" stroke="currentColor" stroke-width="2" fill="var(--card)">
+      <path d="M0 0 L34 12 V65 L0 53 Z"/><path d="M34 12 L45 8 V61 L34 65 Z" fill="var(--rule)"/>
+      <path d="M7 18 L26 25 M7 29 L26 36 M7 40 L26 47" fill="none"/>
+    </g>
+    <text x="256" y="208" font-size="15" font-weight="700" text-anchor="middle">Power</text>
+    <!-- rack interior; each row perspective and small drive lights -->
+    <g stroke="currentColor" stroke-width="2">
+      <path d="M385 154 L421 142 V211 L385 223 Z" fill="var(--note-bg)"/>
+      <path d="M385 154 L377 148 V217 L385 223 Z" fill="var(--rule)"/>
+      <path d="M427 140 L463 128 V197 L427 209 Z" fill="var(--note-bg)"/>
+      <path d="M427 140 L420 134 V203 L427 209 Z" fill="var(--rule)"/>
+      <path d="M469 126 L505 114 V182 L469 194 Z" fill="var(--note-bg)"/>
+      <path d="M469 126 L462 120 V188 L469 194 Z" fill="var(--rule)"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1.6" fill="none">
+      <path d="M390 165 L416 156 M390 178 L416 169 M390 191 L416 182 M390 204 L416 195
+      M432 151 L458 142 M432 164 L458 155 M432 177 L458 168 M432 190 L458 181
+      M474 137 L500 128 M474 150 L500 141 M474 163 L500 154 M474 176 L500 167"/>
+    </g>
+    <g fill="var(--accent)" stroke="currentColor" stroke-width=".7">
+      <circle cx="411" cy="158" r="2.5"/><circle cx="453" cy="144" r="2.5"/><circle cx="495" cy="130" r="2.5"/>
+    </g>
+    <text x="463" y="271" font-size="17" font-weight="700" text-anchor="middle">GPU server racks</text>
+    <!-- cooling plant -->
+    <g stroke="currentColor" stroke-width="2.2" fill="var(--card)">
+      <path d="M292 62 L322 51 350 62 321 73 Z"/><path d="M292 62 L321 73 V87 L292 76 Z"/><path d="M321 73 L350 62 V77 L321 87 Z" fill="var(--rule)"/>
+      <path d="M347 45 L377 34 405 45 376 56 Z"/><path d="M347 45 L376 56 V70 L347 59 Z"/><path d="M376 56 L405 45 V59 L376 70 Z" fill="var(--rule)"/>
+      <ellipse cx="321" cy="62" rx="10" ry="4.5" fill="var(--rule)"/><ellipse cx="376" cy="45" rx="10" ry="4.5" fill="var(--rule)"/>
+    </g>
+    <path d="M347 78 L421 103 L421 129" stroke="var(--accent)" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+    <path d="M342 84 L414 110 L414 131" stroke="var(--accent)" stroke-width="3" fill="none"/>
+    <text x="241" y="37" font-size="16" font-weight="700">Cooling plant</text>
+    <path d="M295 39 L312 51" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <!-- network and market -->
+    <path d="M541 126 H568" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="5 5"/>
+    <rect x="568" y="79" width="111" height="95" rx="12" fill="var(--note-bg)" stroke="currentColor" stroke-width="2"/>
+    <path d="M590 116 l12 -9 -12 -9 M606 116 h21 M633 96 v21 M622 107 h22" stroke="currentColor" stroke-width="2.5" fill="none"/>
+    <text x="624" y="143" font-size="17" font-weight="700" text-anchor="middle">Compute</text>
+    <text x="624" y="161" font-size="15" text-anchor="middle">customers</text>
+    <text x="610" y="66" font-size="16" font-weight="700" text-anchor="middle">Fiber network</text>
+    <path d="M624 180 V211" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M618 203 L624 211 630 203" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <text x="624" y="230" font-size="18" font-weight="700" text-anchor="middle">Revenue</text>
+    <text x="624" y="249" font-size="14" text-anchor="middle">must repay capex</text>
+    <path d="M24 301 H676" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="350" y="323" font-size="15" text-anchor="middle" fill="var(--ink-soft)">Power + cooling + network + compute · conceptual, not to scale</text>
   </g>
 </svg>
+</div>
 
   <div class="defn" style="margin-top:20px;max-width:62ch">
     <b>Two words used throughout</b>
@@ -312,49 +364,48 @@ a{color:var(--accent)}
     <em>A <strong>gigawatt</strong> is a billion watts of electrical capacity &mdash; roughly the output of one large nuclear reactor, or enough for about 750,000 US homes. A <strong>token</strong> is the unit AI models read and write: about three-quarters of an English word. <strong>Utilisation</strong> is the share of theoretical output actually delivered; it is the assumption that moves these numbers most, and almost nobody discloses theirs.</em>
   </div>
 
-<svg class="illus" viewBox="0 0 700 170" role="img" aria-label="Three drawings at the same scale showing what one gigawatt means: one large nuclear reactor, about 750,000 homes, and one AI campus costing roughly 38 to 50 billion dollars.">
-  <title>One gigawatt, three ways</title>
-  <desc>A nuclear cooling tower, a block of small houses, and a data centre campus, each labelled as roughly one gigawatt.</desc>
-  <g stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M58 128 C 58 96, 44 86, 48 52 L 108 52 C 112 86, 98 96, 98 128 Z"/>
-    <path d="M48 52 q30 10 60 0"/>
-    <path d="M72 44 q-9 -11 0 -20 q9 -9 0 -18" opacity=".45"/>
-    <path d="M90 44 q-9 -11 0 -20 q9 -9 0 -18" opacity=".3"/>
-    <path d="M30 128 L126 128"/>
+<div class="illus-scroll" tabindex="0" role="region" aria-label="What a gigawatt means (scroll horizontally on small screens)">
+<svg class="illus" viewBox="0 0 700 305" role="img" aria-label="What a gigawatt means. One gigawatt is 1,000 megawatts of power, roughly comparable to a large reactor or the average demand of about 750,000 homes. The board uses one gigawatt as the AI campus capacity unit. Equivalent energy comparisons are illustrative, not literal site counts.">
+  <title>What a gigawatt means</title>
+  <desc>One gigawatt is 1,000 megawatts of power, roughly comparable to a large reactor or the average demand of about 750,000 homes. The board uses one gigawatt as the AI campus capacity unit. Equivalent energy comparisons are illustrative, not literal site counts.</desc>
+  <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="9" y="8" width="682" height="52" rx="13" fill="var(--accent)" fill-opacity=".13" stroke="currentColor" stroke-width="2"/>
+    <text x="350" y="41" font-size="25" font-weight="700" text-anchor="middle">1 GW = 1,000 MW</text>
+    <g stroke="var(--rule)" stroke-width="2" fill="var(--card)">
+      <rect x="9" y="76" width="215" height="197" rx="13"/>
+      <rect x="242" y="76" width="215" height="197" rx="13"/>
+      <rect x="475" y="76" width="215" height="197" rx="13"/>
+    </g>
+    <!-- reactor icon -->
+    <g stroke="currentColor" stroke-width="2.7" fill="none">
+      <path d="M62 168 L174 168 M83 168 C87 146 87 137 78 112 L127 112 C118 137 118 146 122 168 Z" fill="var(--note-bg)"/>
+      <path d="M78 112 Q103 122 127 112 M140 168 V140 Q156 119 172 140 V168" fill="var(--note-bg)"/>
+      <path d="M99 106 q-5 -7 0 -14 M116 105 q-4 -6 0 -12" opacity=".5"/>
+    </g>
+    <!-- home icon -->
+    <g stroke="currentColor" stroke-width="2.2" fill="var(--note-bg)">
+      <path d="M271 147 V126 L291 111 311 126 V147 Z"/><path d="M319 147 V126 L339 111 359 126 V147 Z"/><path d="M367 147 V126 L387 111 407 126 V147 Z"/>
+      <path d="M294 168 V147 L314 132 334 147 V168 Z"/><path d="M342 168 V147 L362 132 382 147 V168 Z"/>
+      <path d="M302 154 h7 v14 M350 154 h7 v14 M278 133 h7 v7 M326 133 h7 v7 M374 133 h7 v7" fill="none"/>
+    </g>
+    <!-- compute icon -->
+    <g stroke="currentColor" stroke-width="2.4" fill="var(--note-bg)">
+      <path d="M501 126 L565 103 653 131 588 154 Z"/><path d="M501 126 L588 154 V172 L501 144 Z"/><path d="M588 154 L653 131 V149 L588 172 Z" fill="var(--rule)"/>
+      <path d="M508 136 L571 157 M601 156 L601 165 M614 151 L614 160 M627 147 L627 155 M640 143 L640 151" fill="none"/>
+      <path d="M536 112 L560 104 582 111 558 119 Z" fill="var(--card)"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="117" y="202" font-size="22" font-weight="700">~1 reactor</text>
+      <text x="117" y="225" font-size="16">Output capacity</text>
+      <text x="350" y="202" font-size="22" font-weight="700">~750,000 homes</text>
+      <text x="350" y="225" font-size="16">Average load equivalent</text>
+      <text x="582" y="202" font-size="22" font-weight="700">1 GW of AI</text>
+      <text x="582" y="225" font-size="16">Model unit · $38–60B</text>
+      <text x="350" y="294" font-size="15" fill="var(--ink-soft)">Scale comparisons are approximate; power is not energy.</text>
+    </g>
   </g>
-  <g stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round">
-    <g transform="translate(262,76)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <g transform="translate(294,76)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <g transform="translate(326,76)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <g transform="translate(246,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <g transform="translate(278,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <g transform="translate(310,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <g transform="translate(342,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
-    <path d="M238 128 L378 128" stroke-width="2.8" stroke-linecap="round"/>
-  </g>
-  <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
-    <rect x="500" y="92" width="58" height="36" rx="5" fill="var(--accent)" fill-opacity=".15"/>
-    <rect x="566" y="80" width="58" height="48" rx="5" fill="var(--accent)" fill-opacity=".15"/>
-    <rect x="632" y="98" width="36" height="30" rx="5" fill="var(--accent)" fill-opacity=".15"/>
-  </g>
-  <g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round">
-    <path d="M510 100 L510 122 M522 100 L522 122 M534 100 L534 122 M546 100 L546 122"/>
-    <path d="M576 88 L576 122 M588 88 L588 122 M600 88 L600 122 M612 88 L612 122"/>
-    <path d="M642 106 L642 122 M654 106 L654 122"/>
-  </g>
-  <path d="M492 128 L676 128" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
-  <g font-family="var(--font-hand)" font-size="28" fill="currentColor" text-anchor="middle">
-    <text x="78" y="154">1 reactor</text>
-    <text x="308" y="154">750,000 homes</text>
-    <text x="584" y="154">1 AI campus</text>
-  </g>
-  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".55" text-anchor="middle">
-    <text x="78" y="26">ONE GIGAWATT</text>
-    <text x="308" y="26">ONE GIGAWATT</text>
-    <text x="584" y="26">ONE GIGAWATT &#183; ~$38&#8211;50B</text>
-  </g>
-  <g stroke="currentColor" stroke-width="2" opacity=".35" stroke-dasharray="5 6"><path d="M178 80 L178 140 M432 80 L432 140"/></g>
 </svg>
+</div>
 
   <div class="card">
     <h3 style="margin-bottom:4px">The chain</h3>
@@ -365,6 +416,52 @@ a{color:var(--accent)}
       <div class="step"><span class="k">Blended price</span><span class="v">~$1.15</span><span class="d">Per million processed tokens &mdash; derived, not published. What buyers actually pay, not list price.</span></div>
       <div class="step"><span class="k">Annual revenue</span><span class="v">$12B<small style="font-size:14px">&ndash;$100B</small></span><span class="d">An 8x spread. Which number is right depends entirely on <em>who</em> you are in the stack &mdash; see below.</span></div>
     </div>
+  </div>
+
+  <div class="card">
+    <h3>Where the upfront capital goes</h3>
+    <p class="cap" style="margin:4px 0 0">Epoch's $37.88B/GW example. The refreshed share in the model below is a share of this <strong>upfront build cost</strong>, not of annualised cost of ownership.</p>
+    <div class="illus-scroll" tabindex="0" role="region" aria-label="Where the upfront build cost goes (scroll horizontally on small screens)">
+<svg class="illus" viewBox="0 0 700 294" role="img" aria-label="Where the upfront build cost goes. Epoch example: 37.88 billion dollars total per gigawatt, including 21.19 billion for servers, 4.93 billion for networking and 11.76 billion for all other capital by subtraction. Servers alone are 55.9 percent of upfront capex, the model dial uses 68.9 percent for servers and networking together. These are upfront amounts, not annualized ownership cost.">
+  <title>Where the upfront build cost goes</title>
+  <desc>Epoch example: 37.88 billion dollars total per gigawatt, including 21.19 billion for servers, 4.93 billion for networking and 11.76 billion for all other capital by subtraction. Servers alone are 55.9 percent of upfront capex, the model dial uses 68.9 percent for servers and networking together. These are upfront amounts, not annualized ownership cost.</desc>
+  <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <text x="350" y="25" font-size="18" font-weight="700" text-anchor="middle">$37.88B upfront per gigawatt</text>
+    <g stroke="currentColor" stroke-width="2">
+      <rect x="50" y="71" width="335.639" height="42" fill="var(--accent)" fill-opacity=".60"/>
+      <rect x="385.639" y="71" width="78.089" height="42" fill="var(--accent)" fill-opacity=".23"/>
+      <rect x="463.728" y="71" width="186.272" height="42" fill="var(--rule)"/>
+      <path d="M50 64 V47 H385.639 V64" fill="none" stroke="var(--accent)"/>
+      <path d="M50 120 V137 H463.728 V120" fill="none" stroke="var(--accent)"/>
+    </g>
+    <text x="217.82" y="43" font-size="16" font-weight="700" text-anchor="middle">Servers alone: 55.9%</text>
+    <text x="256.86" y="157" font-size="16" font-weight="700" text-anchor="middle">Servers + network: 68.9% (model dial)</text>
+    <g stroke="var(--rule)" stroke-width="2" fill="var(--card)">
+      <rect x="15" y="174" width="214" height="106" rx="12"/><rect x="243" y="174" width="214" height="106" rx="12"/><rect x="471" y="174" width="214" height="106" rx="12"/>
+    </g>
+    <!-- rack/network/facility icons -->
+    <g stroke="currentColor" stroke-width="2" fill="none">
+      <rect x="34" y="190" width="25" height="44" rx="3" fill="var(--accent)" fill-opacity=".55"/>
+      <path d="M39 200 h15 M39 210 h15 M39 220 h15"/>
+      <rect x="263" y="194" width="38" height="13" rx="2" fill="var(--accent)" fill-opacity=".23"/>
+      <rect x="263" y="213" width="38" height="13" rx="2" fill="var(--accent)" fill-opacity=".23"/>
+      <path d="M270 200 h4 M280 200 h4 M290 200 h4 M270 219 h4 M280 219 h4 M290 219 h4"/>
+      <path d="M491 213 L514 193 543 193 543 233 491 233Z" fill="var(--rule)"/>
+      <path d="M514 193 L514 233 M525 203 V221 M535 203 V221"/>
+    </g>
+    <text x="72" y="203" font-size="17" font-weight="700">Servers</text>
+    <text x="72" y="230" font-size="23" font-weight="700">$21.19B</text>
+    <text x="317" y="203" font-size="17" font-weight="700">Network</text>
+    <text x="317" y="230" font-size="23" font-weight="700">$4.93B</text>
+    <text x="553" y="203" font-size="16" font-weight="700">Other capex</text>
+    <text x="553" y="230" font-size="21" font-weight="700">$11.76B</text>
+    <text x="122" y="258" font-size="15" text-anchor="middle" fill="var(--ink-soft)">55.9% of total</text>
+    <text x="350" y="258" font-size="15" text-anchor="middle" fill="var(--ink-soft)">13.0% of total</text>
+    <text x="578" y="258" font-size="15" text-anchor="middle" fill="var(--ink-soft)">31.0% · derived</text>
+  </g>
+</svg>
+</div>
+    <p class="cap" style="margin-bottom:0">Source: Epoch's capital figures cited in the model conventions below. Other capex is the residual ($37.88B − $21.19B − $4.93B); shares are derived and rounding may not sum to 100%. The rounded published components sum to approximately 69.0% for servers plus networking; the board retains its existing 68.9% model setting. These are not a breakdown of the separate $50B scenario.</p>
   </div>
 
   <div class="card tilt2">
@@ -461,42 +558,49 @@ a{color:var(--accent)}
     <p>$12.5B of revenue less Epoch's full $8.51B cost of ownership leaves <strong>+$3.99B a year</strong> &mdash; an economic surplus worth <strong>10.5% of the $38B invested</strong>, after capital recovery and financing are already charged. <strong>This is not an IRR or a total investor return</strong>; it is annual surplus as a percentage of initial capital, and a discounted cash-flow IRR would be a different number.</p>
     <p>A $50B build cannot reuse Epoch's $8.5B, which is costed on $38B. Scaling the capital recovery gives roughly <strong>$10.0B + $0.9B = $10.9B</strong> of annual cost, leaving about <strong>$1.6B &mdash; 3.2%</strong>. An earlier version of this page said 8.0%, which reused the $38B cost line against a $50B build.</p>
 
-<svg class="illus" viewBox="0 0 700 200" role="img" aria-label="Three identical chips drawn at years one, three and five, with value bars beneath. The bar is full at year one, roughly a third at year three where Moody's assumes little recovery value, and near zero at year five where Epoch's assumed life ends.">
-  <title>How long does a GPU earn?</title>
-  <desc>Three chips with declining value bars at years one, three and five, marking Burry's two-to-three year estimate, Moody's assumption of little to no recovery value after year three, and the five-year life the companies depreciate over.</desc>
-  <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
-    <rect x="52" y="30" width="82" height="60" rx="6" fill="var(--good)" fill-opacity=".2"/>
-    <rect x="300" y="30" width="82" height="60" rx="6" fill="var(--warn)" fill-opacity=".18"/>
-    <rect x="548" y="30" width="82" height="60" rx="6" fill="none"/>
+<div class="illus-scroll" tabindex="0" role="region" aria-label="How long does a GPU last? Four different questions (scroll horizontally on small screens)">
+<svg class="illus" viewBox="0 0 700 305" role="img" aria-label="How long does a GPU last? Four different questions. Physical productive life is not specified. Burry argues economic usefulness is two to three years; Epoch models five years and hyperscalers depreciate GPUs over roughly five to six years. Moody’s low to no recovery value after year three applies to stressed-default collateral, not productivity. These markers are assumptions, not measured value bars.">
+  <title>How long does a GPU last? Four different questions</title>
+  <desc>Physical productive life is not specified. Burry argues economic usefulness is two to three years; Epoch models five years and hyperscalers depreciate GPUs over roughly five to six years. Moody’s low to no recovery value after year three applies to stressed-default collateral, not productivity. These markers are assumptions, not measured value bars.</desc>
+  <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="9" y="8" width="682" height="286" rx="17" fill="var(--card)" stroke="var(--rule)" stroke-width="2"/>
+    <text x="26" y="36" font-size="18" font-weight="700">Four different questions, not one value curve</text>
+    <g fill="var(--ink-soft)" text-anchor="middle" font-size="15" font-weight="700">
+      <text x="280" y="61">0</text><text x="341" y="61">1</text><text x="402" y="61">2</text><text x="463" y="61">3</text><text x="524" y="61">4</text><text x="585" y="61">5</text><text x="646" y="61">6 yr</text>
+    </g>
+    <g stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="4 4">
+      <path d="M280 68 V265 M341 68 V265 M402 68 V265 M463 68 V265 M524 68 V265 M585 68 V265 M646 68 V265"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="26" y="87">Productive life</text>
+      <text x="26" y="140">Economic life</text>
+      <text x="26" y="193">Depreciation / model</text>
+      <text x="26" y="246">Collateral recovery</text>
+    </g>
+    <g font-size="14" fill="var(--ink-soft)">
+      <text x="26" y="106">Actual useful workloads</text>
+      <text x="26" y="159">Burry’s disputed estimate</text>
+      <text x="26" y="212">Accounting vs model assumption</text>
+      <text x="26" y="265">Moody’s stress assumption</text>
+    </g>
+    <path d="M280 89 H645" stroke="var(--ink-soft)" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
+    <rect x="350" y="77" width="221" height="25" rx="6" fill="var(--card)"/>
+    <text x="461" y="95" font-size="15" font-weight="700" text-anchor="middle">No fixed endpoint given</text>
+    <path d="M402 141 H463" stroke="var(--accent)" stroke-width="10"/>
+    <circle cx="402" cy="141" r="5" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+    <circle cx="463" cy="141" r="5" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="477" y="146" font-size="15" font-weight="700">2–3 years</text>
+    <path d="M585 194 H646" stroke="var(--accent)" stroke-width="10"/>
+    <path d="M585 181 V207" stroke="currentColor" stroke-width="2"/>
+    <text x="566" y="183" font-size="14" font-weight="700" text-anchor="end">Epoch: 5</text>
+    <text x="617" y="222" font-size="14" font-weight="700" text-anchor="middle">Books: 5–6</text>
+    <path d="M463 248 H646" stroke="var(--ink-soft)" stroke-width="4" stroke-dasharray="7 6"/>
+    <path d="M463 235 V260" stroke="currentColor" stroke-width="2"/>
+    <rect x="474" y="236" width="164" height="24" rx="6" fill="var(--card)"/>
+    <text x="556" y="253" font-size="14" font-weight="700" text-anchor="middle">Low or no recovery</text>
   </g>
-  <g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
-    <g><path d="M70 48 h46 M70 60 h46 M70 72 h30"/></g>
-    <g transform="translate(248,0)"><path d="M70 48 h46 M70 60 h30"/></g>
-    <g transform="translate(496,0)" opacity=".45"><path d="M70 48 h22"/></g>
-    <path d="M52 44 h-12 M52 60 h-12 M52 76 h-12 M134 44 h12 M134 60 h12 M134 76 h12"/>
-    <path d="M300 44 h-12 M300 60 h-12 M300 76 h-12 M382 44 h12 M382 60 h12 M382 76 h12"/>
-    <path d="M548 44 h-12 M548 60 h-12 M548 76 h-12 M630 44 h12 M630 60 h12 M630 76 h12"/>
-  </g>
-  <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
-    <rect x="34" y="110" width="118" height="20" rx="5" fill="none"/>
-    <rect x="34" y="110" width="118" height="20" rx="5" fill="var(--good)" fill-opacity=".55"/>
-    <rect x="282" y="110" width="118" height="20" rx="5" fill="none"/>
-    <rect x="282" y="110" width="40" height="20" rx="5" fill="var(--warn)" fill-opacity=".5"/>
-    <rect x="530" y="110" width="118" height="20" rx="5" fill="none"/>
-    <rect x="530" y="110" width="7" height="20" rx="3" fill="currentColor" fill-opacity=".3"/>
-  </g>
-  <g font-family="var(--font-hand)" font-size="30" fill="currentColor" text-anchor="middle">
-    <text x="93" y="158">Year 1</text><text x="341" y="158">Year 3</text><text x="589" y="158">Year 5</text>
-  </g>
-  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".65" text-anchor="middle">
-    <text x="93" y="180">full earning power</text>
-    <text x="341" y="180">Burry: already spent</text>
-    <text x="341" y="196">Moody&#8217;s: little recovery value</text>
-    <text x="589" y="180">Epoch and company books</text>
-    <text x="589" y="196">assume it lasts to here</text>
-  </g>
-  <g stroke="currentColor" stroke-width="2" opacity=".3" stroke-dasharray="5 6"><path d="M216 24 L216 150 M464 24 L464 150"/></g>
 </svg>
+</div>
     <div class="note" style="margin-bottom:0">
       <span class="hand">What the corrected model actually says</span>
       A gigawatt pays back its cash in <strong>3.3 to 4.3 years</strong> and earns a positive economic return. Epoch assumes a <strong>five-year</strong> server life, so on those assumptions the asset <em>does</em> outlive its payback &mdash; with a year or two to spare. The argument is not settled by that, it is relocated: Burry puts the real economic life at <strong>2&ndash;3 years</strong>, and Moody's, rating SpaceX's chip deal, assumed <em>&ldquo;low to no equipment recovery value after year three.&rdquo;</em> <strong>At a five-year life the economics work. At three, they are marginal.</strong> The argument now rests on an empirical question rather than on arithmetic.
@@ -591,6 +695,36 @@ a{color:var(--accent)}
       <div class="tile"><span class="lbl">NPV-zero revenue</span><span class="num" data-res="be">&mdash;</span><span class="foot">/ GW / yr to bring NPV to zero at this hurdle</span></div>
     </div>
     <p class="cap" data-res="verdict" style="font-size:15px"></p>
+
+
+    <div class="model-visual" aria-labelledby="model-cash-heading">
+      <h4 id="model-cash-heading">The cash-flow lifecycle</h4>
+      <p class="cap">Follow the upfront spend, recurring refreshes and cash recoveries over the facility horizon. Lines connect modelled year-end points, not intrayear cash balances.</p>
+      <div class="model-key" aria-label="Chart legend">
+        <span><i class="k-net" aria-hidden="true"></i>Annual net cash flow</span><span><i class="k-repl" aria-hidden="true"></i>Build / refresh year</span>
+        <span><i aria-hidden="true"></i>Cumulative cash</span><span><i class="k-disc" aria-hidden="true"></i>Discounted cumulative cash</span>
+        <span><i class="k-first" aria-hidden="true"></i>First crossover</span><span><i class="k-sustained" aria-hidden="true"></i>Sustained recovery</span>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scrollable cash flow chart">
+        <svg id="model-cash-chart" viewBox="0 0 760 300" role="img" aria-labelledby="model-cash-title model-cash-desc"><title id="model-cash-title">Cash flow lifecycle</title><desc id="model-cash-desc">See the model's year-by-year table for values.</desc></svg>
+      </div>
+      <p id="model-cash-summary" class="cap"></p>
+      <noscript><p>Enable JavaScript to display the model-derived chart.</p></noscript>
+    </div>
+
+    <div class="model-visual" aria-labelledby="model-heat-heading">
+      <h4 id="model-heat-heading">GPU life vs. replacement cost</h4>
+      <p class="cap">NPV in $B per GW at the selected discount rate; only chip life and the share of <strong>upfront build cost</strong> refreshed vary. All other dials are held fixed. Positive NPV clears the hurdle; it does not imply low funding risk.</p>
+      <div class="model-heat-key"><span>Negative NPV</span><span class="heat-gradient" aria-hidden="true"></span><span>Positive NPV</span><span>· Outline = current scenario</span></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scrollable sensitivity matrix">
+        <table id="model-heat" aria-label="Net present value sensitivity by GPU life and upfront build share refreshed">
+          <thead><tr><th scope="col">Share refreshed</th><th scope="col">2 yr</th><th scope="col">3 yr</th><th scope="col">4 yr</th><th scope="col">5 yr</th><th scope="col">6 yr</th><th scope="col">7 yr</th><th scope="col">8 yr</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="cap" id="model-heat-summary"></p>
+      <noscript><p>Enable JavaScript to display the live sensitivity matrix.</p></noscript>
+    </div>
 
     <details style="margin-top:14px">
       <summary style="cursor:pointer;font-weight:700;font-size:14.5px">Show the year-by-year cash flows</summary>
@@ -954,59 +1088,62 @@ a{color:var(--accent)}
     </div>
   </div>
 
-<svg class="illus" viewBox="0 0 700 300" role="img" aria-label="A spectrum of the six companies arranged by how far the borrowing sits from their own balance sheet. Amazon at 25 percent and Meta at 20 percent keep a minority stake in a vehicle they part-own. SpaceX built a vehicle but keeps no stake. Oracle is a tenant in someone else's vehicle with no stake. Alphabet guarantees other people's debt and Microsoft uses ordinary leases, neither with a vehicle at all.">
-  <title>Five ways to keep it off the books</title>
-  <desc>Six tickers placed along an axis running from a vehicle you part-own, through a vehicle you do not own, to no vehicle at all. Stake percentages and the method are shown under each.</desc>
-  <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round">
-    <path d="M30 158 L670 158"/>
-    <path d="M30 152 L30 164 M240 152 L240 164 M462 152 L462 164 M670 152 L670 164"/>
-  </g>
-  <g font-family="var(--font-body)" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">
-    <text x="135" y="186">A VEHICLE YOU PART&#8211;OWN</text>
-    <text x="351" y="186">A VEHICLE YOU DON&#8217;T OWN</text>
-    <text x="566" y="186">NO VEHICLE AT ALL</text>
-  </g>
-  <g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
-    <rect x="42" y="98" width="68" height="30" rx="7" fill="var(--amzn)" fill-opacity=".9"/>
-    <rect x="152" y="98" width="68" height="30" rx="7" fill="var(--meta)" fill-opacity=".9"/>
-    <rect x="266" y="98" width="68" height="30" rx="7" fill="var(--spcx)" fill-opacity=".9"/>
-    <rect x="382" y="98" width="68" height="30" rx="7" fill="var(--orcl)" fill-opacity=".9"/>
-    <rect x="496" y="98" width="68" height="30" rx="7" fill="var(--googl)" fill-opacity=".9"/>
-    <rect x="602" y="98" width="68" height="30" rx="7" fill="var(--msft)" fill-opacity=".9"/>
-  </g>
-  <g font-family="var(--font-body)" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing=".5">
-    <text x="76" y="118">AMZN</text><text x="186" y="118">META</text><text x="300" y="118">SPCX</text>
-    <text x="416" y="118">ORCL</text><text x="530" y="118">GOOGL</text><text x="636" y="118">MSFT</text>
-  </g>
-  <g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round">
-    <path d="M76 128 L76 152 M186 128 L186 152 M300 128 L300 152 M416 128 L416 152 M530 128 L530 152 M636 128 L636 152"/>
-  </g>
-  <g font-family="var(--font-hand)" font-size="29" fill="currentColor" text-anchor="middle">
-    <text x="76" y="84">25%</text><text x="186" y="84">20%</text>
-    <text x="300" y="84">0%</text><text x="416" y="84">0%</text>
-    <text x="530" y="84">&#8212;</text><text x="636" y="84">&#8212;</text>
-  </g>
-  <g font-family="var(--font-body)" font-size="11.5" fill="currentColor" opacity=".7" text-anchor="middle">
-    <text x="76" y="62">STAKE KEPT</text><text x="186" y="62">STAKE KEPT</text>
-    <text x="300" y="62">BUILT IT</text><text x="416" y="62">RENTS IT</text>
-    <text x="530" y="62">GUARANTEE</text><text x="636" y="62">LEASES</text>
-  </g>
-  <g font-family="var(--font-body)" font-size="11.5" fill="currentColor" opacity=".8" text-anchor="middle">
-    <text x="76" y="212">sale&#8211;leaseback</text><text x="76" y="226">into a JV</text>
-    <text x="186" y="212">minority JV</text><text x="186" y="226">issues bonds</text>
-    <text x="300" y="212">SPV buys chips,</text><text x="300" y="226">leases them back</text>
-    <text x="416" y="212">tenant in</text><text x="416" y="226">someone else&#8217;s</text>
-    <text x="530" y="212">backstops other</text><text x="530" y="226">people&#8217;s debt</text>
-    <text x="636" y="212">ordinary leases,</text><text x="636" y="226">enormous scale</text>
-  </g>
-  <g stroke="var(--warn)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M378 250 q38 -16 76 0"/>
-  </g>
-  <g font-family="var(--font-hand)" font-size="26" fill="var(--warn)" text-anchor="middle">
-    <text x="416" y="274">all of the obligation,</text>
-    <text x="416" y="298">none of the equity</text>
+<div class="illus-scroll" tabindex="0" role="region" aria-label="Who owns it, who finances it, who pays (scroll horizontally on small screens)">
+<svg class="illus" viewBox="0 0 700 532" role="img" aria-label="Who owns it, who finances it, who pays. Six company arrangements shown as separate ownership, borrowing and payment roles rather than an ordinal risk spectrum. Amazon and Meta retain minority stakes; SpaceX leases chip-backed special-purpose vehicle assets; Oracle leases a third-party campus; Alphabet provides backstops; Microsoft commits to leases. The visual is schematic and does not rank risk or sum obligations.">
+  <title>Who owns it, who finances it, who pays</title>
+  <desc>Six company arrangements shown as separate ownership, borrowing and payment roles rather than an ordinal risk spectrum. Amazon and Meta retain minority stakes; SpaceX leases chip-backed special-purpose vehicle assets; Oracle leases a third-party campus; Alphabet provides backstops; Microsoft commits to leases. The visual is schematic and does not rank risk or sum obligations.</desc>
+  <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <text x="22" y="26" font-size="19" font-weight="700">Ownership, borrowing and payment are not the same</text>
+    <g font-size="14" fill="var(--ink-soft)" font-weight="700" letter-spacing=".4">
+      <text x="25" y="55">COMPANY</text><text x="131" y="55">ASSET OWNER</text><text x="321" y="55">FUNDING</text><text x="515" y="55">PAYMENT / RISK</text>
+    </g>
+    <g stroke="var(--rule)" stroke-width="1.5" fill="var(--card)">
+      <rect x="10" y="67" width="680" height="59" rx="8"/><rect x="10" y="134" width="680" height="59" rx="8"/>
+      <rect x="10" y="201" width="680" height="59" rx="8"/><rect x="10" y="268" width="680" height="59" rx="8"/>
+      <rect x="10" y="335" width="680" height="59" rx="8"/><rect x="10" y="402" width="680" height="59" rx="8"/>
+      <path d="M119 67 V461 M308 67 V461 M501 67 V461" stroke-dasharray="4 4"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2">
+      <rect x="24" y="83" width="80" height="28" rx="6" fill="var(--amzn)"/><rect x="24" y="150" width="80" height="28" rx="6" fill="var(--meta)"/>
+      <rect x="24" y="217" width="80" height="28" rx="6" fill="var(--spcx)"/><rect x="24" y="284" width="80" height="28" rx="6" fill="var(--orcl)"/>
+      <rect x="24" y="351" width="80" height="28" rx="6" fill="var(--googl)"/><rect x="24" y="418" width="80" height="28" rx="6" fill="var(--msft)"/>
+    </g>
+    <g font-size="15" font-weight="800" text-anchor="middle">
+      <text x="64" y="103" fill="var(--amzn-ink)">AMZN</text><text x="64" y="170" fill="var(--meta-ink)">META</text>
+      <text x="64" y="237" fill="var(--spcx-ink)">SPCX</text><text x="64" y="304" fill="var(--orcl-ink)">ORCL</text>
+      <text x="64" y="371" fill="var(--googl-ink)">GOOGL</text><text x="64" y="438" fill="var(--msft-ink)">MSFT</text>
+    </g>
+    <g font-size="16">
+      <text x="131" y="91" font-weight="700">25% stake in JV</text><text x="131" y="111">Powered shells</text>
+      <text x="321" y="91" font-weight="700">Blackstone JV</text><text x="321" y="111">Sale-leaseback</text>
+      <text x="515" y="91" font-weight="700">AWS rent</text><text x="515" y="111">12-year initial lease</text>
+
+      <text x="131" y="158" font-weight="700">20% stake in JV</text><text x="131" y="178">Hyperion campus</text>
+      <text x="321" y="158" font-weight="700">JV issues bonds</text><text x="321" y="178">$27.3B</text>
+      <text x="515" y="158" font-weight="700">Meta rent</text><text x="515" y="178">+ JV exposure</text>
+
+      <text x="131" y="225" font-weight="700">Chip-backed SPV</text><text x="131" y="245">No stake shown</text>
+      <text x="321" y="225" font-weight="700">Saturn notes</text><text x="321" y="245">$32B headline</text>
+      <text x="515" y="225" font-weight="700">SpaceX rent</text><text x="515" y="245">Hell-or-high-water</text>
+
+      <text x="131" y="292" font-weight="700">Third-party JV</text><text x="131" y="312">No Oracle equity</text>
+      <text x="321" y="292" font-weight="700">Campus lenders</text><text x="321" y="312">Abilene</text>
+      <text x="515" y="292" font-weight="700">Oracle rent</text><text x="515" y="312">15-year lease</text>
+
+      <text x="131" y="359" font-weight="700">Third-party assets</text><text x="131" y="379">Credit backstops</text>
+      <text x="321" y="359" font-weight="700">Other borrowers</text><text x="321" y="379">Their lenders</text>
+      <text x="515" y="359" font-weight="700">Guarantee risk</text><text x="515" y="379">Depends on terms</text>
+
+      <text x="131" y="426" font-weight="700">Landlord assets</text><text x="131" y="446">Ordinary leases</text>
+      <text x="321" y="426" font-weight="700">Lessor financing</text><text x="321" y="446">Separate from rent</text>
+      <text x="515" y="426" font-weight="700">Microsoft rent</text><text x="515" y="446">Future commitments</text>
+    </g>
+    <rect x="10" y="476" width="680" height="47" rx="10" fill="var(--note-bg)" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="350" y="496" font-size="15" text-anchor="middle" font-weight="700">Not a risk ranking or an accounting conclusion.</text>
+    <text x="350" y="514" font-size="14" text-anchor="middle">Structures are examples; obligations differ and may overlap.</text>
   </g>
 </svg>
+</div>
 
   <div class="note">
     <span class="hand">The useful distinction</span>
@@ -1088,40 +1225,52 @@ a{color:var(--accent)}
     <div class="tile" style="grid-column:1/-1">
       <h4 style="margin-bottom:8px">4 &middot; Circular financing</h4>
       <p style="font-size:15px;margin-bottom:10px">A supplier invests in a customer, who then buys the supplier's product. Revenue is recognised, but the cash has gone round in a loop rather than arriving from outside the system.</p>
-      <svg class="illus" viewBox="0 0 700 290" role="img" aria-label="Diagram of circular financing: a supplier gives equity or investment to a customer, the customer places orders back with the supplier, and the supplier books the revenue, which lifts its share price and makes the equity it gave away more valuable.">
-  <title>The circular financing loop</title>
-  <desc>Four boxes in a ring. A supplier gives equity or cash to a customer. The customer places orders. The supplier books revenue. The share price rises, which raises the value of the equity given away, returning to the start.</desc>
-  <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-    <rect x="236" y="14" width="228" height="56" rx="13" fill="var(--accent)" fill-opacity=".13"/>
-    <rect x="474" y="112" width="212" height="56" rx="13" fill="none"/>
-    <rect x="236" y="214" width="228" height="56" rx="13" fill="none"/>
-    <rect x="14" y="112" width="212" height="56" rx="13" fill="none"/>
-  </g>
-  <g font-family="var(--font-body)" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">
-    <text x="350" y="40">SUPPLIER</text><text x="580" y="138">CUSTOMER</text>
-    <text x="350" y="240">REVENUE BOOKED</text><text x="120" y="138">SHARE PRICE RISES</text>
-  </g>
-  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".6" text-anchor="middle">
-    <text x="350" y="59">AMD &#183; Nvidia &#183; Marvell</text><text x="580" y="157">OpenAI &#183; Meta &#183; Anthropic</text>
-    <text x="350" y="259">counted as a sale</text><text x="120" y="157">the equity is worth more</text>
-  </g>
-  <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M464 48 C 530 54, 560 76, 572 106"/><path d="M564 92 L574 112 L554 110"/>
-    <path d="M572 174 C 556 212, 500 236, 466 242"/><path d="M482 232 L464 243 L478 254"/>
-    <path d="M236 242 C 180 234, 140 208, 126 174"/><path d="M136 188 L124 170 L144 168"/>
-    <path d="M126 106 C 140 72, 182 54, 236 48"/><path d="M218 38 L238 48 L220 60"/>
-  </g>
-  <g font-family="var(--font-hand)" font-size="26" fill="currentColor"
-     stroke="var(--card)" stroke-width="8" paint-order="stroke" stroke-linejoin="round">
-    <text x="486" y="92">gives equity</text>
-    <text x="474" y="222">places orders</text>
-    <text x="128" y="222">books the sale</text>
-    <text x="140" y="92">stock re-rates</text>
-  </g>
-  <g font-family="var(--font-hand)" font-size="27" fill="var(--warn)" text-anchor="middle">
-    <text x="350" y="150">where does</text><text x="350" y="178">outside cash enter?</text>
+      <div class="illus-scroll" tabindex="0" role="region" aria-label="Circular financing: separate the cash, orders and accounting (scroll horizontally on small screens)">
+<svg class="illus" viewBox="0 0 700 410" role="img" aria-label="Circular financing: separate the cash, orders and accounting. A supplier may provide capital, warrants or investments to a customer who may order its compute products. Orders can lead to recognized revenue subject to contract terms and accounting, which need not equal cash collected. External funding and end-user receipts may enter the customer. A potential equity-value feedback is not guaranteed.">
+  <title>Circular financing: separate the cash, orders and accounting</title>
+  <desc>A supplier may provide capital, warrants or investments to a customer who may order its compute products. Orders can lead to recognized revenue subject to contract terms and accounting, which need not equal cash collected. External funding and end-user receipts may enter the customer. A potential equity-value feedback is not guaranteed.</desc>
+  <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <marker id="circular-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 0 6Z" fill="currentColor"/></marker>
+      <marker id="circular-violet-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 0 6Z" fill="var(--accent)"/></marker>
+    </defs>
+    <rect x="24" y="12" width="252" height="67" rx="12" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>
+    <text x="150" y="39" font-size="21" text-anchor="middle" font-weight="700">Supplier</text>
+    <text x="150" y="60" font-size="15" text-anchor="middle">Chip / compute business</text>
+    <rect x="424" y="12" width="252" height="67" rx="12" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>
+    <text x="550" y="39" font-size="21" text-anchor="middle" font-weight="700">External funding</text>
+    <text x="550" y="60" font-size="15" text-anchor="middle">Investors / end customers</text>
+    <rect x="224" y="158" width="252" height="72" rx="12" fill="var(--accent)" fill-opacity=".12" stroke="currentColor" stroke-width="2.5"/>
+    <text x="350" y="185" font-size="21" text-anchor="middle" font-weight="700">AI customer</text>
+    <text x="350" y="207" font-size="15" text-anchor="middle">Lab / hyperscaler</text>
+    <!-- Solid = transfers or payments; dashed = contractual or accounting; outside funding dotted -->
+    <path d="M150 79 V130 H274 V158" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#circular-violet-arrow)"/>
+    <text x="158" y="110" font-size="15" font-weight="700">Capital / warrants</text>
+    <text x="158" y="126" font-size="14">Terms vary</text>
+    <path d="M550 79 V130 H426 V158" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 6" marker-end="url(#circular-arrow)"/>
+    <text x="539" y="109" font-size="15" text-anchor="end" font-weight="700">Fresh cash</text>
+    <text x="539" y="125" font-size="14" text-anchor="end">Possible inflow</text>
+    <path d="M224 188 H102 V85" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#circular-arrow)"/>
+    <text x="111" y="174" font-size="15" font-weight="700">Orders</text>
+    <path d="M224 212 H55 V85" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#circular-arrow)"/>
+    <text x="65" y="205" font-size="14" font-weight="700">Cash paid</text>
+    <path d="M476 195 H621 V274" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#circular-arrow)"/>
+    <rect x="409" y="277" width="267" height="77" rx="12" fill="var(--note-bg)" stroke="currentColor" stroke-width="2"/>
+    <text x="542" y="302" font-size="18" text-anchor="middle" font-weight="700">Supplier accounting</text>
+    <text x="542" y="324" font-size="15" text-anchor="middle">Revenue depends on delivery</text>
+    <text x="542" y="342" font-size="15" text-anchor="middle">and terms, not just orders</text>
+    <rect x="24" y="277" width="354" height="77" rx="12" fill="var(--card)" stroke="var(--rule)" stroke-width="2"/>
+    <text x="201" y="302" font-size="17" text-anchor="middle" font-weight="700">What could amplify the loop?</text>
+    <text x="201" y="324" font-size="15" text-anchor="middle">An equity re-rating might increase funding</text>
+    <text x="201" y="342" font-size="15" text-anchor="middle">capacity; not guaranteed.</text>
+    <path d="M409 316 H380" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#circular-arrow)"/>
+    <g font-size="14" text-anchor="middle">
+      <text x="350" y="380">Cash collected ≠ revenue booked ≠ contract value.</text>
+      <text x="350" y="397" fill="var(--ink-soft)">Conceptual flows; not proof that any named deal is circular.</text>
+    </g>
   </g>
 </svg>
+</div>
       <p style="font-size:15px;margin-bottom:0">Nvidia's AI financing web &mdash; reported in the hundreds of billions, including weighing a financing guarantee for OpenAI &mdash; is the focal point. Whether this is ordinary strategic investment or demand that would not otherwise exist is the live argument, and the filings alone do not settle it.</p>
     </div>
   </div>
@@ -1857,6 +2006,7 @@ a{color:var(--accent)}
   <div class="card">
     <h3>Revision log</h3>
     <ul style="margin-bottom:0">
+      <li><strong>v10.5 &middot; 20 Dec</strong> &mdash; Redrew the five v10.4 illustrations, clarified the distinction between productive, economic, accounting and collateral life, separated financing flows and responsibilities, and added an upfront capital allocation diagram, a live cash-flow lifecycle chart and an NPV sensitivity matrix. Visuals use existing evidence and model outputs; inputs, calculations and underlying dataset were not changed.</li>
       <li><strong>v10.4 &middot; 20 Dec</strong> &mdash; Added a version and freshness bar to the top of the page, a section setting out what on this board goes stale and how fast, and five drawn figures: the build-out chain in the header, one gigawatt shown against a reactor and 750,000 homes, the chip-life argument at years 1, 3 and 5, the circular-financing loop, and the six companies placed on a spectrum from a vehicle they part-own to no vehicle at all. The figures are drawn here rather than sourced; no company logos or marks are reproduced. No figures, model inputs or conclusions changed in this version.</li>
       <li><strong>v10.3 &middot; 20 Dec</strong> &mdash; Close-out pass on the final acceptance review. Labelled the exported sustained-recovery examples with the refresh share they were computed at and updated them to the current 55.9% default (5.11 and 6.94 years, with the 68.9% case added). Fixed the negative-case wording, which read &ldquo;never &hellip; and it never falls back&rdquo; where cumulative cash never turns positive; it now says so plainly and distinguishes &ldquo;never turns positive&rdquo; from &ldquo;ends the horizon negative.&rdquo; Replaced the residual funding assertion: net cash alone does not establish whether borrowing was optional. <strong>Review cycle closed at this version.</strong></li>
       <li><strong>v10.2 &middot; 20 Dec</strong> &mdash; Acted on a third review, which executed the page's own model functions. <strong>Corrected the payback semantics</strong>: refresh capex can push cumulative cash back below zero after the first crossover, so the model now reports <strong>first crossover, sustained recovery and peak funding need</strong> separately and says how many later years go negative. <strong>Corrected the refresh cost basis</strong>: the 60% server share was Epoch's share of <em>annualised</em> cost being used as a share of <em>upfront</em> capex; on the upfront basis servers are 55.9% and servers plus network 68.9%, and the dial now spans both. That sensitivity matters &mdash; at a 3-year life the project is NPV +$5.6B at 55.9% and <strong>NPV &minus;$4.1B at 68.9%</strong>, so the earlier &ldquo;drag not failure&rdquo; conclusion holds only if networking survives the refresh. <strong>Corrected refresh timing</strong> to clock from commissioning rather than t=0, so a delayed build no longer schedules a refresh before revenue starts. <strong>Replaced the IRR solver</strong>: refresh capex makes the flows non-conventional, so it now scans for multiple roots and reports &ldquo;ambiguous&rdquo; rather than returning one root from a bisection that assumed uniqueness; NPV is the primary criterion. Break-even is now explicitly <strong>NPV-zero revenue at the stated hurdle</strong>, one defined gate rather than an unlabelled mixture. Fixed a superseded $5.7B figure that survived in the supplier comparison table, three stale values in the embedded JSON, and prose saying a 3-year life means two refreshes when it means four. Removed ordinal credit ranking in favour of a named principal concern per company, since an order implying Oracle is safer than SpaceX contradicted Oracle's wider spread. Softened self-funding and off-balance-sheet language, added the ASC 842 recognition point, gave residual its own column, and replaced manufactured CDS and price dates in the CSV with per-record observation dates that are blank where unknown.</li>
@@ -1892,7 +2042,7 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v10.4",
+ "version": "v10.5",
  "updated": "2026-12-20",
  "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked.",
  "assumptions": {
@@ -2205,6 +2355,93 @@ Brand colours are each company's published palette value, used as data encoding 
                disc:+el.disc.value/100, delayMonths:+el.delay.value };
     }
 
+
+    // Visual views only: the same model supplies every plotted point and matrix cell.
+    function renderModelVisuals(p,m){
+      var svg = root.querySelector('#model-cash-chart');
+      if (svg){
+        var series = [{t:0,net:-p.build,cum:-p.build,disc:-p.build,repl:true,capex:p.build}].concat(m.rows);
+        var H = series.length - 1, min = 0, max = 0;
+        series.forEach(function(r){ min = Math.min(min,r.net,r.cum,r.disc); max = Math.max(max,r.net,r.cum,r.disc); });
+        var ideal = Math.max(1,(max-min)/5), power = Math.pow(10,Math.floor(Math.log10(ideal)));
+        var step = [1,2,2.5,5,10].map(function(v){return v*power;}).find(function(v){return v>=ideal;});
+        var low = Math.floor(min/step)*step, high = Math.ceil(max/step)*step;
+        if (high === low) high = low + step;
+        // Add a tick above zero if no positive result exists, to make zero readable.
+        if (high === 0) high = step;
+        var L=60,R=738,T=18,B=253;
+        var X=function(t){return L+(R-L)*t/H;}, Y=function(v){return B-(B-T)*(v-low)/(high-low);};
+        var n=function(v){return Math.round(v*100)/100;};
+        var signed=function(v){return (v < 0 ? '−' : v>0 ? '+' : '')+Math.abs(v).toFixed(1);};
+        var y0=Y(0), parts=[];
+        parts.push('<title id="model-cash-title">Cash-flow lifecycle for the current scenario</title>');
+        var summary = 'Initial spend '+fmtB(p.build)+'; first crossover '+(m.first===null?'not reached':m.first.toFixed(1)+' years')+
+          '; sustained recovery '+(m.sustained===null?'not reached':m.sustained.toFixed(1)+' years')+
+          '; discounted cumulative cash at horizon (NPV) '+fmtB(m.npv)+'.';
+        parts.push('<desc id="model-cash-desc">'+summary+' Exact annual values are in the cash-flow table below.</desc>');
+        for(var v=low;v<=high+step*1e-8;v+=step){
+          var yy=n(Y(v)),zero=Math.abs(v)<step*1e-8;
+          parts.push('<line x1="'+L+'" x2="'+R+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--'+(zero?'ink':'rule')+')" stroke-width="'+(zero?1.8:1)+'"/>');
+          parts.push('<text class="axis" x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end">'+(zero?'0':(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:2}))+'</text>');
+        }
+        parts.push('<text class="axis-label" x="'+(L-7)+'" y="12" text-anchor="end">$B</text>');
+        var bw=Math.min(22,(R-L)/H*.47);
+        series.forEach(function(r){
+          var xx=X(r.t),yy=Y(r.net),height=Math.max(.75,Math.abs(yy-y0));
+          var lbl='Year '+r.t+': net '+fmtB(r.net)+', '+(r.t===0?'build '+fmtB(r.capex):r.repl?'refresh '+fmtB(r.capex):'no refresh');
+          parts.push('<rect x="'+n(xx-bw/2)+'" y="'+n(Math.min(yy,y0))+'" width="'+n(bw)+'" height="'+n(height)+'" rx="1.5" fill="var(--'+(r.repl?'warn':'good')+')" fill-opacity=".55" stroke="var(--'+(r.repl?'warn':'good')+')" stroke-width=".75"><title>'+lbl+'</title></rect>');
+          if(r.t===0||r.t===H||H<=14||r.t%2===0){
+            parts.push('<text class="axis" x="'+n(xx)+'" y="273" text-anchor="middle">'+r.t+'</text>');
+          }
+        });
+        var line=function(k,style){
+          return '<polyline points="'+series.map(function(r){return n(X(r.t))+','+n(Y(r[k]));}).join(' ')+'" fill="none" '+style+' stroke-linecap="round" stroke-linejoin="round"/>';
+        };
+        parts.push(line('cum','stroke="var(--ink)" stroke-width="2.7"'));
+        parts.push(line('disc','stroke="var(--accent)" stroke-width="2.6" stroke-dasharray="6 4"'));
+        series.forEach(function(r){parts.push('<circle cx="'+n(X(r.t))+'" cy="'+n(Y(r.cum))+'" r="2.6" fill="var(--ink)"><title>Year '+r.t+' cumulative '+fmtB(r.cum)+', discounted '+fmtB(r.disc)+'</title></circle>');});
+        if(m.sustained!==null){
+          var sx=n(X(m.sustained)),sy=n(y0);
+          parts.push('<path d="M '+sx+' '+(sy-8)+' L '+(sx+8)+' '+sy+' L '+sx+' '+(sy+8)+' L '+(sx-8)+' '+sy+' Z" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.6"><title>Sustained recovery '+m.sustained.toFixed(1)+' years</title></path>');
+        }
+        if(m.first!==null){
+          parts.push('<circle cx="'+n(X(m.first))+'" cy="'+n(y0)+'" r="4.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"><title>First crossover '+m.first.toFixed(1)+' years</title></circle>');
+        }
+        parts.push('<text class="axis-label" x="'+(L+R)/2+'" y="295" text-anchor="middle">Years from initial build</text>');
+        svg.innerHTML=parts.join('');
+        var rr=m.rows.filter(function(r){return r.repl;}).map(function(r){return r.t;});
+        root.querySelector('#model-cash-summary').textContent=summary+' Refresh spending '+(rr.length?'falls in years '+rr.join(', '):'does not occur inside this horizon')+'. Crossovers are approximate.';
+      }
+      var tbody=root.querySelector('#model-heat tbody');
+      if(tbody){
+        var shares=[35,45,55.9,68.9,80], currentShare=+(p.repl*100).toFixed(1), cells=[], extreme=0;
+        if(shares.indexOf(currentShare)<0){ shares.push(currentShare); shares.sort(function(a,b){return a-b;}); }
+        shares.forEach(function(share){
+          for(var life=2;life<=8;life++){
+            var d=model(Object.assign({},p,{gpuLife:life,repl:share/100})).npv;
+            var isCurrent=life===p.gpuLife&&Math.abs(p.repl*100-share)<1e-7;
+            cells.push({share:share,life:life,npv:d,current:isCurrent});
+            extreme=Math.max(extreme,Math.abs(d));
+          }
+        });
+        var h='';
+        shares.forEach(function(share){
+          h+='<tr><th scope="row">'+share+'%'+(share===55.9?'<span class="base-hint">Servers only</span>':share===68.9?'<span class="base-hint">+ network</span>':'')+'</th>';
+          cells.filter(function(c){return c.share===share;}).forEach(function(c){
+            // Symmetric common magnitude scale anchored on zero; signs/values always visible.
+            var mag=extreme?Math.round(36*Math.abs(c.npv)/extreme):0;
+            var color=c.npv<0?'warn':'good';
+            var value=(c.npv<0?'−':c.npv>0?'+':'')+Math.abs(c.npv).toFixed(1);
+            if(c.npv!==0&&Math.abs(c.npv)<.05) value=(c.npv<0?'−':'&lt;')+(c.npv<0?'&lt;':'')+'0.1';
+            h+='<td'+(c.current?' class="current"':'')+' style="background:color-mix(in srgb,var(--'+color+') '+mag+'%,var(--card))" title="'+c.life+' year GPU life, '+share+'% refreshed: NPV '+(c.npv<0?'\u2212$':'$')+Math.abs(c.npv).toFixed(4)+'B'+(c.current?' (current scenario)':'')+'">'+value+'</td>';
+          });
+          h+='</tr>';
+        });
+        tbody.innerHTML=h;
+        root.querySelector('#model-heat-summary').textContent='Current dials: '+p.gpuLife+' years, '+(p.repl*100).toFixed(1)+'% refreshed; NPV '+fmtB(m.npv)+' at '+(p.disc*100).toFixed(1)+'%. Current cell outlined. Color intensity scales to the largest absolute NPV in this grid; signed cell values are primary.';
+      }
+    }
+
     function render(){
       var p = read();
       out('build').textContent = '$' + p.build + 'B';
@@ -2219,6 +2456,7 @@ Brand colours are each company's published palette value, used as data encoding 
       out('delay').textContent = el.delay.value + ' mo';
 
       var m = model(p), bz = npvZeroRevenue(p);
+      renderModelVisuals(p,m);
 
       res('first').textContent = m.first === null ? 'never' : m.first.toFixed(1) + ' yrs';
       res('first').style.color = m.first === null ? 'var(--warn)' : 'var(--ink)';
@@ -2362,3 +2600,4 @@ Brand colours are each company's published palette value, used as data encoding 
 </script>
 </body>
 </html>
+
