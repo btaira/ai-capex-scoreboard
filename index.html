@@ -174,6 +174,18 @@ a{color:var(--accent)}
 #cf-table tr.repl td{background:color-mix(in srgb,var(--warn) 14%,transparent)}
 #cf-table tr.paid td{background:color-mix(in srgb,var(--good) 13%,transparent)}
 @media print{.dials input[type=range]{display:none}.presets{display:none}}
+.illus{display:block;width:100%;max-width:720px;margin:22px auto;color:var(--ink)}
+.illus.hero{margin:18px 0 6px;max-width:100%}
+.rule-hand{display:block;width:100%;max-width:300px;margin:34px auto 30px;opacity:.4;color:var(--ink)}
+@media print{.illus{break-inside:avoid}}
+.verbar{display:flex;align-items:center;gap:0;flex-wrap:wrap;border:2.5px solid var(--ink);
+  border-radius:12px;overflow:hidden;box-shadow:3px 4px 0 var(--shadow);margin-bottom:18px;font-size:13.5px}
+.verbar>span{padding:7px 14px;border-right:2.5px solid var(--ink)}
+.verbar>span:last-child{border-right:none}
+.vb-ver{background:var(--accent);color:#fff;font-weight:700;letter-spacing:.5px}
+.vb-date{font-weight:700}
+.vb-fresh{color:var(--ink-soft);flex:1;min-width:200px}
+.vb-stale{background:var(--note-bg);font-weight:600}
 .exportbar{display:flex;gap:8px;flex-wrap:wrap}
 .exportbar button{font-family:var(--font-body);font-weight:700;font-size:12.5px;letter-spacing:.3px;
   padding:7px 14px;border-radius:10px;border:2.5px solid var(--ink);background:var(--card);
@@ -196,9 +208,69 @@ a{color:var(--accent)}
 <div class="wrap">
 
 <header>
-  <span class="eyebrow">Research board · 18 Dec 2026</span>
+  <div class="verbar">
+    <span class="vb-ver">v10.4</span>
+    <span class="vb-date">Updated 20 December 2026</span>
+    <span class="vb-stale">Prices 11&ndash;14 Dec</span>
+    <span class="vb-fresh">Next major refresh: Q4 earnings, late January 2027</span>
+  </div>
+  <span class="eyebrow">Research board</span>
   <h1>Who is paying for<br>the AI build-out?</h1>
   <p class="lede">Six companies will spend roughly <strong>$875&ndash;925 billion</strong> on capex this year, up about 75% on 2025. Five of the six have stopped generating free cash flow. Three of them could pay for it out of pocket and are borrowing anyway &mdash; and between them they use <strong>five different methods</strong> to keep the borrowing off their balance sheets.</p>
+
+<svg class="illus hero" viewBox="0 0 700 250" role="img" aria-label="Hand-drawn illustration of a data centre campus: a substation and power lines on the left feed rows of server halls, with cooling towers above and a stream of tokens and dollars rising from the roof.">
+  <title>The build-out, drawn</title>
+  <desc>A substation with pylons feeds power into three long server halls. Cooling units sit on the roofs. Above the campus a scatter of small symbols represents tokens going out and dollars coming back.</desc>
+  <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 196 L46 118 L64 196 M34 170 L58 170 M38 150 L54 150 M46 118 L46 104"/>
+    <path d="M30 104 L62 104 M34 96 L58 96"/>
+    <path d="M62 104 C 110 96, 150 110, 196 104"/>
+    <path d="M62 112 C 112 106, 152 120, 196 112"/>
+    <path d="M196 196 L214 118 L232 196 M202 170 L226 170 M206 150 L222 150 M214 118 L214 104"/>
+    <path d="M198 104 L230 104 M202 96 L226 96"/>
+    <path d="M232 106 C 268 102, 290 112, 318 110"/>
+  </g>
+  <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+    <rect x="318" y="150" width="112" height="48" rx="7" fill="var(--meta)" fill-opacity=".16"/>
+    <rect x="440" y="140" width="112" height="58" rx="7" fill="var(--msft)" fill-opacity=".18"/>
+    <rect x="562" y="156" width="104" height="42" rx="7" fill="var(--amzn)" fill-opacity=".18"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M334 162 L334 188 M350 162 L350 188 M366 162 L366 188 M382 162 L382 188 M398 162 L398 188 M414 162 L414 188"/>
+    <path d="M456 152 L456 188 M472 152 L472 188 M488 152 L488 188 M504 152 L504 188 M520 152 L520 188 M536 152 L536 188"/>
+    <path d="M578 168 L578 188 M594 168 L594 188 M610 168 L610 188 M626 168 L626 188 M642 168 L642 188"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M340 150 L340 138 Q340 130 348 130 Q356 130 356 138 L356 150"/>
+    <path d="M396 150 L396 138 Q396 130 404 130 Q412 130 412 138 L412 150"/>
+    <path d="M466 140 L466 126 Q466 118 474 118 Q482 118 482 126 L482 140"/>
+    <path d="M522 140 L522 126 Q522 118 530 118 Q538 118 538 126 L538 140"/>
+    <path d="M596 156 L596 144 Q596 136 604 136 Q612 136 612 144 L612 156"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4">
+    <path d="M348 126 q-7 -9 0 -17 q7 -8 0 -16"/>
+    <path d="M404 116 q-7 -9 0 -17 q7 -8 0 -16"/>
+    <path d="M474 104 q-7 -9 0 -17 q7 -8 0 -16"/>
+    <path d="M530 104 q-7 -9 0 -17 q7 -8 0 -16"/>
+    <path d="M604 122 q-7 -9 0 -17 q7 -8 0 -16"/>
+  </g>
+  <g font-family="var(--font-hand)" font-size="25" fill="currentColor" opacity=".8">
+    <text x="330" y="62">tokens out</text>
+    <text x="556" y="48">$ back?</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M430 66 q24 -10 48 0"/>
+    <path d="M470 60 l10 6 -10 6"/>
+    <path d="M548 66 q-26 -14 -52 -2"/>
+    <path d="M506 58 l-10 6 10 7"/>
+  </g>
+  <path d="M18 198 L682 198" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".55">
+    <text x="18" y="220">POWER IN</text>
+    <text x="326" y="220">~$50B PER GIGAWATT</text>
+    <text x="596" y="220">RETURNS?</text>
+  </g>
+</svg>
 
   <div class="defn" style="margin-top:20px;max-width:62ch">
     <b>Two words used throughout</b>
@@ -218,7 +290,6 @@ a{color:var(--accent)}
 
   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px">
     <span class="stamp">Not investment advice</span>
-    <span style="font-size:13.5px;color:var(--ink-soft)">v10.3 &middot; 20 Dec 2026</span>
     <span style="flex:1"></span>
     <div class="exportbar">
       <button type="button" data-x="print">Print / PDF</button>
@@ -241,6 +312,50 @@ a{color:var(--accent)}
     <em>A <strong>gigawatt</strong> is a billion watts of electrical capacity &mdash; roughly the output of one large nuclear reactor, or enough for about 750,000 US homes. A <strong>token</strong> is the unit AI models read and write: about three-quarters of an English word. <strong>Utilisation</strong> is the share of theoretical output actually delivered; it is the assumption that moves these numbers most, and almost nobody discloses theirs.</em>
   </div>
 
+<svg class="illus" viewBox="0 0 700 170" role="img" aria-label="Three drawings at the same scale showing what one gigawatt means: one large nuclear reactor, about 750,000 homes, and one AI campus costing roughly 38 to 50 billion dollars.">
+  <title>One gigawatt, three ways</title>
+  <desc>A nuclear cooling tower, a block of small houses, and a data centre campus, each labelled as roughly one gigawatt.</desc>
+  <g stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 128 C 58 96, 44 86, 48 52 L 108 52 C 112 86, 98 96, 98 128 Z"/>
+    <path d="M48 52 q30 10 60 0"/>
+    <path d="M72 44 q-9 -11 0 -20 q9 -9 0 -18" opacity=".45"/>
+    <path d="M90 44 q-9 -11 0 -20 q9 -9 0 -18" opacity=".3"/>
+    <path d="M30 128 L126 128"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round">
+    <g transform="translate(262,76)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <g transform="translate(294,76)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <g transform="translate(326,76)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <g transform="translate(246,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <g transform="translate(278,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <g transform="translate(310,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <g transform="translate(342,104)"><path d="M0 22 L0 8 L12 0 L24 8 L24 22 Z"/></g>
+    <path d="M238 128 L378 128" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+    <rect x="500" y="92" width="58" height="36" rx="5" fill="var(--accent)" fill-opacity=".15"/>
+    <rect x="566" y="80" width="58" height="48" rx="5" fill="var(--accent)" fill-opacity=".15"/>
+    <rect x="632" y="98" width="36" height="30" rx="5" fill="var(--accent)" fill-opacity=".15"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round">
+    <path d="M510 100 L510 122 M522 100 L522 122 M534 100 L534 122 M546 100 L546 122"/>
+    <path d="M576 88 L576 122 M588 88 L588 122 M600 88 L600 122 M612 88 L612 122"/>
+    <path d="M642 106 L642 122 M654 106 L654 122"/>
+  </g>
+  <path d="M492 128 L676 128" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+  <g font-family="var(--font-hand)" font-size="28" fill="currentColor" text-anchor="middle">
+    <text x="78" y="154">1 reactor</text>
+    <text x="308" y="154">750,000 homes</text>
+    <text x="584" y="154">1 AI campus</text>
+  </g>
+  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".55" text-anchor="middle">
+    <text x="78" y="26">ONE GIGAWATT</text>
+    <text x="308" y="26">ONE GIGAWATT</text>
+    <text x="584" y="26">ONE GIGAWATT &#183; ~$38&#8211;50B</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2" opacity=".35" stroke-dasharray="5 6"><path d="M178 80 L178 140 M432 80 L432 140"/></g>
+</svg>
+
   <div class="card">
     <h3 style="margin-bottom:4px">The chain</h3>
     <p class="cap" style="margin:0 0 4px">1 GW of power &rarr; chips &rarr; tokens &rarr; dollars</p>
@@ -259,34 +374,34 @@ a{color:var(--accent)}
     <svg viewBox="0 0 700 400" role="img" aria-label="A four-layer stack showing how one gigawatt is counted at different points. From the bottom: shell and power earning one to two billion a year, the infrastructure owner earning twelve to thirteen billion, the lab earning forty-seven to eighty-eight billion, and applications above that. Rent flows down the stack and each layer marks up the one below.">
       <title>One gigawatt, counted at four points in the stack</title>
       <desc>Four stacked layers. Shell and power at the bottom earns about one to two billion dollars per gigawatt per year. The infrastructure owner above it earns twelve to thirteen billion, a nine times markup. The lab above that earns forty-seven to eighty-eight billion, a 6.8 times markup. Applications sit on top. Rent flows downward; each layer pays the one beneath it.</desc>
-      <text x="340" y="16" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".8" fill="currentColor" opacity=".5">ONE GIGAWATT, FOUR PLACES TO COUNT IT</text>
+      <text x="340" y="16" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".8" fill="currentColor" opacity=".5">ONE GIGAWATT, FOUR PLACES TO COUNT IT</text>
       <rect x="120" y="28" width="430" height="58" rx="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 6"/>
-      <text x="138" y="50" font-family="Nunito,sans-serif" font-size="15.5" font-weight="700" fill="currentColor">4 &#183; Applications</text>
-      <text x="138" y="70" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor" opacity=".6">software built on the API</text>
-      <text x="532" y="63" text-anchor="end" font-family="Caveat,cursive" font-size="26" fill="currentColor" opacity=".5">more again</text>
+      <text x="138" y="50" font-family="var(--font-body)" font-size="15.5" font-weight="700" fill="currentColor">4 &#183; Applications</text>
+      <text x="138" y="70" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".6">software built on the API</text>
+      <text x="532" y="63" text-anchor="end" font-family="var(--font-hand)" font-size="26" fill="currentColor" opacity=".5">more again</text>
       <rect x="120" y="98" width="430" height="78" rx="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <text x="138" y="122" font-family="Nunito,sans-serif" font-size="15.5" font-weight="700" fill="currentColor">3 &#183; The lab</text>
-      <text x="138" y="142" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor" opacity=".6">OpenAI &#183; Anthropic</text>
-      <text x="138" y="163" font-family="Nunito,sans-serif" font-size="12" fill="currentColor" opacity=".5">not contracted</text>
-      <text x="532" y="150" text-anchor="end" font-family="Caveat,cursive" font-size="34" fill="currentColor">$47&#8211;88B</text>
+      <text x="138" y="122" font-family="var(--font-body)" font-size="15.5" font-weight="700" fill="currentColor">3 &#183; The lab</text>
+      <text x="138" y="142" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".6">OpenAI &#183; Anthropic</text>
+      <text x="138" y="163" font-family="var(--font-body)" font-size="12" fill="currentColor" opacity=".5">not contracted</text>
+      <text x="532" y="150" text-anchor="end" font-family="var(--font-hand)" font-size="34" fill="currentColor">$47&#8211;88B</text>
       <rect x="120" y="188" width="430" height="78" rx="13" fill="#6B5BD2" fill-opacity=".13" stroke="currentColor" stroke-width="4"/>
-      <text x="138" y="212" font-family="Nunito,sans-serif" font-size="15.5" font-weight="700" fill="currentColor">2 &#183; Infrastructure owner</text>
-      <text x="138" y="232" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor" opacity=".6">MSFT &#183; ORCL &#183; AMZN &#183; GOOGL</text>
-      <text x="138" y="253" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="currentColor">contracted</text>
-      <text x="532" y="240" text-anchor="end" font-family="Caveat,cursive" font-size="34" fill="currentColor">$12&#8211;13B</text>
+      <text x="138" y="212" font-family="var(--font-body)" font-size="15.5" font-weight="700" fill="currentColor">2 &#183; Infrastructure owner</text>
+      <text x="138" y="232" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".6">MSFT &#183; ORCL &#183; AMZN &#183; GOOGL</text>
+      <text x="138" y="253" font-family="var(--font-body)" font-size="12" font-weight="700" fill="currentColor">contracted</text>
+      <text x="532" y="240" text-anchor="end" font-family="var(--font-hand)" font-size="34" fill="currentColor">$12&#8211;13B</text>
       <rect x="120" y="278" width="430" height="58" rx="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <text x="138" y="300" font-family="Nunito,sans-serif" font-size="15.5" font-weight="700" fill="currentColor">1 &#183; Shell &amp; power</text>
-      <text x="138" y="320" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor" opacity=".6">Blue Owl &#183; Vantage &#183; Crusoe</text>
-      <text x="532" y="313" text-anchor="end" font-family="Caveat,cursive" font-size="31" fill="currentColor">~$1&#8211;2B</text>
+      <text x="138" y="300" font-family="var(--font-body)" font-size="15.5" font-weight="700" fill="currentColor">1 &#183; Shell &amp; power</text>
+      <text x="138" y="320" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".6">Blue Owl &#183; Vantage &#183; Crusoe</text>
+      <text x="532" y="313" text-anchor="end" font-family="var(--font-hand)" font-size="31" fill="currentColor">~$1&#8211;2B</text>
       <path d="M596 226 L596 182" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M588 190 L596 180 L604 190" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="614" y="214" font-family="Caveat,cursive" font-size="28" fill="currentColor">&#215;6.8</text>
+      <text x="614" y="214" font-family="var(--font-hand)" font-size="28" fill="currentColor">&#215;6.8</text>
       <path d="M596 314 L596 272" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M588 280 L596 270 L604 280" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="614" y="302" font-family="Caveat,cursive" font-size="28" fill="currentColor">&#215;9</text>
+      <text x="614" y="302" font-family="var(--font-hand)" font-size="28" fill="currentColor">&#215;9</text>
       <path d="M92 108 L92 320" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 7"/>
       <path d="M84 312 L92 322 L100 312" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="78" y="214" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" fill="currentColor" transform="rotate(-90 78 214)">RENT FLOWS DOWN</text>
+      <text x="78" y="214" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="currentColor" transform="rotate(-90 78 214)">RENT FLOWS DOWN</text>
     </svg>
     <p class="cap">Markups are per serving gigawatt, from the figures in the table below. Nobody in this diagram is wrong &mdash; they are measuring different businesses that happen to sit on the same concrete.</p>
 
@@ -346,6 +461,42 @@ a{color:var(--accent)}
     <p>$12.5B of revenue less Epoch's full $8.51B cost of ownership leaves <strong>+$3.99B a year</strong> &mdash; an economic surplus worth <strong>10.5% of the $38B invested</strong>, after capital recovery and financing are already charged. <strong>This is not an IRR or a total investor return</strong>; it is annual surplus as a percentage of initial capital, and a discounted cash-flow IRR would be a different number.</p>
     <p>A $50B build cannot reuse Epoch's $8.5B, which is costed on $38B. Scaling the capital recovery gives roughly <strong>$10.0B + $0.9B = $10.9B</strong> of annual cost, leaving about <strong>$1.6B &mdash; 3.2%</strong>. An earlier version of this page said 8.0%, which reused the $38B cost line against a $50B build.</p>
 
+<svg class="illus" viewBox="0 0 700 200" role="img" aria-label="Three identical chips drawn at years one, three and five, with value bars beneath. The bar is full at year one, roughly a third at year three where Moody's assumes little recovery value, and near zero at year five where Epoch's assumed life ends.">
+  <title>How long does a GPU earn?</title>
+  <desc>Three chips with declining value bars at years one, three and five, marking Burry's two-to-three year estimate, Moody's assumption of little to no recovery value after year three, and the five-year life the companies depreciate over.</desc>
+  <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+    <rect x="52" y="30" width="82" height="60" rx="6" fill="var(--good)" fill-opacity=".2"/>
+    <rect x="300" y="30" width="82" height="60" rx="6" fill="var(--warn)" fill-opacity=".18"/>
+    <rect x="548" y="30" width="82" height="60" rx="6" fill="none"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <g><path d="M70 48 h46 M70 60 h46 M70 72 h30"/></g>
+    <g transform="translate(248,0)"><path d="M70 48 h46 M70 60 h30"/></g>
+    <g transform="translate(496,0)" opacity=".45"><path d="M70 48 h22"/></g>
+    <path d="M52 44 h-12 M52 60 h-12 M52 76 h-12 M134 44 h12 M134 60 h12 M134 76 h12"/>
+    <path d="M300 44 h-12 M300 60 h-12 M300 76 h-12 M382 44 h12 M382 60 h12 M382 76 h12"/>
+    <path d="M548 44 h-12 M548 60 h-12 M548 76 h-12 M630 44 h12 M630 60 h12 M630 76 h12"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+    <rect x="34" y="110" width="118" height="20" rx="5" fill="none"/>
+    <rect x="34" y="110" width="118" height="20" rx="5" fill="var(--good)" fill-opacity=".55"/>
+    <rect x="282" y="110" width="118" height="20" rx="5" fill="none"/>
+    <rect x="282" y="110" width="40" height="20" rx="5" fill="var(--warn)" fill-opacity=".5"/>
+    <rect x="530" y="110" width="118" height="20" rx="5" fill="none"/>
+    <rect x="530" y="110" width="7" height="20" rx="3" fill="currentColor" fill-opacity=".3"/>
+  </g>
+  <g font-family="var(--font-hand)" font-size="30" fill="currentColor" text-anchor="middle">
+    <text x="93" y="158">Year 1</text><text x="341" y="158">Year 3</text><text x="589" y="158">Year 5</text>
+  </g>
+  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".65" text-anchor="middle">
+    <text x="93" y="180">full earning power</text>
+    <text x="341" y="180">Burry: already spent</text>
+    <text x="341" y="196">Moody&#8217;s: little recovery value</text>
+    <text x="589" y="180">Epoch and company books</text>
+    <text x="589" y="196">assume it lasts to here</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2" opacity=".3" stroke-dasharray="5 6"><path d="M216 24 L216 150 M464 24 L464 150"/></g>
+</svg>
     <div class="note" style="margin-bottom:0">
       <span class="hand">What the corrected model actually says</span>
       A gigawatt pays back its cash in <strong>3.3 to 4.3 years</strong> and earns a positive economic return. Epoch assumes a <strong>five-year</strong> server life, so on those assumptions the asset <em>does</em> outlive its payback &mdash; with a year or two to spare. The argument is not settled by that, it is relocated: Burry puts the real economic life at <strong>2&ndash;3 years</strong>, and Moody's, rating SpaceX's chip deal, assumed <em>&ldquo;low to no equipment recovery value after year three.&rdquo;</em> <strong>At a five-year life the economics work. At three, they are marginal.</strong> The argument now rests on an empirical question rather than on arithmetic.
@@ -662,37 +813,37 @@ a{color:var(--accent)}
       <title>Most recent quarterly free cash flow, all six</title>
       <desc>Microsoft is the only bar above the zero line at plus 18.6 billion dollars. Below it: Meta at minus 2.1 billion, Alphabet at minus 9.1 billion, SpaceX at minus 10.0 billion, Oracle at minus 24.4 billion, and Amazon deepest at minus 34.8 billion.</desc>
       <line x1="20" y1="130" x2="680" y2="130" stroke="currentColor" stroke-width="2.5"/>
-      <text x="20" y="122" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor" opacity=".55">zero</text>
+      <text x="20" y="122" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".55">zero</text>
 
       <rect x="28" y="56" width="78" height="74" rx="6" fill="#00A4EF" stroke="currentColor" stroke-width="2.5"/>
-      <text x="67" y="46" text-anchor="middle" font-family="Caveat,cursive" font-size="29" fill="currentColor">+$18.6B</text>
+      <text x="67" y="46" text-anchor="middle" font-family="var(--font-hand)" font-size="29" fill="currentColor">+$18.6B</text>
       <rect x="23" y="138" width="88" height="25" rx="8" fill="#00A4EF" stroke="currentColor" stroke-width="2.5"/>
-      <text x="67" y="155" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#00344D">MSFT</text>
+      <text x="67" y="155" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#00344D">MSFT</text>
 
       <rect x="140" y="130" width="78" height="9" rx="4" fill="#0668E1" stroke="currentColor" stroke-width="2.5"/>
-      <text x="179" y="160" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="currentColor">&minus;$2.1B</text>
+      <text x="179" y="160" text-anchor="middle" font-family="var(--font-hand)" font-size="27" fill="currentColor">&minus;$2.1B</text>
       <rect x="135" y="170" width="88" height="25" rx="8" fill="#0668E1" stroke="currentColor" stroke-width="2.5"/>
-      <text x="179" y="187" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">META</text>
+      <text x="179" y="187" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">META</text>
 
       <rect x="252" y="130" width="78" height="36" rx="6" fill="#4285F4" stroke="currentColor" stroke-width="2.5"/>
-      <text x="291" y="187" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="currentColor">&minus;$9.1B</text>
+      <text x="291" y="187" text-anchor="middle" font-family="var(--font-hand)" font-size="27" fill="currentColor">&minus;$9.1B</text>
       <rect x="243" y="197" width="96" height="25" rx="8" fill="#4285F4" stroke="currentColor" stroke-width="2.5"/>
-      <text x="291" y="214" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#0A2A5C">GOOGL</text>
+      <text x="291" y="214" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#0A2A5C">GOOGL</text>
 
       <rect x="364" y="130" width="78" height="40" rx="6" fill="#005288" stroke="currentColor" stroke-width="2.5"/>
-      <text x="403" y="191" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="currentColor">&minus;$10.0B</text>
+      <text x="403" y="191" text-anchor="middle" font-family="var(--font-hand)" font-size="27" fill="currentColor">&minus;$10.0B</text>
       <rect x="359" y="201" width="88" height="25" rx="8" fill="#005288" stroke="currentColor" stroke-width="2.5"/>
-      <text x="403" y="218" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">SPCX</text>
+      <text x="403" y="218" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">SPCX</text>
 
       <rect x="476" y="130" width="78" height="98" rx="6" fill="#C74634" stroke="currentColor" stroke-width="2.5"/>
-      <text x="515" y="249" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="currentColor">&minus;$24.4B</text>
+      <text x="515" y="249" text-anchor="middle" font-family="var(--font-hand)" font-size="27" fill="currentColor">&minus;$24.4B</text>
       <rect x="471" y="259" width="88" height="25" rx="8" fill="#C74634" stroke="currentColor" stroke-width="2.5"/>
-      <text x="515" y="276" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">ORCL</text>
+      <text x="515" y="276" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">ORCL</text>
 
       <rect x="588" y="130" width="78" height="139" rx="6" fill="#FF9900" stroke="currentColor" stroke-width="2.5"/>
-      <text x="627" y="290" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="currentColor">&minus;$34.8B</text>
+      <text x="627" y="290" text-anchor="middle" font-family="var(--font-hand)" font-size="27" fill="currentColor">&minus;$34.8B</text>
       <rect x="583" y="300" width="88" height="25" rx="8" fill="#FF9900" stroke="currentColor" stroke-width="2.5"/>
-      <text x="627" y="317" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#4A2800">AMZN</text>
+      <text x="627" y="317" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#4A2800">AMZN</text>
     </svg>
     <p class="cap"><strong>Each company's most recent reported quarter, and the periods are not identical.</strong> Microsoft, Meta, Alphabet, Amazon and SpaceX are all July&ndash;September 2026. Oracle's is its fiscal Q2, September&ndash;November, reported 14 December &mdash; two months later than the rest, so it captures a later and more intense phase of spending. Treat the Oracle bar as directionally comparable, not like-for-like.</p>
     <p class="cap">SpaceX: operating cash flow $9.63B less capex $19.59B. Its trailing twelve-month figure is &minus;$39.2B, and management guides Q4 capex to <strong>$35&ndash;40B</strong> &mdash; roughly double this quarter &mdash; so its next bar should be far deeper. Amazon's trailing figure is &minus;$42.4B against +$14.8B a year earlier; Alphabet swung from +$24.5B.</p>
@@ -803,6 +954,60 @@ a{color:var(--accent)}
     </div>
   </div>
 
+<svg class="illus" viewBox="0 0 700 300" role="img" aria-label="A spectrum of the six companies arranged by how far the borrowing sits from their own balance sheet. Amazon at 25 percent and Meta at 20 percent keep a minority stake in a vehicle they part-own. SpaceX built a vehicle but keeps no stake. Oracle is a tenant in someone else's vehicle with no stake. Alphabet guarantees other people's debt and Microsoft uses ordinary leases, neither with a vehicle at all.">
+  <title>Five ways to keep it off the books</title>
+  <desc>Six tickers placed along an axis running from a vehicle you part-own, through a vehicle you do not own, to no vehicle at all. Stake percentages and the method are shown under each.</desc>
+  <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M30 158 L670 158"/>
+    <path d="M30 152 L30 164 M240 152 L240 164 M462 152 L462 164 M670 152 L670 164"/>
+  </g>
+  <g font-family="var(--font-body)" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">
+    <text x="135" y="186">A VEHICLE YOU PART&#8211;OWN</text>
+    <text x="351" y="186">A VEHICLE YOU DON&#8217;T OWN</text>
+    <text x="566" y="186">NO VEHICLE AT ALL</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+    <rect x="42" y="98" width="68" height="30" rx="7" fill="var(--amzn)" fill-opacity=".9"/>
+    <rect x="152" y="98" width="68" height="30" rx="7" fill="var(--meta)" fill-opacity=".9"/>
+    <rect x="266" y="98" width="68" height="30" rx="7" fill="var(--spcx)" fill-opacity=".9"/>
+    <rect x="382" y="98" width="68" height="30" rx="7" fill="var(--orcl)" fill-opacity=".9"/>
+    <rect x="496" y="98" width="68" height="30" rx="7" fill="var(--googl)" fill-opacity=".9"/>
+    <rect x="602" y="98" width="68" height="30" rx="7" fill="var(--msft)" fill-opacity=".9"/>
+  </g>
+  <g font-family="var(--font-body)" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing=".5">
+    <text x="76" y="118">AMZN</text><text x="186" y="118">META</text><text x="300" y="118">SPCX</text>
+    <text x="416" y="118">ORCL</text><text x="530" y="118">GOOGL</text><text x="636" y="118">MSFT</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round">
+    <path d="M76 128 L76 152 M186 128 L186 152 M300 128 L300 152 M416 128 L416 152 M530 128 L530 152 M636 128 L636 152"/>
+  </g>
+  <g font-family="var(--font-hand)" font-size="29" fill="currentColor" text-anchor="middle">
+    <text x="76" y="84">25%</text><text x="186" y="84">20%</text>
+    <text x="300" y="84">0%</text><text x="416" y="84">0%</text>
+    <text x="530" y="84">&#8212;</text><text x="636" y="84">&#8212;</text>
+  </g>
+  <g font-family="var(--font-body)" font-size="11.5" fill="currentColor" opacity=".7" text-anchor="middle">
+    <text x="76" y="62">STAKE KEPT</text><text x="186" y="62">STAKE KEPT</text>
+    <text x="300" y="62">BUILT IT</text><text x="416" y="62">RENTS IT</text>
+    <text x="530" y="62">GUARANTEE</text><text x="636" y="62">LEASES</text>
+  </g>
+  <g font-family="var(--font-body)" font-size="11.5" fill="currentColor" opacity=".8" text-anchor="middle">
+    <text x="76" y="212">sale&#8211;leaseback</text><text x="76" y="226">into a JV</text>
+    <text x="186" y="212">minority JV</text><text x="186" y="226">issues bonds</text>
+    <text x="300" y="212">SPV buys chips,</text><text x="300" y="226">leases them back</text>
+    <text x="416" y="212">tenant in</text><text x="416" y="226">someone else&#8217;s</text>
+    <text x="530" y="212">backstops other</text><text x="530" y="226">people&#8217;s debt</text>
+    <text x="636" y="212">ordinary leases,</text><text x="636" y="226">enormous scale</text>
+  </g>
+  <g stroke="var(--warn)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M378 250 q38 -16 76 0"/>
+  </g>
+  <g font-family="var(--font-hand)" font-size="26" fill="var(--warn)" text-anchor="middle">
+    <text x="416" y="274">all of the obligation,</text>
+    <text x="416" y="298">none of the equity</text>
+  </g>
+</svg>
+
   <div class="note">
     <span class="hand">The useful distinction</span>
     Meta and Amazon both land <em>just above</em> a minority stake &mdash; 20% and 25%. That is enough to share in the asset's upside while staying outside the accounts. <strong>Inference, not a stated fact:</strong> those numbers look chosen rather than incidental. Alphabet and Microsoft take the opposite route and keep no ownership at all. Oracle is the one with the worst of both: all of the obligation, none of the equity.
@@ -880,9 +1085,43 @@ a{color:var(--accent)}
       <p style="font-size:15px;margin-bottom:10px">The BIS counts over <strong>$200B</strong> of private-credit loans to AI companies. An FT analysis found $120B+ of debt and equity in data-centre SPVs from PIMCO, BlackRock, Apollo, Blue Owl and JPMorgan.</p>
       <p style="font-size:15px;margin-bottom:0">Single tickets of $15&ndash;38B have pushed banks into their own concentration limits &mdash; a $38B JPMorgan and MUFG package for two Vantage sites leased to Oracle took about eight months to syndicate.</p>
     </div>
-    <div class="tile">
+    <div class="tile" style="grid-column:1/-1">
       <h4 style="margin-bottom:8px">4 &middot; Circular financing</h4>
       <p style="font-size:15px;margin-bottom:10px">A supplier invests in a customer, who then buys the supplier's product. Revenue is recognised, but the cash has gone round in a loop rather than arriving from outside the system.</p>
+      <svg class="illus" viewBox="0 0 700 290" role="img" aria-label="Diagram of circular financing: a supplier gives equity or investment to a customer, the customer places orders back with the supplier, and the supplier books the revenue, which lifts its share price and makes the equity it gave away more valuable.">
+  <title>The circular financing loop</title>
+  <desc>Four boxes in a ring. A supplier gives equity or cash to a customer. The customer places orders. The supplier books revenue. The share price rises, which raises the value of the equity given away, returning to the start.</desc>
+  <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+    <rect x="236" y="14" width="228" height="56" rx="13" fill="var(--accent)" fill-opacity=".13"/>
+    <rect x="474" y="112" width="212" height="56" rx="13" fill="none"/>
+    <rect x="236" y="214" width="228" height="56" rx="13" fill="none"/>
+    <rect x="14" y="112" width="212" height="56" rx="13" fill="none"/>
+  </g>
+  <g font-family="var(--font-body)" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">
+    <text x="350" y="40">SUPPLIER</text><text x="580" y="138">CUSTOMER</text>
+    <text x="350" y="240">REVENUE BOOKED</text><text x="120" y="138">SHARE PRICE RISES</text>
+  </g>
+  <g font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".6" text-anchor="middle">
+    <text x="350" y="59">AMD &#183; Nvidia &#183; Marvell</text><text x="580" y="157">OpenAI &#183; Meta &#183; Anthropic</text>
+    <text x="350" y="259">counted as a sale</text><text x="120" y="157">the equity is worth more</text>
+  </g>
+  <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M464 48 C 530 54, 560 76, 572 106"/><path d="M564 92 L574 112 L554 110"/>
+    <path d="M572 174 C 556 212, 500 236, 466 242"/><path d="M482 232 L464 243 L478 254"/>
+    <path d="M236 242 C 180 234, 140 208, 126 174"/><path d="M136 188 L124 170 L144 168"/>
+    <path d="M126 106 C 140 72, 182 54, 236 48"/><path d="M218 38 L238 48 L220 60"/>
+  </g>
+  <g font-family="var(--font-hand)" font-size="26" fill="currentColor"
+     stroke="var(--card)" stroke-width="8" paint-order="stroke" stroke-linejoin="round">
+    <text x="486" y="92">gives equity</text>
+    <text x="474" y="222">places orders</text>
+    <text x="128" y="222">books the sale</text>
+    <text x="140" y="92">stock re-rates</text>
+  </g>
+  <g font-family="var(--font-hand)" font-size="27" fill="var(--warn)" text-anchor="middle">
+    <text x="350" y="150">where does</text><text x="350" y="178">outside cash enter?</text>
+  </g>
+</svg>
       <p style="font-size:15px;margin-bottom:0">Nvidia's AI financing web &mdash; reported in the hundreds of billions, including weighing a financing guarantee for OpenAI &mdash; is the focal point. Whether this is ordinary strategic investment or demand that would not otherwise exist is the live argument, and the filings alone do not settle it.</p>
     </div>
   </div>
@@ -984,22 +1223,22 @@ a{color:var(--accent)}
         <title>Hyperion joint venture structure</title>
         <desc>Blue Owl contributes 23 billion dollars for 80 percent, Meta 5.8 billion for 20 percent. The joint venture issues 27.3 billion of senior secured notes at 6.581 percent due 2049, owns the campus, and leases it back to Meta from 2029.</desc>
         <rect x="18" y="18" width="200" height="74" rx="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <text x="118" y="46" text-anchor="middle" font-family="Nunito,sans-serif" font-size="15" font-weight="700" fill="currentColor">Blue Owl funds</text>
-        <text x="118" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">80% &middot; $23.0B equity</text>
+        <text x="118" y="46" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="currentColor">Blue Owl funds</text>
+        <text x="118" y="68" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">80% &middot; $23.0B equity</text>
         <rect x="482" y="18" width="200" height="74" rx="14" fill="#0668E1" stroke="currentColor" stroke-width="2.5"/>
         <rect x="538" y="30" width="88" height="25" rx="8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-        <text x="582" y="47" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">META</text>
-        <text x="582" y="76" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="#FFFFFF">20% &middot; $5.8B equity</text>
+        <text x="582" y="47" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">META</text>
+        <text x="582" y="76" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="#FFFFFF">20% &middot; $5.8B equity</text>
         <path d="M118 96 L118 126 L300 126 L300 146" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M582 96 L582 126 L400 126 L400 146" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <rect x="150" y="148" width="400" height="86" rx="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
-        <text x="350" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-size="15" font-weight="700" fill="currentColor">Joint venture &middot; Beignet Investor LLC</text>
-        <text x="350" y="201" text-anchor="middle" font-family="Caveat,cursive" font-size="29" fill="currentColor">issues $27.3B of bonds</text>
-        <text x="350" y="222" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">6.581% &middot; due 2049 &middot; A+ rated &middot; owns the campus</text>
+        <text x="350" y="176" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="currentColor">Joint venture &middot; Beignet Investor LLC</text>
+        <text x="350" y="201" text-anchor="middle" font-family="var(--font-hand)" font-size="29" fill="currentColor">issues $27.3B of bonds</text>
+        <text x="350" y="222" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">6.581% &middot; due 2049 &middot; A+ rated &middot; owns the campus</text>
         <path d="M350 238 L350 266" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M342 258 L350 268 L358 258" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <rect x="150" y="268" width="400" height="50" rx="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6"/>
-        <text x="350" y="299" text-anchor="middle" font-family="Nunito,sans-serif" font-size="14.5" font-weight="700" fill="currentColor">Leases back to Meta from 2029 &middot; up to 20 years</text>
+        <text x="350" y="299" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="currentColor">Leases back to Meta from 2029 &middot; up to 20 years</text>
       </svg>
       <p class="cap">The Hyperion campus, Richland Parish, Louisiana &mdash; the largest private capital transaction on record for a single data centre. Because Meta holds only 20%, the $27.3B never touches its balance sheet. Meta's disclosed maximum exposure to these ventures is $68.4B, against a carrying value of $4.73B.</p>
       <div class="note" style="margin-bottom:0">
@@ -1223,20 +1462,20 @@ a{color:var(--accent)}
         <title>AWS &ndash; Blackstone sale-leaseback</title>
         <desc>Blackstone Digital Infrastructure Trust buys 75 percent of two joint ventures for about 5 billion dollars at a 7 percent cap rate. AWS retains 25 percent. The joint ventures hold 13 newly built powered shells across two campuses, and AWS leases back 100 percent on a triple net basis for an initial 12 years, extendable to 32.</desc>
         <rect x="18" y="16" width="214" height="70" rx="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <text x="125" y="43" text-anchor="middle" font-family="Nunito,sans-serif" font-size="14.5" font-weight="700" fill="currentColor">Blackstone BXDC</text>
-        <text x="125" y="65" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">75% &middot; ~$5B &middot; 7.0% cap</text>
+        <text x="125" y="43" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="currentColor">Blackstone BXDC</text>
+        <text x="125" y="65" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">75% &middot; ~$5B &middot; 7.0% cap</text>
         <rect x="468" y="16" width="214" height="70" rx="14" fill="#FF9900" stroke="currentColor" stroke-width="2.5"/>
         <rect x="531" y="27" width="88" height="25" rx="8" fill="none" stroke="#4A2800" stroke-width="2"/>
-        <text x="575" y="44" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#4A2800">AMZN</text>
-        <text x="575" y="73" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="#4A2800">retains 25%</text>
+        <text x="575" y="44" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#4A2800">AMZN</text>
+        <text x="575" y="73" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="#4A2800">retains 25%</text>
         <path d="M125 90 L125 118 L300 118 L300 136" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M575 90 L575 118 L400 118 L400 136" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <rect x="150" y="138" width="400" height="60" rx="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
-        <text x="350" y="163" text-anchor="middle" font-family="Nunito,sans-serif" font-size="14.5" font-weight="700" fill="currentColor">Two joint ventures</text>
-        <text x="350" y="186" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">13 newly built powered shells &middot; two campuses</text>
+        <text x="350" y="163" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="currentColor">Two joint ventures</text>
+        <text x="350" y="186" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">13 newly built powered shells &middot; two campuses</text>
         <path d="M350 202 L350 226" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M342 218 L350 228 L358 218" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="350" y="245" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="currentColor">AWS leases back 100% &middot; 12 yrs, up to 32</text>
+        <text x="350" y="245" text-anchor="middle" font-family="var(--font-hand)" font-size="27" fill="currentColor">AWS leases back 100% &middot; 12 yrs, up to 32</text>
       </svg>
       <p class="cap">Announced November 2026, closing expected in Q4. The 25% Amazon keeps is just above a minority stake &mdash; enough to share the upside, not enough to consolidate.</p>
       <p style="margin-top:14px">A second pattern runs alongside it: <strong>parent guarantees on subsidiary leases.</strong> Amazon Data Services signed a 15-year, roughly $5.5B lease with Cipher for the Black Pearl site in October 2025, with Amazon.com guaranteeing the payments &mdash; though Amazon can terminate after a 120-day delivery delay or a grid outage lasting more than 180 days. Those exit rights are more generous than anything Meta or Oracle has disclosed.</p>
@@ -1310,15 +1549,15 @@ a{color:var(--accent)}
         <title>Abilene &mdash; Oracle as tenant only</title>
         <desc>A joint venture of Blue Owl, Crusoe and Primary Digital Infrastructure owns the roughly 15 billion dollar Abilene campus. JPMorgan led a 2.3 billion construction loan for phase one and 7.1 billion for phase two, about 9.4 billion in total, close to two thirds of project value. Oracle leases the campus for 15 years and holds no equity.</desc>
         <rect x="100" y="16" width="500" height="74" rx="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <text x="350" y="43" text-anchor="middle" font-family="Nunito,sans-serif" font-size="14.5" font-weight="700" fill="currentColor">Blue Owl &middot; Crusoe &middot; Primary Digital Infrastructure</text>
-        <text x="350" y="66" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">own 100% of the ~$15B campus &middot; Oracle owns none of it</text>
-        <text x="350" y="83" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">~$9.4B JPMorgan-led construction loans &middot; ~2/3 debt</text>
+        <text x="350" y="43" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="currentColor">Blue Owl &middot; Crusoe &middot; Primary Digital Infrastructure</text>
+        <text x="350" y="66" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">own 100% of the ~$15B campus &middot; Oracle owns none of it</text>
+        <text x="350" y="83" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">~$9.4B JPMorgan-led construction loans &middot; ~2/3 debt</text>
         <path d="M350 94 L350 124" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M342 116 L350 126 L358 116" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <rect x="150" y="128" width="400" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6"/>
-        <text x="350" y="162" text-anchor="middle" font-family="Caveat,cursive" font-size="29" fill="currentColor">leases to Oracle for 15 years</text>
+        <text x="350" y="162" text-anchor="middle" font-family="var(--font-hand)" font-size="29" fill="currentColor">leases to Oracle for 15 years</text>
         <rect x="282" y="198" width="136" height="36" rx="11" fill="#C74634" stroke="currentColor" stroke-width="2.5"/>
-        <text x="350" y="222" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">ORCL &middot; tenant only</text>
+        <text x="350" y="222" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">ORCL &middot; tenant only</text>
       </svg>
       <p class="cap">Phase one construction loan $2.3B, phase two $7.1B, both JPMorgan-led. Blue Owl described its funds as anchoring roughly $15B of project value through phase two.</p>
       <p style="margin-top:14px">The result sits in Oracle's <strong>$288B of leases not yet commenced</strong> &mdash; third largest of the five on a far smaller company.</p>
@@ -1413,23 +1652,23 @@ a{color:var(--accent)}
         <title>Saturn Funding Trust &mdash; chip-backed SPV</title>
         <desc>Goldman Sachs and Apollo arranged roughly 32 billion dollars of notes backed by Nvidia chips, about 44 billion including senior and subordinated tranches. The largest piece, 25.2 billion of Class A3 notes, priced at 8.259 percent against a 5.95 percent investment grade average. Pimco took about 4 billion and Blue Owl participated. The trust buys the GPUs and leases them back to SpaceX for about five years.</desc>
         <rect x="18" y="16" width="300" height="74" rx="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <text x="168" y="42" text-anchor="middle" font-family="Nunito,sans-serif" font-size="14.5" font-weight="700" fill="currentColor">Goldman Sachs &middot; Apollo arrange</text>
-        <text x="168" y="64" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">Pimco ~$4B &middot; Blue Owl also in</text>
-        <text x="168" y="82" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="currentColor">~$44B incl. subordinated</text>
+        <text x="168" y="42" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="currentColor">Goldman Sachs &middot; Apollo arrange</text>
+        <text x="168" y="64" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">Pimco ~$4B &middot; Blue Owl also in</text>
+        <text x="168" y="82" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="currentColor">~$44B incl. subordinated</text>
         <rect x="382" y="16" width="300" height="74" rx="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6"/>
-        <text x="532" y="40" text-anchor="middle" font-family="Nunito,sans-serif" font-size="14.5" font-weight="700" fill="currentColor">Collateral: Nvidia GPUs</text>
-        <text x="532" y="62" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="currentColor">but rent is owed regardless</text>
-        <text x="532" y="80" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor">hell-or-high-water &middot; no residual guarantee</text>
+        <text x="532" y="40" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="currentColor">Collateral: Nvidia GPUs</text>
+        <text x="532" y="62" text-anchor="middle" font-family="var(--font-hand)" font-size="26" fill="currentColor">but rent is owed regardless</text>
+        <text x="532" y="80" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" fill="currentColor">hell-or-high-water &middot; no residual guarantee</text>
         <path d="M168 94 L168 116 L300 116 L300 132" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M532 94 L532 116 L400 116 L400 132" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <rect x="150" y="134" width="400" height="76" rx="14" fill="none" stroke="currentColor" stroke-width="3.5"/>
-        <text x="350" y="160" text-anchor="middle" font-family="Nunito,sans-serif" font-size="15" font-weight="700" fill="currentColor">Saturn Funding Trust</text>
-        <text x="350" y="184" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="currentColor">$25.2B Class A3 at 8.259%</text>
-        <text x="350" y="202" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" fill="currentColor">vs 5.95% average investment grade that day</text>
+        <text x="350" y="160" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="currentColor">Saturn Funding Trust</text>
+        <text x="350" y="184" text-anchor="middle" font-family="var(--font-hand)" font-size="28" fill="currentColor">$25.2B Class A3 at 8.259%</text>
+        <text x="350" y="202" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" fill="currentColor">vs 5.95% average investment grade that day</text>
         <path d="M350 214 L350 234" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M342 226 L350 236 L358 226" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <rect x="246" y="222" width="208" height="34" rx="11" fill="#005288" stroke="currentColor" stroke-width="2.5"/>
-        <text x="350" y="245" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">leases to SPCX ~5 years</text>
+        <text x="350" y="245" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="#FFFFFF">leases to SPCX ~5 years</text>
       </svg>
       <p class="cap">The trust buys the chips and rents them to SpaceX, so the borrowing sits outside SpaceX's balance sheet &mdash; the same mechanism as Hyperion, applied to equipment instead of property.</p>
     </div>
@@ -1538,6 +1777,41 @@ a{color:var(--accent)}
 </section>
 
 <section>
+  <span class="eyebrow">Keeping it current</span>
+  <h2>What goes stale, and how fast</h2>
+  <p class="lede" style="margin-bottom:18px">This board mixes figures with very different shelf lives. Refreshing all of it on one schedule would be wasted work; refreshing none of it would make the entry levels dangerous. The split:</p>
+
+  <div class="card">
+    <div class="scroll">
+    <table>
+      <thead><tr><th>What</th><th>Shelf life</th><th>Why</th><th>Risk if stale</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td><strong>Share prices and entry levels</strong></td><td><strong>Days</strong></td><td>Moves continuously</td><td><strong>High</strong> &mdash; a stale quote once put Meta 19% off and flipped the call from accumulate to hold</td></tr>
+        <tr><td>CDS spreads</td><td>Days to weeks</td><td>Oracle moved 45% in two months</td><td>High &mdash; the credit tiers are the board's main risk signal</td></tr>
+        <tr><td>Quarterly results &mdash; FCF, cash, debt, capex guidance</td><td>One quarter</td><td>Fixed reporting calendar</td><td>Medium &mdash; wrong but not misleading between prints</td></tr>
+        <tr><td>Lease books and off-balance-sheet commitments</td><td>One quarter</td><td>Disclosed with the 10-Q</td><td>Medium &mdash; Microsoft's jumped $35B in one quarter</td></tr>
+        <tr><td>Gigawatt capacity and 2028 targets</td><td>Six to twelve months</td><td>Analyst estimates, revised slowly</td><td>Low</td></tr>
+        <tr><td>Build cost and token economics per GW</td><td>Six to twelve months</td><td>Epoch and SemiAnalysis update occasionally</td><td>Low &mdash; but it drives the whole model, so check before relying on it</td></tr>
+        <tr><td>Deal structures, warrant terms, SPV mechanics</td><td><strong>Does not decay</strong></td><td>One-off events recorded in filings</td><td>None, unless a new deal is signed</td></tr>
+        <tr><td>The economics model itself</td><td><strong>Does not decay</strong></td><td>Arithmetic on inputs you choose</td><td>None</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="hand">A practical schedule</span>
+    <strong>Quarterly is the natural cadence</strong>, timed to earnings &mdash; and four of the six report within about two weeks of each other in late January, so one pass then covers most of the board. Oracle is the exception on a fiscal calendar, reporting again around March.
+    <p style="margin:12px 0 0"><strong>Between those, refresh prices and spreads before using any entry level or credit claim.</strong> Those two rows are the ones that go wrong fastest and matter most. Everything else can wait for the quarter.</p>
+  </div>
+
+  <div class="note" style="background:var(--card);margin-bottom:0">
+    <span class="hand">Refresh immediately, whatever the calendar says</span>
+    A rating action or outlook change &middot; a CDS move of more than about 50 bps &middot; a new financing structure or a vehicle repricing &middot; a materially changed capex guide &middot; anything that moves the chip-life argument, since that is the hinge the whole model turns on &middot; a counterparty event at OpenAI or Anthropic, given how much backlog rests on them.
+  </div>
+</section>
+
+<section>
   <h2>Evidence and sources</h2>
   <p class="lede" style="margin-bottom:16px">Every link below opens the source for a figure used on this page. Where a figure is derived or estimated rather than reported, the row says so. <strong>Several rows link reporting about a filing rather than the filing itself</strong>; those are marked, and replacing them with primary documents is outstanding work.</p>
   <div class="card">
@@ -1583,6 +1857,7 @@ a{color:var(--accent)}
   <div class="card">
     <h3>Revision log</h3>
     <ul style="margin-bottom:0">
+      <li><strong>v10.4 &middot; 20 Dec</strong> &mdash; Added a version and freshness bar to the top of the page, a section setting out what on this board goes stale and how fast, and five drawn figures: the build-out chain in the header, one gigawatt shown against a reactor and 750,000 homes, the chip-life argument at years 1, 3 and 5, the circular-financing loop, and the six companies placed on a spectrum from a vehicle they part-own to no vehicle at all. The figures are drawn here rather than sourced; no company logos or marks are reproduced. No figures, model inputs or conclusions changed in this version.</li>
       <li><strong>v10.3 &middot; 20 Dec</strong> &mdash; Close-out pass on the final acceptance review. Labelled the exported sustained-recovery examples with the refresh share they were computed at and updated them to the current 55.9% default (5.11 and 6.94 years, with the 68.9% case added). Fixed the negative-case wording, which read &ldquo;never &hellip; and it never falls back&rdquo; where cumulative cash never turns positive; it now says so plainly and distinguishes &ldquo;never turns positive&rdquo; from &ldquo;ends the horizon negative.&rdquo; Replaced the residual funding assertion: net cash alone does not establish whether borrowing was optional. <strong>Review cycle closed at this version.</strong></li>
       <li><strong>v10.2 &middot; 20 Dec</strong> &mdash; Acted on a third review, which executed the page's own model functions. <strong>Corrected the payback semantics</strong>: refresh capex can push cumulative cash back below zero after the first crossover, so the model now reports <strong>first crossover, sustained recovery and peak funding need</strong> separately and says how many later years go negative. <strong>Corrected the refresh cost basis</strong>: the 60% server share was Epoch's share of <em>annualised</em> cost being used as a share of <em>upfront</em> capex; on the upfront basis servers are 55.9% and servers plus network 68.9%, and the dial now spans both. That sensitivity matters &mdash; at a 3-year life the project is NPV +$5.6B at 55.9% and <strong>NPV &minus;$4.1B at 68.9%</strong>, so the earlier &ldquo;drag not failure&rdquo; conclusion holds only if networking survives the refresh. <strong>Corrected refresh timing</strong> to clock from commissioning rather than t=0, so a delayed build no longer schedules a refresh before revenue starts. <strong>Replaced the IRR solver</strong>: refresh capex makes the flows non-conventional, so it now scans for multiple roots and reports &ldquo;ambiguous&rdquo; rather than returning one root from a bisection that assumed uniqueness; NPV is the primary criterion. Break-even is now explicitly <strong>NPV-zero revenue at the stated hurdle</strong>, one defined gate rather than an unlabelled mixture. Fixed a superseded $5.7B figure that survived in the supplier comparison table, three stale values in the embedded JSON, and prose saying a 3-year life means two refreshes when it means four. Removed ordinal credit ranking in favour of a named principal concern per company, since an order implying Oracle is safer than SpaceX contradicted Oracle's wider spread. Softened self-funding and off-balance-sheet language, added the ASC 842 recognition point, gave residual its own column, and replaced manufactured CDS and price dates in the CSV with per-record observation dates that are blank where unknown.</li>
       <li><strong>v10.1 &middot; 20 Dec</strong> &mdash; Removed a duplicated copy of the economics model (a bad verification check in the build had reported the first insertion as failed, so it was inserted twice; only the first was wired, leaving a second set of dead controls). Moved the model and the caveats note back inside the gigawatt section, which the supplier-equity section had been inserted into the middle of.</li>
@@ -1617,7 +1892,7 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v10.3",
+ "version": "v10.4",
  "updated": "2026-12-20",
  "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked.",
  "assumptions": {
