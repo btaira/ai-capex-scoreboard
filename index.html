@@ -239,7 +239,7 @@ a{color:var(--accent)}
 
 <header>
   <div class="verbar">
-    <span class="vb-ver">v10.5</span>
+    <span class="vb-ver">v10.6</span>
     <span class="vb-date">Updated 20 December 2026</span>
     <span class="vb-stale">Prices 11&ndash;14 Dec</span>
     <span class="vb-fresh">Next major refresh: Q4 earnings, late January 2027</span>
@@ -846,18 +846,15 @@ a{color:var(--accent)}
   </div>
 </section>
 
-<section>
-
-</section>
-
 <!-- ============ THE BIG NUMBERS ============ -->
 <section>
-  <h2>The scale, in four numbers</h2>
+  <h2>The scale, in four different measures</h2>
+  <p class="lede">Beyond total spending: concentration, cash consumption, delivery risk and future commitments. Each measure is derived from the board's dated inputs, not a new market forecast.</p>
   <div class="grid g4" style="margin-top:16px">
-    <div class="tile"><span class="lbl">2026 capex, big four</span><span class="num">$730B</span><span class="foot">+75% on 2025</span></div>
-    <div class="tile"><span class="lbl">2027 projected, big five</span><span class="num">$1.27T</span><span class="foot">+58% &middot; JPMorgan</span></div>
-    <div class="tile"><span class="lbl">Peak capex / revenue</span><span class="num">52%</span><span class="foot">2027 peak, then easing</span></div>
-    <div class="tile"><span class="lbl">Signed, not yet recognised</span><span class="num">~$2.8T</span><span class="foot">Moody's &middot; see caveat</span></div>
+    <div class="tile"><span class="lbl">Spending concentration</span><span class="num">~46%</span><span class="foot"><strong>Amazon + Alphabet share of six-company capex.</strong> $410B of ~$898B using guidance midpoints. Shows how concentrated the build-out is. Includes mixed fiscal and calendar years.</span></div>
+    <div class="tile"><span class="lbl">Same-quarter net cash burn</span><span class="num">&minus;$37.4B</span><span class="foot"><strong>Combined free cash flow, July&ndash;September 2026.</strong> Microsoft, Alphabet, Amazon, Meta and SpaceX; excludes Oracle's later fiscal quarter. A net snapshot, not a shared funding pool.</span></div>
+    <div class="tile"><span class="lbl">2028 target above baseline</span><span class="num">~63%</span><span class="foot"><strong>84.3 GW of 133 GW target capacity is not in the stated baseline.</strong> Derived from mixed-vintage baseline estimates and forecasts; not a measured current shortfall or a firm delivery commitment.</span></div>
+    <div class="tile"><span class="lbl">Future leases vs annual capex</span><span class="num">~1.5&times;</span><span class="foot"><strong>$1.23T of not-yet-commenced leases / ~$813B of annual capex</strong> for the same five companies with disclosed lease figures (excludes SpaceX). Lease dates vary June&ndash;September 2026. Multi-year commitments vs one-year spending; not annual rent, incremental capex or current debt.</span></div>
   </div>
 
   <div class="defn" style="margin-top:18px">
@@ -866,14 +863,15 @@ a{color:var(--accent)}
   </div>
 
   <div class="note">
-    <span class="hand">The thing to hold on to &rarr;</span>
-    Capex has gone from 33% of hyperscaler operating cash flow in 2023 to roughly 93% in 2026. Nearly everything these businesses generate is going back into infrastructure whose returns are unproven.
+    <span class="hand">Funding pressure and forecast context</span>
+    The board's cited estimates put big-four 2026 capex at about $730B (+75% on 2025), with JPMorgan projecting $1.27T (+58%) for the big five in 2027 and a peak capex/revenue ratio of 52%. Capex rose from 33% of hyperscaler operating cash flow in 2023 to roughly 93% in 2026. Scope differs across estimates; these are not a pooled cash-flow model.
   </div>
 
   <div class="note">
-    <span class="hand">Caveat on that fourth number</span>
-    This figure is Moody's, and it should be read as indicative of scale rather than as an exact sum. Headline totals in this area routinely double-count: Meta's widely quoted $866B, for instance, is itself purchase commitments <em>plus</em> uncommenced leases <em>plus</em> guarantees &mdash; and those leases are already counted in the lease-book chart further down. <strong>These categories have not been reconciled to a clean, non-overlapping total</strong>, so the underlying components are listed separately below, which is the honest way to show them.
+    <span class="hand">Do not add commitments twice</span>
+    Moody's ~$2.8T headline is indicative of scale rather than an exact sum. Meta's widely quoted $866B, for instance, is itself purchase commitments <em>plus</em> uncommenced leases <em>plus</em> guarantees &mdash; and those leases are already counted in the lease-book chart further down. <strong>These categories have not been reconciled to a clean, non-overlapping total</strong>. The lease multiple above uses only the separately listed not-yet-commenced lease figures, not this broader total.
   </div>
+  <p class="cap">Basis: board-data company entries, 2026 capex guidance range midpoints, reported quarterly free cash flow, 2028 capacity estimates and uncommenced lease figures. See the <em>Evidence and sources</em> section for the underlying observations and limitations.</p>
 </section>
 
 <!-- ============ CAPEX BARS ============ -->
@@ -2006,6 +2004,7 @@ a{color:var(--accent)}
   <div class="card">
     <h3>Revision log</h3>
     <ul style="margin-bottom:0">
+      <li><strong>v10.6 &middot; 20 Dec</strong> &mdash; Replaced the headline scale tiles with four distinct derived measures of concentration, same-quarter free cash flow, the 2028 capacity gap and multi-year lease commitments relative to annual capex. Preserved original forecasts as context. No model or source-data change.</li>
       <li><strong>v10.5 &middot; 20 Dec</strong> &mdash; Redrew the five v10.4 illustrations, clarified the distinction between productive, economic, accounting and collateral life, separated financing flows and responsibilities, and added an upfront capital allocation diagram, a live cash-flow lifecycle chart and an NPV sensitivity matrix. Visuals use existing evidence and model outputs; inputs, calculations and underlying dataset were not changed.</li>
       <li><strong>v10.4 &middot; 20 Dec</strong> &mdash; Added a version and freshness bar to the top of the page, a section setting out what on this board goes stale and how fast, and five drawn figures: the build-out chain in the header, one gigawatt shown against a reactor and 750,000 homes, the chip-life argument at years 1, 3 and 5, the circular-financing loop, and the six companies placed on a spectrum from a vehicle they part-own to no vehicle at all. The figures are drawn here rather than sourced; no company logos or marks are reproduced. No figures, model inputs or conclusions changed in this version.</li>
       <li><strong>v10.3 &middot; 20 Dec</strong> &mdash; Close-out pass on the final acceptance review. Labelled the exported sustained-recovery examples with the refresh share they were computed at and updated them to the current 55.9% default (5.11 and 6.94 years, with the 68.9% case added). Fixed the negative-case wording, which read &ldquo;never &hellip; and it never falls back&rdquo; where cumulative cash never turns positive; it now says so plainly and distinguishes &ldquo;never turns positive&rdquo; from &ldquo;ends the horizon negative.&rdquo; Replaced the residual funding assertion: net cash alone does not establish whether borrowing was optional. <strong>Review cycle closed at this version.</strong></li>
@@ -2042,7 +2041,7 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v10.5",
+ "version": "v10.6",
  "updated": "2026-12-20",
  "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked.",
  "assumptions": {
