@@ -66,7 +66,7 @@ The board keeps its own revision log, including corrections. Three errors found 
 - Warrant figures that **added a historical grant-date basis to a remeasured liability**
 - A refresh share taken from **annualised** cost and applied to **upfront** capex
 
-`docs/` holds the responses written during a three-round review exchange with a second AI reviewer, recording what was accepted, disputed and deferred.
+**[`docs/`](docs/) holds the complete review exchange** — four reviews by ChatGPT (Astra) and three responses by Claude, in order, including the disputes. The fourth review executed the model in Node rather than reading the page, and found the error that reversed a conclusion.
 
 ---
 
