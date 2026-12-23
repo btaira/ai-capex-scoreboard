@@ -15,6 +15,7 @@ Covers six companies — **Microsoft, Alphabet, Amazon, Meta, Oracle and SpaceX*
 | What one gigawatt buys | Build cost, token output, and why revenue per GW ranges 8× |
 | Gigawatt economics model | Interactive year-by-year DCF — NPV, IRR, payback, funding need |
 | The scale | Capex, free cash flow and gigawatt capacity across all six |
+| Data centers in orbit | Whether space deployment cuts the cost of a gigawatt, including running cost and satellite return |
 | Can they afford it | Cash versus debt, and who is borrowing by choice |
 | Five structures | How each company keeps obligations off its balance sheet |
 | The credit market | CDS tiers, bond spread widening, and what actually repriced |
@@ -43,11 +44,12 @@ Corporate income tax, financing structure and interest, lease-versus-own treatme
 
 ## Data vintage
 
-Figures are as of **20 December 2026** and are not live. The board carries an *Evidence and sources* table giving, per metric, the observation date, reporting period, source, and whether the value is **reported, filed, modelled, derived or estimated**.
+Figures are as of **20 December 2026**, except the SpaceX price, multiples and entry levels and the orbital section, which are as of **23 December 2026**. None are live. The board carries an *Evidence and sources* table giving, per metric, the observation date, reporting period, source, and whether the value is **reported, filed, modelled, derived or estimated**.
 
 Known weak points are stated on the board rather than omitted:
 
 - Current gigawatt figures for Alphabet, Amazon and Microsoft are **derived** by subtraction from Wells Fargo's 2028 targets on an end-2025 base; Meta's and Oracle's are **estimates** from campus reporting. Only SpaceX's 1.7 GW is company-reported.
+- In the orbital section, the 2027 and 2029 inputs are Deutsche Bank's as relayed in reporting; the 2032, stretch, satellite-return and chip-swap inputs are **assumptions**.
 - The token-output row does not reconcile across sources and is flagged as the least reliable line in the chain.
 - SpaceX's $38.8B debt figure differs from the ~$38.0B principal in its September filing; the scope difference is unreconciled and footnoted.
 - Off-balance-sheet categories overlap and have not been reconciled to a clean non-overlapping total.

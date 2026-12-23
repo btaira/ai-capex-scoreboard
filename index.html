@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI capex scoreboard</title>
-<meta name="claude:search" content="A bright hand-drawn research board comparing AI infrastructure spending at Meta, Microsoft, Alphabet, Amazon and Oracle through 2026 and 2027. Each company carries its own brand colour and ticker chip. Covers capex, free cash flow, cash versus debt, off-balance-sheet lease books, and switchable deep dives for each of the five companies with trading, data, risk and execution views plus entry levels and confidence ratings. Every financial term is explained in plain language at first use.">
+<meta name="claude:search" content="A bright hand-drawn research board comparing AI infrastructure spending at Meta, Microsoft, Alphabet, Amazon, Oracle and SpaceX through 2026 and 2027. Each company carries its own brand colour and ticker chip. Covers capex, free cash flow, cash versus debt, off-balance-sheet lease books, orbital versus ground data-center cost, and switchable deep dives for each of the six companies with trading, data, risk and execution views plus entry levels and confidence ratings. Every financial term is explained in plain language at first use.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -340,6 +340,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 .capex-stack span:nth-child(1){background:#7755ac}.capex-stack span:nth-child(2){background:#138b91}.capex-stack span:nth-child(3){background:#d09b35}
 .capex-tiles .story-tile{border-top:3px solid #7755ac}.capex-tiles .story-tile:nth-child(2){border-color:#138b91}.capex-tiles .story-tile:nth-child(3){border-color:#d09b35}
 .capex-tiles .story-tile strong{font-size:clamp(19px,3vw,28px)}
+.orb-it{background:#7755ac}.orb-other{background:#d09b35}.orb-chip{background:var(--card);color:var(--ink)}
 @media(max-width:420px){.story-figure{padding:10px 7px 9px}.story-tiles{gap:4px}.story-tile strong{font-size:18px}.story-note{font-size:11px}}
 
 </style>
@@ -349,9 +350,9 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 
 <header>
   <div class="verbar">
-    <span class="vb-ver">v10.10</span>
-    <span class="vb-date">Data snapshot 20 December 2026</span>
-    <span class="vb-stale">Prices 11&ndash;14 Dec</span>
+    <span class="vb-ver">v10.11</span>
+    <span class="vb-date">Data snapshot 20 December 2026; SpaceX and orbital 23 December</span>
+    <span class="vb-stale">Prices 11&ndash;14 Dec; SPCX 22 Dec</span>
     <span class="vb-fresh">Next major refresh: Q4 earnings, late January 2027</span>
   </div>
   <span class="eyebrow">Research board</span>
@@ -918,6 +919,72 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
   </div>
 </section>
 
+<!-- ============ ORBITAL ============ -->
+<section id="orbital">
+  <span class="eyebrow">The orbital question</span>
+  <h2>Would data centers in orbit cut the capex?</h2>
+  <p class="lede" style="margin-bottom:18px"><strong>Not before about 2030, and only modestly after that.</strong> Free sunlight and no cooling water remove parts of a data center that were never the expensive parts. Chips and networking are 69% of the upfront cost of a gigawatt, and they cost the same wherever they run. That caps the possible capex saving at <strong>31%</strong>, before paying for a single satellite or launch.</p>
+
+  <div class="card">
+    <h3>Upfront cost of one gigawatt</h3>
+    <div class="bar-row bar-v2"><span class="chip orb-chip">Ground</span><div class="bar-track" aria-hidden="true"><div class="bar-split"><div class="orb-it" style="width:25.86%"></div><div class="orb-other" style="width:11.64%"></div></div></div><span class="bar-amount"><span>$37.9B</span><span class="bar-add">today</span></span></div>
+    <div class="bar-row bar-v2"><span class="chip orb-chip">Orbit, 2027</span><div class="bar-track" aria-hidden="true"><div class="bar-split"><div class="orb-it" style="width:29.74%"></div><div class="orb-other" style="width:69.74%"></div></div></div><span class="bar-amount"><span>$100.5B</span><span class="bar-add">+165% vs ground</span></span></div>
+    <div class="bar-row bar-v2"><span class="chip orb-chip">Orbit, 2029</span><div class="bar-track" aria-hidden="true"><div class="bar-split"><div class="orb-it" style="width:29.74%"></div><div class="orb-other" style="width:18.51%"></div></div></div><span class="bar-amount"><span>$48.7B</span><span class="bar-add">+29% vs ground</span></span></div>
+    <div class="bar-row bar-v2"><span class="chip orb-chip">Orbit, 2032</span><div class="bar-track" aria-hidden="true"><div class="bar-split"><div class="orb-it" style="width:29.74%"></div><div class="orb-other" style="width:8.85%"></div></div></div><span class="bar-amount"><span>$39.0B</span><span class="bar-add">+3% vs ground</span></span></div>
+    <div class="bar-row bar-v2"><span class="chip orb-chip">Orbit, stretch</span><div class="bar-track" aria-hidden="true"><div class="bar-split"><div class="orb-it" style="width:29.74%"></div><div class="orb-other" style="width:3.40%"></div></div></div><span class="bar-amount"><span>$33.5B</span><span class="bar-add">&minus;12% vs ground</span></span></div>
+    <div class="key"><span><i class="sw orb-it"></i>Chips and networking, plus 15% extra spares in orbit</span><span><i class="sw orb-other"></i>Everything else: building, power and cooling on the ground; satellite and launch in orbit</span></div>
+    <p class="cap">Ground is Epoch's $37.88B, the same basis as the economics model above. To match it upfront, satellite plus launch has to fall below about <strong>$7,800 per kW</strong>. The 2027 case is about $70,400.</p>
+  </div>
+
+  <div class="card">
+    <h3>The inputs, and the 15-year view</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Orbit case</th><th>Mass per kW</th><th>Launch</th><th>Satellite</th><th>Upfront per GW</th><th>Upfront vs ground</th><th>15-year cost vs ground</th><th>Inputs from</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2027</strong></td><td>14.3 kg</td><td>$1,429/kg</td><td>$50,000/kW</td><td>$100.5B</td><td>+165%</td><td><strong>+184%</strong></td><td>Deutsche Bank</td></tr>
+        <tr><td><strong>2029</strong></td><td>14.3 kg</td><td>$398/kg</td><td>$13,000/kW</td><td>$48.7B</td><td>+29%</td><td><strong>+38%</strong></td><td>Deutsche Bank</td></tr>
+        <tr><td><strong>2032</strong></td><td>11.4 kg</td><td>$170/kg</td><td>$7,000/kW</td><td>$39.0B</td><td>+3%</td><td><strong>+10%</strong></td><td><em>my assumption</em></td></tr>
+        <tr><td><strong>Stretch</strong></td><td>10 kg</td><td>$43/kg</td><td>$3,000/kW</td><td>$33.5B</td><td>&minus;12%</td><td><strong>&minus;5%</strong></td><td><em>my assumption</em></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">The 15-year column discounts at 10%. Ground replaces chips and networking every five years, keeps the building and pays $0.9B a year to run ($71.0B in total). Orbit replaces the whole satellite every five years and is credited with <strong>zero</strong> running cost, which flatters it. The 15% spares allowance is the gap between SemiAnalysis's roughly 20% in orbit and up to 5% on the ground. The Deutsche Bank inputs come from reporting on its July model, not the note itself.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="tile">
+      <h4 style="margin-bottom:8px">Isn't the free power and cooling the point?</h4>
+      <p style="font-size:15px;margin-bottom:0">It is a real saving, but a small one. Running a ground gigawatt costs about <strong>$0.9B a year</strong>, of which energy is about $0.6B. That is 11% of the $8.5B annual cost of ownership; energy alone is about 7%. Over five years it returns $4.5B, against $10.8B of extra upfront cost in the 2029 case. Heat still has to leave through radiators, which are part of the satellite's mass and price. SemiAnalysis puts running costs <em>higher</em> in orbit in 2026: $0.36 per GPU-hour against $0.21.</p>
+    </div>
+    <div class="tile">
+      <h4 style="margin-bottom:8px">What it would do to the industry's bill</h4>
+      <p style="font-size:15px;margin-bottom:0">Against the $1.27T JPMorgan projects for the big five in 2027: a 1% orbital share at 2029 costs <strong>adds</strong> about $4B. A 5% share at 2032 costs adds about $2B. A 15% share at 12&ndash;19% lower cost <strong>saves $23&ndash;37B, or 1.8&ndash;2.9%</strong>. Confidence: 80% that there is no reduction before 2030, 45% in the 1&ndash;3% long-run range.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>What if the satellites come back?</h3>
+    <p>Starship could in principle return a satellite for a chip refit, or carry new chips up to it. Both help, because the satellite body outlives the chips. Neither changes the answer for this decade. All figures are 15-year cost against ground.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Orbit case</th><th>Discarded every 5 years</th><th>Returned, refitted, relaunched</th><th>Chips swapped in orbit</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2029</strong></td><td>+38%</td><td>+31%</td><td>+18%</td></tr>
+        <tr><td><strong>2032</strong></td><td>+10%</td><td>+5%</td><td>about even</td></tr>
+        <tr><td><strong>Stretch</strong></td><td>&minus;5%</td><td>&minus;8%</td><td>&minus;9%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap"><strong>These two reuse columns rest on my guesses</strong>: a return flight costs the same as a launch, a refit costs 20% of a new satellite, and an in-orbit swap relaunches 40% of the mass and also costs 20% of a satellite. No published Starship return capacity or SpaceX satellite-return plan turned up in a brief search. At about 6 MW per launch, one gigawatt is roughly 170 flights each way.</p>
+  </div>
+
+  <div class="note">
+    <span class="hand">Where the forecasts disagree</span>
+    SpaceX's CFO says orbit gets cheaper within about two years, with running costs near zero. SemiAnalysis has it at more than four times ground cost in 2026 and at parity around 2040. Forethought's range runs from 28% dearer to 19% cheaper, with a median of 7% cheaper. Deutsche Bank, as reported, has the non-chip part of the bill at 1.2&times; ground in 2029 and 0.6&times; in 2032, more optimistic than the 2032 case here. A JPL author puts the break-even at $250&ndash;1,000 per kg for launch and build together. <strong>The stronger case for orbit is speed, not cost</strong>: if power is the bottleneck, having a gigawatt a year earlier is worth about $11.6B on this board's numbers ($12.5B of revenue less $0.9B of running cost). Satellite prices after 2029 are the weakest input here, at 35% confidence.
+  </div>
+</section>
+
 <!-- ============ FREE CASH FLOW ============ -->
 <section>
   <h2>Free cash flow: only one is positive</h2>
@@ -1176,7 +1243,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     <div class="bar-row bar-v2"><span class="chip chip-msft">MSFT</span><div class="bar-track" aria-hidden="true"><div class="bar b-msft" style="width:20.00%"></div></div><span class="bar-amount">~80 bps</span></div>
     <div class="bar-row bar-v2"><span class="chip chip-googl">GOOGL</span><div class="bar-track" aria-hidden="true"><div class="bar b-googl" style="width:20.00%"></div></div><span class="bar-amount">~80 bps</span></div>
     <div class="bar-row bar-v2"><span class="chip chip-amzn">AMZN</span><div class="bar-track" aria-hidden="true"><div class="bar b-amzn" style="width:20.00%"></div></div><span class="bar-amount">~80 bps</span></div>
-    <p class="cap">JPMorgan's own labels for the three groups: Microsoft, Alphabet and Amazon are <em>&ldquo;cash funded&rdquo;</em>; Meta and Broadcom are <em>&ldquo;stretched&rdquo;</em>; Oracle and SpaceX are <em>&ldquo;credit-dependent&rdquo;</em>. The groupings predate late November, so Oracle has since moved well beyond its ~275 bps tier level. For context, Broadcom sat at 181.6 bps and Nvidia 136.5 on 7 December. SpaceX's own escalation is the fastest on the board: a then-record <strong>197.6 bps on 8 October</strong>, ~275 in the JPMorgan snapshot, <strong>279 on 7 December</strong> and a record 286.56 shortly after &mdash; a 45% rise in two months.</p>
+    <p class="cap">JPMorgan's own labels for the three groups: Microsoft, Alphabet and Amazon are <em>&ldquo;cash funded&rdquo;</em>; Meta and Broadcom are <em>&ldquo;stretched&rdquo;</em>; Oracle and SpaceX are <em>&ldquo;credit-dependent&rdquo;</em>. The groupings predate late November, so Oracle has since moved well beyond its ~275 bps tier level. For context, Broadcom sat at 181.6 bps and Nvidia 136.5 on 7 December. SpaceX's own escalation is the fastest on the board: a then-record <strong>197.6 bps on 8 October</strong>, ~275 in the JPMorgan snapshot, <strong>279 on 7 December</strong> &mdash; a 41% rise in two months. Readings around that date conflict: one report has 286.56 as a record shortly after 7 December, another has 296 already on 25 November. No dated reading after that was found.</p>
   </div>
 
   <div class="card tilt2">
@@ -1751,37 +1818,39 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     <p class="lede" style="margin:10px 0 0">Public since 12 June 2026, and no longer only a rocket company &mdash; it absorbed xAI in February and now spends more on AI compute than on launch.</p>
 
     <div class="grid g4" style="margin:18px 0">
-      <div class="tile"><span class="lbl">Price (14 Dec)</span><span class="num" style="color:var(--spcx)">$147</span><span class="foot">+1.5%, 5th straight gain</span></div>
+      <div class="tile"><span class="lbl">Price (22 Dec)</span><span class="num" style="color:var(--spcx)">$150</span><span class="foot">$150.35, &minus;0.9% on the day</span></div>
       <div class="tile"><span class="lbl">Revenue growth</span><span class="num">129%</span><span class="foot">TTM, to $32.0B</span></div>
       <div class="tile"><span class="lbl">Q3 operating income</span><span class="num">$2.79B</span><span class="foot">first profit as a public co.</span></div>
-      <div class="tile"><span class="lbl">5-year CDS</span><span class="num">279</span><span class="foot">bps &mdash; &ldquo;credit-dependent&rdquo;</span></div>
+      <div class="tile"><span class="lbl">5-year CDS</span><span class="num">279</span><span class="foot">bps, 7 Dec &mdash; &ldquo;credit-dependent&rdquo;</span></div>
     </div>
 
     <div class="card">
       <div class="lens">
         <h4>Trading</h4>
         <p>IPO'd 12 June at a fixed $135, raising about <strong>$75B</strong> &mdash; up to $86.25B with the over-allotment &mdash; at roughly a $1.8T valuation. It opened at $150, peaked at $176.52 intraday and closed its first day at $160.95, up 19.2%. The closing high was $211.39 on 16 June; the closing low was $108.27 on 5 August, the day after its first earnings report as a public company.</p>
-        <p>It fell below the IPO price on 30 October and drifted near it through November. The 180-day lockup expired after the close on <strong>8 December</strong>, freeing roughly 797.6 million shares, about 6% of the float. The stock <em>rose</em> 5.4% that day on lighter-than-average volume and has gained in every session since, reaching <strong>$146.95 on 14 December</strong>. Musk's own shares stay locked until around 12 June 2027.</p>
-        <p><strong>Read:</strong> a lockup expiry that lifts a stock usually means the supply was already priced in. But the second lockup, covering the founder's stake, is the larger one and is still six months out.</p>
-        <div class="conf"><span class="conf-num">75%</span><div class="conf-track"><div class="conf-fill" style="width:75%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence &mdash; short public history</span></div>
+        <p>It fell below the IPO price on 30 October and drifted near it through November. The 180-day lockup expired after the close on <strong>8 December</strong>, freeing roughly 797.6 million shares, about 6% of the float. The stock <em>rose</em> 5.4% that day on lighter-than-average volume and closed at <strong>$150.35 on 22 December</strong>: 11% above the IPO price, 29% below the closing high and 39% above the closing low. It fell 0.9% that day, with the sector down on new AI chip export limits, even though Starship's booster and ship had both just been caught for the first time.</p>
+        <p>There is no 200-day average yet. Reported support sits near $144, with resistance near $157 and $176. More stock unlocks after Q4 results, on 18 March and on 17 May; Musk's roughly 6.4 billion shares unlock around 12 June 2027.</p>
+        <p><strong>Read:</strong> a lockup expiry that lifts a stock usually means the supply was already priced in. But the founder's lockup is the larger one and is still six months out.</p>
+        <div class="conf"><span class="conf-num">65%</span><div class="conf-track"><div class="conf-fill" style="width:65%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence &mdash; short public history</span></div>
       </div>
 
       <div class="lens">
         <h4>Data</h4>
         <p>Q3 revenue <strong>$14.58B, up 161%</strong> &mdash; and the AI segment, rebranded Super Intelligence, now out-earns Starlink and launch combined. Gross margin 62.4%. Operating income swung to <strong>+$2.79B</strong> from a $143M loss in Q2 and a $273M loss a year earlier: its first real profit as a public company, though $1.4B of it sits below the operating line. Starlink itself had 13.6m subscribers at $69 ARPU in September, up 89% year on year.</p>
-        <p>Trailing figures still show a loss &mdash; net income &minus;$3.43B, EPS &minus;$0.55 &mdash; so there is no trailing P/E. Forward P/E 42.52, the most expensive of the six. Cash and marketable securities $89.9B against $38.8B of debt at 30 September: <strong>$51.0B of net cash</strong>, the second-strongest position here.</p>
-        <p><strong>And the number that dominates everything else:</strong> nine-month capex of $48.1B against $13.1B of operating cash flow &mdash; a $35B hole &mdash; with Q4 capex guided to <strong>$35&ndash;40B</strong>, roughly double Q3. Analysts project free cash flow near <strong>&minus;$146B in 2027</strong> and close to &minus;$270B across 2026&ndash;28, deeper than Alphabet's and Amazon's projected burn combined.</p>
-        <div class="conf"><span class="conf-num">70%</span><div class="conf-track"><div class="conf-fill" style="width:70%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence &mdash; projections, not guidance</span></div>
+        <p>Trailing figures still show a loss &mdash; net income &minus;$3.43B, EPS &minus;$0.55 &mdash; so there is no trailing P/E. At $150.35 the shares trade at about <strong>45x consensus 2027 earnings</strong> ($3.33 a share) and 24x 2028 ($6.20) &mdash; the most expensive of the six on next-year earnings. Cash and marketable securities $89.9B against $38.8B of debt at 30 September: <strong>$51.0B of net cash</strong>, the second-strongest position here.</p>
+        <p><strong>And the number that dominates everything else:</strong> nine-month capex of $48.1B against $13.1B of operating cash flow &mdash; a $35B hole &mdash; with Q4 capex guided to <strong>$35&ndash;40B</strong>, roughly double Q3. Analysts project free cash flow near <strong>&minus;$149B in 2027</strong> and close to &minus;$270B across 2026&ndash;28, deeper than Alphabet's and Amazon's projected burn combined.</p>
+        <div class="conf"><span class="conf-num">75%</span><div class="conf-track"><div class="conf-fill" style="width:75%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence &mdash; projections, not guidance</span></div>
       </div>
 
       <div class="lens">
         <h4>Risk</h4>
         <ul>
+          <li><strong>One customer is about a third of revenue, and it can leave.</strong> &ldquo;Customer B&rdquo; was <strong>34.5% of Q3 revenue</strong>, about $5.0B, and Customer A another 16.6%. Bloomberg has reported that B is Anthropic; the filing does not name it. The reported non-cancelable periods end in January and March 2027, after which either side can give 90 days' notice. <em>Disclosure: this page was drafted with Claude, which Anthropic makes.</em></li>
           <li><strong>It owes the rent whatever happens to the chips.</strong> The lease is hell-or-high-water with no residual value guarantee, so obsolescence risk sits with SpaceX rather than its lenders. SpaceX's 8-K puts total principal near <strong>$40B</strong> against roughly <strong>$51.3B</strong> of equipment; rent exceeds principal because it also carries interest and ongoing expense.</li>
           <li><strong>Lenders are charging for it.</strong> The senior tranche priced at <strong>8.259%</strong>, roughly double the spread on SpaceX's own unsecured notes despite a higher rating. CreditSights attributed the wide pricing to scepticism after losses on earlier SpaceX debt.</li>
           <li><strong>Q4 capex guided to $35&ndash;40B</strong>, roughly double Q3's $19.6B, against ~$10B of quarterly operating cash flow.</li>
-          <li><strong>Debt could double.</strong> The FT reported in October that SpaceX is seeking about $40B more &mdash; roughly $10B of bank loans and $30B of bonds, Apollo expected to lead, closing in 2027. That would take total debt from about $40B toward $80B. Bloomberg reported the talks were early and might not close.</li>
-          <li><strong>The orbital thesis is unproven and contested.</strong> A January FCC filing seeks authorisation for up to <strong>one million</strong> solar-powered satellites acting as orbital data centres. Musk says space will be the cheapest place for AI compute within two to three years; SemiAnalysis's base case puts orbital compute at <em>more than four times</em> ground cost in 2026, with parity possibly around 2040. Those are not small differences in view.</li>
+          <li><strong>Debt could double.</strong> The FT reported in October that SpaceX is seeking about $40B more &mdash; roughly $10B of bank loans and $30B of bonds, Apollo expected to lead, closing in 2027. That would take total debt from about $40B toward $80B. Bloomberg reported the talks were early and might not close. Evercore estimates $324B of borrowing through 2028.</li>
+          <li><strong>The orbital thesis is unproven and contested.</strong> A January FCC filing seeks authorisation for up to <strong>one million</strong> solar-powered satellites acting as orbital data centres. Musk says space will be the cheapest place for AI compute within two to three years; SemiAnalysis's base case puts orbital compute at <em>more than four times</em> ground cost in 2026, with parity possibly around 2040. The <a href="#orbital">orbital section</a> works through the capex: dearer than ground through about 2030, and only modestly cheaper after that on optimistic inputs.</li>
           <li><strong>Terafab adds a second capital programme.</strong> A Tesla&ndash;SpaceX chip JV with Intel in Grimes County, Texas: $16.8B confirmed for phase one, county filings suggesting $55B and up to ~$119B across all phases, first output mid-2028 at the earliest on Morgan Stanley's view.</li>
           <li><strong>Key-person and related-party concentration.</strong> The xAI acquisition, the Tesla JV and the Musk lockup all run through one individual.</li>
         </ul>
@@ -1791,13 +1860,14 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <div class="lens">
         <h4>Execution</h4>
         <p>SpaceX is the highest-variance name on this board by a distance. It pairs the fastest revenue growth (129%) with the deepest projected cash burn, the most expensive forward multiple, no current earnings, and the second-widest credit spread &mdash; while asking investors to underwrite a compute architecture that does not yet exist commercially.</p>
-        <p>There is a real business underneath: Starlink revenue is growing fast and launch is a genuine near-monopoly. The question is whether that business can carry a $146B annual cash deficit while the orbital thesis is being tested. Musk himself said the quiet part in November: <em>&ldquo;The cash shortage is also going to be nuts next year.&rdquo;</em></p>
-        <div class="conf"><span class="conf-num">50%</span><div class="conf-track"><div class="conf-fill" style="width:50%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence &mdash; lowest on the board</span></div>
+        <p>There is a real business underneath: Starlink revenue is growing fast and launch is a genuine near-monopoly. The question is whether that business can carry a roughly $149B annual cash deficit while the orbital thesis is being tested. Musk himself said the quiet part in November: <em>&ldquo;The cash shortage is also going to be nuts next year.&rdquo;</em></p>
+        <p><strong>The number that would change the call:</strong> Q1 2027 revenue against the $33&ndash;37B guide. A miss, or notice from Customer B, breaks the 2028 earnings the bands below rest on.</p>
+        <div class="conf"><span class="conf-num">55%</span><div class="conf-track"><div class="conf-fill" style="width:55%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence &mdash; joint lowest on the board</span></div>
       </div>
 
       <div class="verdict">
         <span class="hand">Entry read</span>
-        <strong>Speculative buy</strong> below $110 (near the August low) &middot; <strong>Accumulate</strong> $110&ndash;$130 &middot; <strong>Hold</strong> $130&ndash;$175 &middot; <strong>Trim</strong> above $200. At $147 that is hold. Position sizing matters more than entry here &mdash; a lossmaking company at 42x forward with a projected $146B burn is a different instrument from the other five, whatever the growth rate.
+        <strong>Speculative buy</strong> below $110 (60% confidence) &middot; <strong>Accumulate</strong> $110&ndash;$130 (55%) &middot; <strong>Hold</strong> $130&ndash;$185 (60%) &middot; <strong>Trim</strong> above $185 (60%). At $150.35 on 22 December that is hold. The bands are 2028 consensus earnings of $6.20 a share at about 18x, 21x and 30x. Position sizing matters more than entry here &mdash; a company at 45x next-year earnings with a projected $149B burn is a different instrument from the other five, whatever the growth rate.
       </div>
     </div>
 
@@ -1897,7 +1967,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     <div class="card" style="margin-top:16px">
       <div class="note" style="margin-bottom:0">
         <span class="hand">Credit market read &mdash; &ldquo;credit-dependent&rdquo;</span>
-        SpaceX sits in the bottom tier with Oracle, and its spread has risen faster than anyone's: <strong>197.6 bps on 8 October</strong> (then a record, implying ~16% five-year default odds), ~275 in the JPMorgan snapshot, <strong>279 on 7 December</strong>, then a record 286.56. Unlike Oracle, it has no downgrade against it, carries $51B of net cash, and just posted its first operating profit. But it is also the only company here that has committed to pay rent for five years regardless of whether the hardware still works, on a programme with roughly $40B of principal against ~$51.3B of equipment &mdash; and the agency rating that debt assumes little to no <em>recovery value</em> on that hardware after year three &mdash; a stressed-default collateral assumption, which is not the same as a claim about how long the chips keep earning.
+        SpaceX sits in the bottom tier with Oracle, and its spread has risen faster than anyone's: <strong>197.6 bps on 8 October</strong> (then a record, implying ~16% five-year default odds), ~275 in the JPMorgan snapshot, <strong>279 on 7 December</strong>. Other reports give 296 on 25 November and 286.56 shortly after 7 December, so treat the exact peak as unsettled. Unlike Oracle, it has no downgrade against it, carries $51B of net cash, and just posted its first operating profit. But it is also the only company here that has committed to pay rent for five years regardless of whether the hardware still works, on a programme with roughly $40B of principal against ~$51.3B of equipment &mdash; and the agency rating that debt assumes little to no <em>recovery value</em> on that hardware after year three &mdash; a stressed-default collateral assumption, which is not the same as a claim about how long the chips keep earning.
       </div>
     </div>
   </div>
@@ -1916,18 +1986,18 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr><td><span class="chip chip-amzn">AMZN</span></td><td><span class="pill p-good">Cash funded</span></td><td>~80 bps</td><td><strong>5 yrs &mdash; cut it</strong></td><td>21.5x</td><td>33.8x <em>norm.</em></td><td>cash funded, deepest net debt of the three</td></tr>
         <tr><td><span class="chip chip-meta">META</span></td><td><span class="pill p-none">Stretched</span></td><td><strong>~160 bps</strong></td><td>5.5 yrs</td><td>~28x</td><td>23.8x</td><td>wider spread, no cloud to rent to</td></tr>
         <tr><td><span class="chip chip-orcl">ORCL</span></td><td><span class="pill p-none">Credit-dependent</span></td><td><strong>399.7 bps</strong></td><td>not disclosed</td><td>&mdash;</td><td><strong>13x</strong></td><td>widest spread, downgraded</td></tr>
-        <tr><td><span class="chip chip-spcx">SPCX</span></td><td><span class="pill p-none">Credit-dependent</span></td><td><strong>279 bps</strong></td><td>~5 yrs <em>(lease)</em></td><td><em>n/m</em></td><td><strong>42.5x</strong></td><td>deepest burn, no earnings</td></tr>
+        <tr><td><span class="chip chip-spcx">SPCX</span></td><td><span class="pill p-none">Credit-dependent</span></td><td><strong>279 bps</strong></td><td>~5 yrs <em>(lease)</em></td><td><em>n/m</em></td><td><strong>45x</strong> <em>2027</em></td><td>deepest burn, no earnings</td></tr>
       </tbody>
     </table>
     </div>
   </div>
   <div class="note">
     <span class="hand">Bottom line</span>
-    Among the four established cloud names, the credit picture runs broadly inverse to the valuation picture: Microsoft is the safest credit and the most expensive of them; Oracle is the cheapest and could actually run out of room. <strong>SpaceX breaks the pattern</strong> &mdash; at 42.5x forward it is the most expensive stock on the board <em>and</em> the second-weakest credit, which is a combination none of the others offers. Alphabet is the odd one out for a different reason &mdash; it has the deepest balance sheet and the cheapest-looking business, but its risk is not the build-out at all, it is whether search survives the thing being built.
+    Among the four established cloud names, the credit picture runs broadly inverse to the valuation picture: Microsoft is the safest credit and the most expensive of them; Oracle is the cheapest and could actually run out of room. <strong>SpaceX breaks the pattern</strong> &mdash; at 45x forward it is the most expensive stock on the board <em>and</em> the second-weakest credit, which is a combination none of the others offers. Alphabet is the odd one out for a different reason &mdash; it has the deepest balance sheet and the cheapest-looking business, but its risk is not the build-out at all, it is whether search survives the thing being built.
   </div>
   <div class="note">
     <span class="hand">And the one thing the equity market has not priced</span>
-    On the four big cloud names the credit market and the equity market broadly agree. On the other two they do not. Oracle's stock rose on a beat while its CDS sat at a record and S&amp;P held it one notch above junk. SpaceX has risen five sessions straight through a lockup expiry while its spread climbed 45% in two months. When those two markets disagree about the same company, the credit market is usually answering a different question &mdash; not &ldquo;will this be a good business&rdquo; but &ldquo;will the money come back&rdquo;.
+    On the four big cloud names the credit market and the equity market broadly agree. On the other two they do not. Oracle's stock rose on a beat while its CDS sat at a record and S&amp;P held it one notch above junk. SpaceX rose through its first big lockup expiry and trades 11% above its IPO price, while its spread climbed 41% in two months. When those two markets disagree about the same company, the credit market is usually answering a different question &mdash; not &ldquo;will this be a good business&rdquo; but &ldquo;will the money come back&rdquo;.
   </div>
   <div class="note">
     <span class="hand">And the cleanest way to see the whole board at once</span>
@@ -1951,6 +2021,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr><td>Lease books and off-balance-sheet commitments</td><td>One quarter</td><td>Disclosed with the 10-Q</td><td>Medium &mdash; Microsoft's jumped $35B in one quarter</td></tr>
         <tr><td>Gigawatt capacity and 2028 targets</td><td>Six to twelve months</td><td>Analyst estimates, revised slowly</td><td>Low</td></tr>
         <tr><td>Build cost and token economics per GW</td><td>Six to twelve months</td><td>Epoch and SemiAnalysis update occasionally</td><td>Low &mdash; but it drives the whole model, so check before relying on it</td></tr>
+        <tr><td>Orbital launch and satellite costs</td><td>Three to six months</td><td>Starship reuse and satellite prices are both moving</td><td>Medium &mdash; the post-2029 satellite prices are assumptions, not quotes</td></tr>
         <tr><td>Deal structures, warrant terms, SPV mechanics</td><td><strong>Does not decay</strong></td><td>One-off events recorded in filings</td><td>None, unless a new deal is signed</td></tr>
         <tr><td>The economics model itself</td><td><strong>Does not decay</strong></td><td>Arithmetic on inputs you choose</td><td>None</td></tr>
       </tbody>
@@ -1999,7 +2070,21 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr><td>Bond spread widening by issuer type</td><td>Market data</td><td>1 Dec 2026</td><td><a href="https://political.org/2026/12/01/ai-debt-selloff-splits-market-as-data-center-and-neocloud-bonds-reprice-far-more-sharply-than-big-tech-debt/" target="_blank" rel="noopener">LSEG analysis</a></td></tr>
         <tr><td>Saturn Funding Trust tranches and ratings</td><td>Reported</td><td>Nov&ndash;Dec 2026</td><td><a href="https://capefearadvisors.substack.com/p/the-rating-and-the-price" target="_blank" rel="noopener">Cape Fear Advisors</a> &middot; <a href="https://www.archynewsy.com/spacex-sells-32b-chip-backed-debt-at-8-259-yield-as-musk-warns-of-ai-cash-crunch/" target="_blank" rel="noopener">deal terms</a></td></tr>
         <tr><td>SpaceX orbit-collateral concern, WHCO</td><td>Reported</td><td>Nov 2026</td><td><a href="https://www.breezyscroll.com/money/spacex-lenders-nvidia-chips-orbit" target="_blank" rel="noopener">FT via Breezyscroll</a></td></tr>
-        <tr><td>SPCX price and fundamentals</td><td>Market data</td><td>Dec 2026</td><td><a href="https://stockanalysis.com/stocks/spcx/" target="_blank" rel="noopener">StockAnalysis</a> &middot; <a href="https://quantral.com/blog/spacex-ipo" target="_blank" rel="noopener">IPO and lockup</a></td></tr>
+        <tr><td>SPCX close $150.35</td><td>Market data</td><td>22 Dec 2026</td><td><a href="https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-spacex-falls-as-tech-stocks-sell-off-amid-starship-s-historic-return/" target="_blank" rel="noopener">Motley Fool</a> &middot; <a href="https://www.hkmoneyclub.com/en/2026/12/23/spacex-stock-slips-after-historic-double-catch-can-spcx-hold-144-25/" target="_blank" rel="noopener">HK MoneyClub</a></td></tr>
+        <tr><td>SPCX fundamentals, IPO and December lockup</td><td>Market data</td><td>4&ndash;14 Dec 2026</td><td><a href="https://stockanalysis.com/stocks/spcx/" target="_blank" rel="noopener">StockAnalysis</a> &middot; <a href="https://quantral.com/blog/spacex-ipo" target="_blank" rel="noopener">IPO and lockup</a></td></tr>
+        <tr><td>SPCX 2027 and 2028 consensus EPS</td><td>Forecast</td><td>Dec 2026</td><td><a href="https://www.fool.com/investing/2026/12/22/prediction-these-will-be-spacexs-and-teslas-stock-prices-by-year-end-2027-hint-only-1-is-a-buy/" target="_blank" rel="noopener">Motley Fool, citing TIKR</a></td></tr>
+        <tr><td>SPCX 2027 free cash flow &minus;$149B</td><td>Forecast</td><td>Dec 2026</td><td><a href="https://www.tikr.com/blog/jim-chanos-sizes-spacexs-funding-needs-thats-1t-its-2027-capex-alone-could-reach-240-billion" target="_blank" rel="noopener">TIKR</a></td></tr>
+        <tr><td>SPCX $324B borrowing through 2028</td><td>Forecast</td><td>Dec 2026</td><td><a href="https://theinference.org/article/spacex-s-debt-could-peak-near-400-billion-evercore-estimates" target="_blank" rel="noopener">Evercore via The Inference</a></td></tr>
+        <tr><td>SPCX customer shares, 34.5% and 16.6%</td><td>Filing</td><td>30 Sep 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm" target="_blank" rel="noopener">SpaceX 10-Q</a></td></tr>
+        <tr><td>Customer B notice terms</td><td>Reported</td><td>2026</td><td><a href="https://capefearadvisors.substack.com/p/anthropic-amended-the-bridge-and" target="_blank" rel="noopener">Cape Fear Advisors</a></td></tr>
+        <tr><td>SPCX 2027 lockup dates</td><td>Reported</td><td>2026</td><td><a href="https://www.cmelitegroup.com/knowledge-hub/spacex-earnings-date/" target="_blank" rel="noopener">CM Elite</a></td></tr>
+        <tr><td>SPCX CDS 296 bps, conflicting reading</td><td>Market data</td><td>25 Nov 2026</td><td><a href="https://meridian.news/p/4343201008959933634/" target="_blank" rel="noopener">Meridian</a></td></tr>
+        <tr><td>Orbital satellite mass, launch and hardware cost, 2027 and 2029</td><td>Forecast</td><td>Jul 2026</td><td><a href="https://www.bitget.com/news/detail/12560605508956" target="_blank" rel="noopener">Deutsche Bank model, as reported</a></td></tr>
+        <tr><td>Orbital spares, running cost and parity date</td><td>Modelled</td><td>2026</td><td><a href="https://newsletter.semianalysis.com/p/to-boldly-go-the-case-for-space-datacenters" target="_blank" rel="noopener">SemiAnalysis</a></td></tr>
+        <tr><td>Orbital cost &minus;19% to +28% versus ground</td><td>Modelled</td><td>2026</td><td><a href="https://www.forethought.org/research/will-we-really-put-data-centers-in-space" target="_blank" rel="noopener">Forethought</a></td></tr>
+        <tr><td>Launch-plus-build cost needed for parity</td><td>Modelled</td><td>Apr 2026</td><td><a href="https://arxiv.org/abs/2604.27197" target="_blank" rel="noopener">Turyshev, JPL</a></td></tr>
+        <tr><td>SpaceX CFO on orbital cost timing</td><td>Company statement</td><td>Nov 2026</td><td><a href="https://www.benzinga.com/markets/prediction-markets/26/11/63545158/spacex-space-ai-costs" target="_blank" rel="noopener">Benzinga</a></td></tr>
+        <tr class="hi"><td><strong>Orbital-versus-ground totals; all 2032 and stretch inputs; return and chip-swap cases</strong></td><td><strong>My calculation and assumptions</strong></td><td>23 Dec 2026</td><td><a href="#orbital">Method in the orbital section</a></td></tr>
         <tr><td>AMD customer warrants, grant-date and liability</td><td>Filing</td><td>26 Sep 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm" target="_blank" rel="noopener">AMD 10-Q</a></td></tr>
         <tr><td>AMD&ndash;Meta warrant terms</td><td>Filing</td><td>23 Feb 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm" target="_blank" rel="noopener">AMD 8-K</a></td></tr>
         <tr><td>AMD&ndash;OpenAI warrant terms</td><td>Filing</td><td>Oct 2025</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189d8k.htm" target="_blank" rel="noopener">AMD 8-K</a></td></tr>
@@ -2013,7 +2098,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
 
-  <p class="cap">Research snapshot: 20 December 2026. Page presentation updated 21 December 2026 (v10.10). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
+  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026 (v10.11). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
 
   <div class="note">
     <span class="hand">Known gaps, stated plainly</span>
@@ -2024,8 +2109,8 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 <p class="src">
 <strong>Sources &amp; as-of dates.</strong> Cash, debt and net positions at each company's latest quarter end (30 Sep 2026; 31 Aug 2026 for Oracle), with November and December issuance noted separately. Meta commitments and venture exposure: Form 10-Q for the quarter ended 30 Sep 2026, filed 22 Oct 2026. Microsoft leases not commenced: Form 10-Q note 12 at 30 Sep 2026. Alphabet backstops: Reuters, November 2026. AWS&ndash;Blackstone: Blackstone Digital Infrastructure Trust announcement, November 2026, closing expected Q4. Abilene: Bloomberg via Yahoo Finance, with Blue Owl Q3 2025 call figures. Lease-book dates are not aligned &mdash; Amazon's and Alphabet's are a quarter older than the rest and therefore understated.<br><br>
 <strong>Credit data.</strong> CDS tiers from JPMorgan data as relayed in press reporting, snapshot pre-dating late November 2026; Oracle's 399.7 bps and the SpaceX, Broadcom and Nvidia levels are 7 Dec 2026 closes. Bond spread widening is median change over three months to 1 Dec 2026 across 110 LSEG-tracked bonds maturing 2029&ndash;2033. Ratings: S&amp;P BBB&minus;/Stable, Moody's Baa2 negative, Fitch BBB, from the November 2026 $10B note issue. Depreciation figures and the $176B estimate are Michael Burry's own analysis, which CNBC reported it could not independently verify; company useful-life assumptions are from their filings. Bank and private-credit exposure estimates come from the Chicago Fed, a Columbia academic estimate, the BIS and an FT analysis &mdash; they use different definitions and <em>must not be added together</em>. CDS-implied default probabilities embed a risk premium and systematically overstate realised default rates; treat them as direction and speed, not forecasts.<br><br>
-<strong>SpaceX.</strong> Listed on Nasdaq as SPCX since 12 June 2026. Price $146.95 at the 14 Dec close; fundamentals and the 52-week range from a 4&ndash;5 Dec snapshot, so the market cap shown is approximate at the current price. IPO terms, trading history and the 8 Dec lockup are from reporting dated 9 Dec. SpaceX's cash and debt are both at 30 September, so its net position is on one date &mdash; but it predates the $32.1B of chip-backed notes priced on 20 November, which sit in an SPV outside this table. Free cash flow of &minus;$146B in 2027 is an analyst projection, not company guidance. The $40B further raise was reported by the FT in October and has not been confirmed by SpaceX; Bloomberg reported the talks were early and might not complete. Saturn Funding Trust: priced 20 Nov 2026; tranche sizes, yields, spreads and ratings from Moody's (final 1 Dec) and KBRA (preliminary 16 Nov) as relayed in reporting; lease terms and the 24 Oct binding commitment from SpaceX's 8-K and FT and Bloomberg coverage. Equipment value $51.3B from Moody's and the 4 Dec 8-K; an earlier Bloomberg presentation put it at $47.3B. Reported package sizes differ by scope &mdash; $32.1B of notes, ~$40B of principal, $43B (FT), ~$44B (Apollo, including bank loans) &mdash; and are not alternative estimates of the same number. The chip-note versus SpaceX-note spread comparison is not like-for-like: different dates, and coupon against yield.<br><br>
-<strong>Gigawatts and the unit economics.</strong> Capacity targets for 2028 are Wells Fargo estimates (reported February 2026, on an end-2025 base); current figures for Alphabet, Amazon and Microsoft are derived by subtracting its stated additions from its targets, and cross-check against the 39 GW it reported for the three combined. Meta's and Oracle's current figures are my estimates from campus-level reporting, not disclosure; SpaceX's 1.7 GW is from its own Q3 filing. Build cost per GW: Epoch AI ~$38B, BCG ~$42B, OpenAI's CFO ~$50B (WSJ), Nvidia $50&ndash;60B with ~$35B of Nvidia content; Goldman separately assumes 1.2 PUE, $15M/MW shell and $2,500/kW power. Token output per GW and the 45% utilisation assumption are from SemiAnalysis InferenceX via Diffusion Capital; the ~$1.15 per million processed tokens is derived from Anthropic revenue against a generic token count and is rough. Revenue-per-GW layers: $12&ndash;13B contracted AI-cloud (SemiAnalysis, June 2026 scenario); $20&ndash;22B and $47&ndash;88B from Anthropic ARR divided by total and by inference-only fleet; $100B+ modelled GB300 API. Annual cost of ownership ~$8.5B/GW (Epoch). <strong>Payback figures are my arithmetic from those inputs, not anyone's published estimate</strong>, and assume capacity stays fully contracted throughout. The chain multiplies four uncertain numbers &mdash; utilisation alone moves token output threefold &mdash; so treat all of it as order-of-magnitude. Orbital capacity figures are from the 30 Jan 2026 FCC filing and Musk's public statements; the SemiAnalysis cost comparison is an independent estimate that disagrees with them sharply, and both are shown. Microsoft Q1 FY27 reported 28 Oct 2026. Alphabet Q3 2026. Amazon Q3 2026, price 14 Dec. Oracle fiscal Q2 reported 14 Dec 2026. Prices: Meta, Microsoft and Alphabet at the 11 Dec close; Amazon and Oracle at 14 Dec. 2027 projections are JPMorgan and S&amp;P Global estimates and differ materially from each other &mdash; both are shown where they disagree.<br><br>
+<strong>SpaceX.</strong> Listed on Nasdaq as SPCX since 12 June 2026. Price $150.35 at the 22 Dec close; forward multiples use consensus earnings of $3.33 for 2027 and $6.20 for 2028; fundamentals and the 52-week range from a 4&ndash;5 Dec snapshot, so the market cap shown is approximate at the current price. IPO terms, trading history and the 8 Dec lockup are from reporting dated 9 Dec. SpaceX's cash and debt are both at 30 September, so its net position is on one date &mdash; but it predates the $32.1B of chip-backed notes priced on 20 November, which sit in an SPV outside this table. Free cash flow of &minus;$149B in 2027 is an analyst consensus, not company guidance. The $40B further raise was reported by the FT in October and has not been confirmed by SpaceX; Bloomberg reported the talks were early and might not complete. Saturn Funding Trust: priced 20 Nov 2026; tranche sizes, yields, spreads and ratings from Moody's (final 1 Dec) and KBRA (preliminary 16 Nov) as relayed in reporting; lease terms and the 24 Oct binding commitment from SpaceX's 8-K and FT and Bloomberg coverage. Equipment value $51.3B from Moody's and the 4 Dec 8-K; an earlier Bloomberg presentation put it at $47.3B. Reported package sizes differ by scope &mdash; $32.1B of notes, ~$40B of principal, $43B (FT), ~$44B (Apollo, including bank loans) &mdash; and are not alternative estimates of the same number. The chip-note versus SpaceX-note spread comparison is not like-for-like: different dates, and coupon against yield.<br><br>
+<strong>Gigawatts and the unit economics.</strong> Capacity targets for 2028 are Wells Fargo estimates (reported February 2026, on an end-2025 base); current figures for Alphabet, Amazon and Microsoft are derived by subtracting its stated additions from its targets, and cross-check against the 39 GW it reported for the three combined. Meta's and Oracle's current figures are my estimates from campus-level reporting, not disclosure; SpaceX's 1.7 GW is from its own Q3 filing. Build cost per GW: Epoch AI ~$38B, BCG ~$42B, OpenAI's CFO ~$50B (WSJ), Nvidia $50&ndash;60B with ~$35B of Nvidia content; Goldman separately assumes 1.2 PUE, $15M/MW shell and $2,500/kW power. Token output per GW and the 45% utilisation assumption are from SemiAnalysis InferenceX via Diffusion Capital; the ~$1.15 per million processed tokens is derived from Anthropic revenue against a generic token count and is rough. Revenue-per-GW layers: $12&ndash;13B contracted AI-cloud (SemiAnalysis, June 2026 scenario); $20&ndash;22B and $47&ndash;88B from Anthropic ARR divided by total and by inference-only fleet; $100B+ modelled GB300 API. Annual cost of ownership ~$8.5B/GW (Epoch). <strong>Payback figures are my arithmetic from those inputs, not anyone's published estimate</strong>, and assume capacity stays fully contracted throughout. The chain multiplies four uncertain numbers &mdash; utilisation alone moves token output threefold &mdash; so treat all of it as order-of-magnitude. Orbital capacity figures are from the 30 Jan 2026 FCC filing and Musk's public statements; the SemiAnalysis cost comparison is an independent estimate that disagrees with them sharply, and both are shown. The orbital section states its own inputs and method. Microsoft Q1 FY27 reported 28 Oct 2026. Alphabet Q3 2026. Amazon Q3 2026, price 14 Dec. Oracle fiscal Q2 reported 14 Dec 2026. Prices: Meta, Microsoft and Alphabet at the 11 Dec close; Amazon and Oracle at 14 Dec; SpaceX at 22 Dec. 2027 projections are JPMorgan and S&amp;P Global estimates and differ materially from each other &mdash; both are shown where they disagree.<br><br>
 Brand colours are each company's published palette value, used as data encoding only; ticker symbols are factual identifiers. No corporate logos or marks are reproduced. Entry levels are arithmetic from stated multiples, not price predictions. Nothing here is investment advice &mdash; verify every figure before acting on it.
 </p>
 
@@ -2033,9 +2118,10 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v10.10",
+ "version": "v10.11",
  "updated": "2026-12-20",
- "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked.",
+ "released": "2026-12-23",
+ "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked. The SPCX record and the orbital block were refreshed on 2026-12-23; everything else is as of the updated date.",
  "assumptions": {
    "build_cost_per_gw_usd_b": {"epoch": 38, "bcg": 42, "openai_cfo": 50, "nvidia": [50,60], "working": 50},
    "cash_opex_per_gw_usd_b_yr": 0.9,
@@ -2081,8 +2167,17 @@ Brand colours are each company's published palette value, used as data encoding 
    "rating_sp":"BBB-"},
   {"ticker":"SPCX","capex_2026_usd_b":[83,88],"fcf_latest_q_usd_b":-9.96,"cash_usd_b":89.9,"debt_usd_b":38.8,
    "net_usd_b":51.0,"leases_not_commenced_usd_b":null,"cds_bps":279,"credit_tier":"credit-dependent",
-   "gw_now":1.7,"gw_2028":10,"gpu_life_yrs":5,"pe_trailing":null,"pe_forward":42.5,"price_usd":146.95}
+   "gw_now":1.7,"gw_2028":10,"gpu_life_yrs":5,"pe_trailing":null,"pe_forward":45.2,"pe_forward_basis":"price / 2027 consensus EPS 3.33","price_usd":150.35,
+   "as_of":"2026-12-23","top_customer_share_q3":0.345,"entry_bands_usd":{"buy_below":110,"accumulate":[110,130],"hold":[130,185],"trim_above":185}}
  ],
+ "orbital": {"as_of":"2026-12-23","status":"derived; 2032 and stretch inputs are assumptions",
+   "ground_upfront_usd_b_per_gw":37.88,"non_chip_share_ceiling_pct":31,"spares_pct_on_chips_and_network":15,
+   "discount_rate_pct":10,"horizon_yrs":15,"chip_and_satellite_life_yrs":5,"orbital_opex_assumed_usd_b":0,
+   "cases":[
+     {"case": "2027", "inputs": "Deutsche Bank July 2026 model as reported", "kg_per_kw": 14.3, "launch_usd_per_kg": 1429, "satellite_usd_per_kw": 50000, "upfront_usd_b_per_gw": 100.5, "upfront_vs_ground_pct": 165, "cost_15yr_vs_ground_pct": 184},
+     {"case": "2029", "inputs": "Deutsche Bank July 2026 model as reported", "kg_per_kw": 14.3, "launch_usd_per_kg": 398, "satellite_usd_per_kw": 13000, "upfront_usd_b_per_gw": 48.7, "upfront_vs_ground_pct": 29, "cost_15yr_vs_ground_pct": 38},
+     {"case": "2032", "inputs": "assumption", "kg_per_kw": 11.4, "launch_usd_per_kg": 170, "satellite_usd_per_kw": 7000, "upfront_usd_b_per_gw": 39.0, "upfront_vs_ground_pct": 3, "cost_15yr_vs_ground_pct": 10},
+     {"case": "stretch", "inputs": "assumption", "kg_per_kw": 10, "launch_usd_per_kg": 43, "satellite_usd_per_kw": 3000, "upfront_usd_b_per_gw": 33.5, "upfront_vs_ground_pct": -12, "cost_15yr_vs_ground_pct": -5}]},
  "amd_second_source_gw": {"basis":"maximum potential scope announced, not firm orders; initial 1 GW commitments with the remainder contingent",
    "openai":6,"meta":6,"anthropic":2,"microsoft":null,"total_potential_scope":14},
  "data_quality": {
@@ -2189,13 +2284,13 @@ Brand colours are each company's published palette value, used as data encoding 
     // observation dates are per record; blank where the exact date is unknown
     var CDS_DATE   = { ORCL:'2026-12-07', SPCX:'2026-12-07', META:'', MSFT:'', GOOGL:'', AMZN:'' };
     var PRICE_DATE = { META:'2026-12-11', MSFT:'2026-12-11', GOOGL:'2026-12-11',
-                       ORCL:'2026-12-14', AMZN:'2026-12-14', SPCX:'2026-12-14' };
+                       ORCL:'2026-12-14', AMZN:'2026-12-14', SPCX:'2026-12-22' };
     var gwStatus = { GOOGL:'derived', AMZN:'derived', MSFT:'derived',
                      META:'estimated', ORCL:'estimated', SPCX:'reported' };
     var out = [header.join(',')];
     data.companies.forEach(function(c){
       out.push([
-        data.version, data.updated, c.ticker, lo(c.capex_2026_usd_b), hi(c.capex_2026_usd_b),
+        data.version, c.as_of || data.updated, c.ticker, lo(c.capex_2026_usd_b), hi(c.capex_2026_usd_b),
         c.fcf_latest_q_usd_b, c.ticker === 'ORCL' ? 'fiscal Q2 Sep-Nov 2026' : 'Jul-Sep 2026',
         c.cash_usd_b, c.debt_usd_b, c.net_usd_b,
         c.net_adjusted_usd_b === undefined ? '' : c.net_adjusted_usd_b,
@@ -2208,7 +2303,7 @@ Brand colours are each company's published palette value, used as data encoding 
     return out.join('\n');
   }
 
-  var stamp = (data && data.updated ? data.updated : 'export');
+  var stamp = (data && (data.released || data.updated)) || 'export';
   var acts = {
     print: function(){ window.print(); },
     json:  function(){ dl('ai-capex-scoreboard-' + stamp + '.json', JSON.stringify(data, null, 1)); },
