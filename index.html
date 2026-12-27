@@ -19,7 +19,7 @@ try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'da
 
   --meta:#0668E1;   --meta-ink:#FFFFFF;
   --msft:#00A4EF;   --msft-ink:#00344D;
-  --googl:#4285F4;  --googl-ink:#0A2A5C;
+  --googl:#4285F4;  --googl-ink:#041633;
   --amzn:#FF9900;   --amzn-ink:#4A2800;
   --orcl:#C74634;   --orcl-ink:#FFFFFF;
   --spcx:#005288;   --spcx-ink:#FFFFFF;
@@ -93,7 +93,7 @@ section{margin:0 0 42px}
 .bar-split>div:only-child{border-radius:7px}
 .p-meta{background:repeating-linear-gradient(135deg,var(--meta) 0 7px,color-mix(in srgb,var(--meta) 28%,white) 7px 14px);color:#0A2A5C}
 .p-msft{background:repeating-linear-gradient(135deg,var(--msft) 0 7px,color-mix(in srgb,var(--msft) 28%,white) 7px 14px);color:#00344D}
-.p-googl{background:repeating-linear-gradient(135deg,var(--googl) 0 7px,color-mix(in srgb,var(--googl) 28%,white) 7px 14px);color:#0A2A5C}
+.p-googl{background:repeating-linear-gradient(135deg,var(--googl) 0 7px,color-mix(in srgb,var(--googl) 28%,white) 7px 14px);color:var(--googl-ink)}
 .p-amzn{background:repeating-linear-gradient(135deg,var(--amzn) 0 7px,color-mix(in srgb,var(--amzn) 28%,white) 7px 14px);color:#4A2800}
 .p-orcl{background:repeating-linear-gradient(135deg,var(--orcl) 0 7px,color-mix(in srgb,var(--orcl) 28%,white) 7px 14px);color:#4A1109}
 .p-spcx{background:repeating-linear-gradient(135deg,var(--spcx) 0 7px,color-mix(in srgb,var(--spcx) 28%,white) 7px 14px);color:#002138}
@@ -162,7 +162,7 @@ a{color:var(--accent)}
 .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .presets button{font-family:var(--font-body);font-weight:700;font-size:13px;padding:7px 16px;border-radius:11px;
   border:2.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:2px 3px 0 var(--shadow)}
-.presets button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.presets button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
 .presets button:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--shadow)}
 .dials{display:grid;gap:14px 22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .dials label{display:block;font-size:13.5px}
@@ -387,7 +387,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
   <div class="verbar" id="verbar" role="group" aria-label="Version and data dates">
-    <span class="vb-ver">v10.12</span>
+    <span class="vb-ver">v10.13</span>
     <span class="vb-date">Data snapshot 20 December 2026; SpaceX and orbital 23 December</span>
     <span class="vb-stale">Prices 11&ndash;14 Dec; SPCX 22 Dec</span>
     <span class="vb-fresh">Next major refresh: Q4 earnings, late January 2027</span>
@@ -1040,7 +1040,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <rect x="12" y="137" width="676" height="190" rx="10" fill="url(#wash5-peach)" opacity=".32" stroke="none"/>
       <path d="M15 129 Q350 125 686 129" stroke="#F9D868" stroke-width="12" fill="none" opacity=".72"/>
       <line x1="20" y1="130" x2="680" y2="130" stroke="currentColor" stroke-width="2.7"/>
-      <text x="335" y="122" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".55">zero</text>
+      <text x="335" y="122" font-family="var(--font-body)" font-size="12.5" fill="currentColor" opacity=".8">zero</text>
 
       <rect x="28" y="56" width="78" height="74" rx="6" fill="#00A4EF" stroke="currentColor" stroke-width="2.7"/>
       <text x="67" y="46" text-anchor="middle" font-family="var(--font-body)" font-size="20" fill="currentColor">+$18.6B</text>
@@ -1055,7 +1055,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <rect x="252" y="130" width="78" height="36" rx="6" fill="#4285F4" stroke="currentColor" stroke-width="2.7"/>
       <text x="291" y="187" text-anchor="middle" font-family="var(--font-body)" font-size="20" fill="currentColor">&minus;$9.1B</text>
       <rect x="243" y="197" width="96" height="25" rx="8" fill="#4285F4" stroke="currentColor" stroke-width="2.7"/>
-      <text x="291" y="214" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#0A2A5C">GOOGL</text>
+      <text x="291" y="214" text-anchor="middle" font-family="var(--font-body)" font-size="12.5" font-weight="700" letter-spacing=".6" fill="#041633">GOOGL</text>
 
       <rect x="364" y="130" width="78" height="40" rx="6" fill="#005288" stroke="currentColor" stroke-width="2.7"/>
       <text x="403" y="191" text-anchor="middle" font-family="var(--font-body)" font-size="20" fill="currentColor">&minus;$10.0B</text>
@@ -2135,7 +2135,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
 
-  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026 (v10.12). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
+  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026 (v10.13). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
 
   <div class="note">
     <span class="hand">Known gaps, stated plainly</span>
@@ -2155,7 +2155,7 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v10.12",
+ "version": "v10.13",
  "updated": "2026-12-20",
  "released": "2026-12-23",
  "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked. The SPCX record and the orbital block were refreshed on 2026-12-23; everything else is as of the updated date.",
