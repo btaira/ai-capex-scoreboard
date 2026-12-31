@@ -21,6 +21,7 @@ Covers six companies — **Microsoft, Alphabet, Amazon, Meta, Oracle and SpaceX*
 | The credit market | CDS tiers, bond spread widening, and what actually repriced |
 | Suppliers paying customers in stock | AMD, Marvell, Nvidia and Broadcom compared |
 | Deep dives | Per-company analysis behind a toggle |
+| Who will keep paying for the compute? | Anthropic, OpenAI and Meta as customers: who pays, which suppliers they share, when each contract can end, and a test of losing a big customer |
 
 ## The interactive model
 
@@ -36,6 +37,21 @@ Build spend at t=0; commissioning after the chosen delay; operating flows at yea
 
 Refresh capex makes the cash flows non-conventional, so IRR can have several roots or none. The model scans for them and reports **"ambiguous"** rather than trusting a single bisection. **NPV at the stated hurdle is the primary criterion.**
 
+### Customer exit test
+
+The customer chapter reuses `model()` with one optional input, `exit: {share, from, recover}`. From year `from`, revenue falls by `share x (1 - recover)`. Operating cost and the refresh plan do not change. The opening model never sets it, so its results are the same as in v10.13.
+
+At the Base dials, losing a 20% customer after year 3:
+
+| Lost revenue replaced | NPV, 3-year GPUs | NPV, 5-year GPUs |
+|---|---:|---:|
+| 100% (customer stays) | +$5.59B | +$27.19B |
+| 80% | +$3.15B | +$24.75B |
+| 50% | -$0.51B | +$21.09B |
+| 0% | -$6.61B | +$14.99B |
+
+With 3-year GPUs, 54.2% has to be replaced to keep NPV at zero. Replacement is assumed to start at once.
+
 ### Excluded
 
 Corporate income tax, financing structure and interest, lease-versus-own treatment, occupancy ramp, and intrayear funding peaks (annual steps only, so interpolated crossover dates are approximate).
@@ -44,7 +60,7 @@ Corporate income tax, financing structure and interest, lease-versus-own treatme
 
 ## Data vintage
 
-Figures are as of **20 December 2026**, except the SpaceX price, multiples and entry levels and the orbital section, which are as of **23 December 2026**. None are live. The board carries an *Evidence and sources* table giving, per metric, the observation date, reporting period, source, and whether the value is **reported, filed, modelled, derived or estimated**.
+Figures are as of **20 December 2026**, except the SpaceX price, multiples and entry levels and the orbital section, which are as of **23 December 2026**, and the customer chapter, which was checked on **31 December 2026**. None are live. The board carries an *Evidence and sources* table giving, per metric, the observation date, reporting period, source, and whether the value is **reported, filed, modelled, derived or estimated**.
 
 Known weak points are stated on the board rather than omitted:
 
@@ -52,13 +68,24 @@ Known weak points are stated on the board rather than omitted:
 - In the orbital section, the 2027 and 2029 inputs are Deutsche Bank's as relayed in reporting; the 2032, stretch, satellite-return and chip-swap inputs are **assumptions**.
 - The token-output row does not reconcile across sources and is flagged as the least reliable line in the chain.
 - SpaceX's $38.8B debt figure differs from the ~$38.0B principal in its September filing; the scope difference is unreconciled and footnoted.
+- In the customer chapter, exit terms for OpenAI and Meta are undisclosed in the sources reviewed. SpaceX's 10-Q does not name Customer B; the Anthropic identification is Bloomberg's reporting. The status of Oracle's other OpenAI sites and the ~$300B Oracle contract value are reported, not filed.
 - Off-balance-sheet categories overlap and have not been reconciled to a clean non-overlapping total.
 
 ## Exports
 
-**Print / PDF** (with a stylesheet that expands all company panels), plus **JSON**, **CSV** and **standalone HTML**. Exports use the host download capability where available and fall back to a browser Blob, so a downloaded copy keeps working offline.
+**Print / PDF** (with a stylesheet that expands all company panels), plus **JSON**, **CSV**, an **agreements CSV** and **standalone HTML**. Exports use the host download capability where available and fall back to a browser Blob, so a downloaded copy keeps working offline.
 
 The CSV carries per-record observation dates, left **blank where the exact date is unknown** rather than stamped with the release date.
+
+## Customer agreements
+
+`customer_demand.agreements` in the embedded `board-data` holds one record per agreement or amendment: buyer, supplier, role, scope, amount and basis, dates, exit terms, delivery, disclosure date, status and source. The tabs, supplier picker, timeline and agreements CSV all read it, so edit the record and every view follows. When terms change, add a new record and set `superseded_by` on the old one. Amounts are never added together or to the capex totals.
+
+Next checks: SpaceX's notice windows in January and March 2027.
+
+## Versions
+
+The version sits in the bar at the top of the page, the snapshot line and `board-data`. Minor (v11.0 to v11.1): data refresh or fix. Major (v11.x to v12.0): redesign, or a section added or removed. One commit per version, titled `v11.1: what changed`.
 
 ## Revision history
 
