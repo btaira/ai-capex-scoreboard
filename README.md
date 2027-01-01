@@ -74,7 +74,7 @@ Known weak points are stated on the board rather than omitted:
 
 ## Exports
 
-**Print / PDF** (with a stylesheet that expands all company panels), plus **JSON**, **CSV**, an **agreements CSV** and **standalone HTML**. Exports use the host download capability where available and fall back to a browser Blob, so a downloaded copy keeps working offline.
+**Print / PDF** (with a stylesheet that expands all company panels), plus **JSON**, **CSV**, an **agreements CSV** and **standalone HTML** (the page's pictures are embedded, so a saved copy is about 5 MB). Exports use the host download capability where available and fall back to a browser Blob, so a downloaded copy keeps working offline.
 
 The CSV carries per-record observation dates, left **blank where the exact date is unknown** rather than stamped with the release date.
 

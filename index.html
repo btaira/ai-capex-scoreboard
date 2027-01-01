@@ -531,8 +531,8 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
   <div class="verbar" id="verbar" role="group" aria-label="Version and data dates">
-    <span class="vb-ver">v11.3</span>
-    <span class="vb-date">Data snapshot 20 December 2026; SpaceX and orbital 23 December; customers 31 December; Oracle 1 January 2027</span>
+    <span class="vb-ver">v11.4</span>
+    <span class="vb-date">Data snapshot 20 December 2026; SpaceX and orbital 23 December; customers 31 December; Oracle and the SpaceX lease 1 January 2027</span>
     <span class="vb-stale">Prices 11&ndash;14 Dec; SPCX 22 Dec</span>
     <span class="vb-fresh">Next checks: SpaceX notice window, January 2027; Q4 earnings, late January; Oracle loan draws, March</span>
   </div>
@@ -2031,7 +2031,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <h4>Risk</h4>
         <ul>
           <li><strong>One customer is about a third of revenue, and it can leave.</strong> &ldquo;Customer B&rdquo; was <strong>34.5% of Q3 revenue</strong>, about $5.0B, and Customer A another 16.6%. Bloomberg has reported that B is Anthropic; the filing does not name it. Separately, Anthropic's own prospectus says its fixed periods with SpaceX end in January and March 2027, after which either side can give 90 days' notice. The <a href="#demand">customer chapter</a> sets both sides on one calendar. <em>Disclosure: this page was drafted with Claude, which Anthropic makes.</em></li>
-          <li><strong>It owes the rent whatever happens to the chips.</strong> The lease is hell-or-high-water with no residual value guarantee, so obsolescence risk sits with SpaceX rather than its lenders. SpaceX's 8-K puts total principal near <strong>$40B</strong> against roughly <strong>$51.3B</strong> of equipment; rent exceeds principal because it also carries interest and ongoing expense.</li>
+          <li><strong>It owes the rent whatever happens to the chips.</strong> The lease is hell-or-high-water with no residual value guarantee, so obsolescence risk sits with SpaceX rather than its lenders. SpaceX pays 15% of each batch up front, about $7.7B in all. Its December 8-K puts the rent on the remaining cost near <strong>$43.6B</strong>, against up to <strong>$51.3B</strong> of equipment. Interest comes on top, averaging about 8.28%.</li>
           <li><strong>Lenders are charging for it.</strong> The senior tranche priced at <strong>8.259%</strong>, roughly double the spread on SpaceX's own unsecured notes despite a higher rating. CreditSights attributed the wide pricing to scepticism after losses on earlier SpaceX debt.</li>
           <li><strong>Q4 capex guided to $35&ndash;40B</strong>, roughly double Q3's $19.6B, against ~$10B of quarterly operating cash flow.</li>
           <li><strong>Debt could double.</strong> The FT reported in October that SpaceX is seeking about $40B more &mdash; roughly $10B of bank loans and $30B of bonds, Apollo expected to lead, closing in 2027. That would take total debt from about $40B toward $80B. Bloomberg reported the talks were early and might not close. Evercore estimates $324B of borrowing through 2028.</li>
@@ -2100,19 +2100,19 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         </tbody>
       </table>
       </div>
-      <p class="cap">Priced 20 November 2026 by Apollo and Goldman Sachs, who called it the largest GPU financing ever executed and said it was oversubscribed and upsized. The notes sit inside a wider ~$44B package that also includes bank loans; SpaceX's own 8-K estimates total principal payments near <strong>$40B</strong>. Reported package sizes differ by what each count includes &mdash; $32B of bonds, ~$40B of principal, $43B per the FT, ~$44B per Apollo.</p>
+      <p class="cap">Priced 20 November 2026 by Apollo and Goldman Sachs, who called it the largest GPU financing ever executed and said it was oversubscribed and upsized. The notes sit inside a wider ~$44B package that also includes bank loans; SpaceX's December 8-K puts the financed cost near <strong>$43.6B</strong>, against the roughly $40B of principal it expected in October. Reported package sizes differ by what each count includes &mdash; $32B of bonds, $43B per the FT, ~$44B per Apollo.</p>
 
       <div class="grid g3" style="margin:18px 0">
-        <div class="tile"><span class="lbl">Equipment financed</span><span class="num">$51.3B</span><span class="foot">Nvidia Vera Rubin NVL72</span></div>
-        <div class="tile"><span class="lbl">Advance rate</span><span class="num">~78%</span><span class="foot">$40B against $51.3B</span></div>
-        <div class="tile"><span class="lbl">Lease term</span><span class="num">5 yrs</span><span class="foot">5&ndash;5.25 per tranche</span></div>
+        <div class="tile"><span class="lbl">Equipment price, up to</span><span class="num">$51.3B</span><span class="foot">Nvidia Vera Rubin NVL72</span></div>
+        <div class="tile"><span class="lbl">Advance rate</span><span class="num">85%</span><span class="foot">$43.6B against $51.3B</span></div>
+        <div class="tile"><span class="lbl">Lease term</span><span class="num">5 yrs</span><span class="foot">About five, per tranche</span></div>
       </div>
 
       <h4 style="margin:4px 0 10px">How the money actually moves</h4>
       <ul>
         <li><strong>SpaceX signed a binding commitment on 24 October</strong> for a master finance lease. An Apollo-managed entity buys the GPU pods; <strong>legal title stays with that lessor</strong>, not with SpaceX and not with the trust.</li>
         <li><strong>Saturn Funding Trust holds a 100% participation interest in the economic rights under the lease</strong> &mdash; it owns the rent stream, with GPU sale proceeds only as <em>secondary</em> recovery. The trust itself is owned by WHCO, which KBRA describes as an asset-backed lender unaffiliated with SpaceX.</li>
-        <li><strong>Equipment arrives in tranches</strong>, each starting its own five-year clock. Quarterly rent is <strong>one-twentieth of that tranche's cost plus interest</strong> &mdash; so it fully amortises over the lease, with no contractual balloon at maturity. Payments begin in the first half of 2027 as chips arrive.</li>
+        <li><strong>Equipment arrives in tranches</strong>, each starting its own five-year clock. SpaceX pays 15% of a tranche up front, then a quarterly rent of <strong>one-nineteenth of its financed cost plus interest</strong> &mdash; so it fully amortises over the lease, with no contractual balloon at maturity. SpaceX can then buy the chips for a nominal sum. The October filing expected leases to start in the first half of 2027, as chips arrive. It had also set the rent at one-twentieth, before the deal was signed.</li>
         <li>The chips will run <strong>Grok</strong>, xAI's model, and SpaceX's terrestrial compute build-out.</li>
       </ul>
 
@@ -2152,7 +2152,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     <div class="card" style="margin-top:16px">
       <div class="note" style="margin-bottom:0">
         <span class="hand">Credit market read &mdash; &ldquo;credit-dependent&rdquo;</span>
-        SpaceX sits in the bottom tier with Oracle, and its spread has risen faster than anyone's: <strong>197.6 bps on 8 October</strong> (then a record, implying ~16% five-year default odds), ~275 in the JPMorgan snapshot, <strong>279 on 7 December</strong>. Other reports give 296 on 25 November and 286.56 shortly after 7 December, so treat the exact peak as unsettled. Unlike Oracle, it has no downgrade against it, carries $51B of net cash, and just posted its first operating profit. But it is also the only company here that has committed to pay rent for five years regardless of whether the hardware still works, on a programme with roughly $40B of principal against ~$51.3B of equipment &mdash; and the agency rating that debt assumes little to no <em>recovery value</em> on that hardware after year three &mdash; a stressed-default collateral assumption, which is not the same as a claim about how long the chips keep earning.
+        SpaceX sits in the bottom tier with Oracle, and its spread has risen faster than anyone's: <strong>197.6 bps on 8 October</strong> (then a record, implying ~16% five-year default odds), ~275 in the JPMorgan snapshot, <strong>279 on 7 December</strong>. Other reports give 296 on 25 November and 286.56 shortly after 7 December, so treat the exact peak as unsettled. Unlike Oracle, it has no downgrade against it, carries $51B of net cash, and just posted its first operating profit. But it is also the only company here that has committed to pay rent for five years regardless of whether the hardware still works, on a programme with roughly $43.6B financed against ~$51.3B of equipment &mdash; and the agency rating that debt assumes little to no <em>recovery value</em> on that hardware after year three &mdash; a stressed-default collateral assumption, which is not the same as a claim about how long the chips keep earning.
       </div>
     </div>
   </div>
@@ -2494,7 +2494,8 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr><td>Customer B reported to be Anthropic</td><td>Reported</td><td>29 Oct 2026</td><td><a href="https://capefearadvisors.substack.com/p/anthropic-amended-the-bridge-and" target="_blank" rel="noopener">Bloomberg via Cape Fear Advisors</a></td></tr>
         <tr><td>Anthropic supplier minimums, leases, Q3 revenue and 12-month commitments</td><td>Filing</td><td>30 Sep and 18 Nov 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">Anthropic prospectus</a></td></tr>
         <tr><td>Original Anthropic&ndash;SpaceX terms, about 325,000 GPUs <em>&mdash; since replaced</em></td><td>Filing</td><td>Jun 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm" target="_blank" rel="noopener">SpaceX prospectus</a></td></tr>
-        <tr><td>SpaceX master equipment lease, up to $51.3B</td><td>Filing</td><td>1 Dec 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm" target="_blank" rel="noopener">SpaceX 8-K</a></td></tr>
+        <tr><td>SpaceX master equipment lease: up to $51.3B, $43.6B financed, one-nineteenth a quarter, 8.28% average rate</td><td>Filing</td><td>1 Dec 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm" target="_blank" rel="noopener">SpaceX 8-K</a></td></tr>
+        <tr><td>SpaceX October commitment letter, about $40B of principal <em>&mdash; since replaced</em></td><td>Filing</td><td>24 Oct 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001181412/000110465926118614/tm2628247d1_8k.htm" target="_blank" rel="noopener">SpaceX 8-K, October</a></td></tr>
         <tr><td>OpenAI agreements with Microsoft</td><td>Company statement</td><td>Oct 2025, Apr 2026</td><td><a href="https://openai.com/index/next-chapter-of-microsoft-openai-partnership/" target="_blank" rel="noopener">OpenAI, October</a> &middot; <a href="https://openai.com/index/next-phase-of-microsoft-partnership/" target="_blank" rel="noopener">OpenAI, April</a></td></tr>
         <tr><td>OpenAI&ndash;AWS, about 2 GW and $100B over eight years</td><td>Company statement</td><td>27 Feb 2026</td><td><a href="https://openai.com/index/amazon-partnership/" target="_blank" rel="noopener">OpenAI</a></td></tr>
         <tr><td>OpenAI&ndash;Oracle 4.5 GW expansion</td><td>Company statement</td><td>22 Jul 2025</td><td><a href="https://openai.com/index/stargate-advances-with-partnership-with-oracle/" target="_blank" rel="noopener">OpenAI</a></td></tr>
@@ -2532,7 +2533,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
 
-  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026; the customer chapter 31 December 2026; Oracle and its supplier loan 1 January 2027 (v11.3). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
+  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026; the customer chapter 31 December 2026; Oracle, its supplier loan and the SpaceX lease terms 1 January 2027 (v11.4). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
 
   <div class="note">
     <span class="hand">Known gaps, stated plainly</span>
@@ -2543,7 +2544,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 <p class="src">
 <strong>Sources &amp; as-of dates.</strong> Cash, debt and net positions at each company's latest quarter end (30 Sep 2026; 30 Nov 2026 for Oracle), with November and December issuance noted separately. Meta commitments and venture exposure: Form 10-Q for the quarter ended 30 Sep 2026, filed 22 Oct 2026. Microsoft leases not commenced: Form 10-Q note 12 at 30 Sep 2026. Alphabet backstops: Reuters, November 2026. AWS&ndash;Blackstone: Blackstone Digital Infrastructure Trust announcement, November 2026, closing expected Q4. Abilene: Bloomberg via Yahoo Finance, with Blue Owl Q3 2025 call figures. Lease-book dates are not aligned &mdash; Amazon's and Alphabet's are a quarter older than the rest and therefore understated.<br><br>
 <strong>Credit data.</strong> CDS tiers from JPMorgan data as relayed in press reporting, snapshot pre-dating late November 2026; Oracle's 399.7 bps and the SpaceX, Broadcom and Nvidia levels are 7 Dec 2026 closes. Bond spread widening is median change over three months to 1 Dec 2026 across 110 LSEG-tracked bonds maturing 2029&ndash;2033. Ratings: S&amp;P BBB&minus;/Stable, Moody's Baa2 negative, Fitch BBB, from the November 2026 $10B note issue. Depreciation figures and the $176B estimate are Michael Burry's own analysis, which CNBC reported it could not independently verify; company useful-life assumptions are from their filings. Bank and private-credit exposure estimates come from the Chicago Fed, a Columbia academic estimate, the BIS and an FT analysis &mdash; they use different definitions and <em>must not be added together</em>. CDS-implied default probabilities embed a risk premium and systematically overstate realised default rates; treat them as direction and speed, not forecasts.<br><br>
-<strong>SpaceX.</strong> Listed on Nasdaq as SPCX since 12 June 2026. Price $150.35 at the 22 Dec close; forward multiples use consensus earnings of $3.33 for 2027 and $6.20 for 2028; fundamentals and the 52-week range from a 4&ndash;5 Dec snapshot, so the market cap shown is approximate at the current price. IPO terms, trading history and the 8 Dec lockup are from reporting dated 9 Dec. SpaceX's cash and debt are both at 30 September, so its net position is on one date &mdash; but it predates the $32.1B of chip-backed notes priced on 20 November, which sit in an SPV outside this table. Free cash flow of &minus;$149B in 2027 is an analyst consensus, not company guidance. The $40B further raise was reported by the FT in October and has not been confirmed by SpaceX; Bloomberg reported the talks were early and might not complete. Saturn Funding Trust: priced 20 Nov 2026; tranche sizes, yields, spreads and ratings from Moody's (final 1 Dec) and KBRA (preliminary 16 Nov) as relayed in reporting; lease terms and the 24 Oct binding commitment from SpaceX's 8-K and FT and Bloomberg coverage. Equipment value $51.3B from Moody's and the 4 Dec 8-K; an earlier Bloomberg presentation put it at $47.3B. Reported package sizes differ by scope &mdash; $32.1B of notes, ~$40B of principal, $43B (FT), ~$44B (Apollo, including bank loans) &mdash; and are not alternative estimates of the same number. The chip-note versus SpaceX-note spread comparison is not like-for-like: different dates, and coupon against yield.<br><br>
+<strong>SpaceX.</strong> Listed on Nasdaq as SPCX since 12 June 2026. Price $150.35 at the 22 Dec close; forward multiples use consensus earnings of $3.33 for 2027 and $6.20 for 2028; fundamentals and the 52-week range from a 4&ndash;5 Dec snapshot, so the market cap shown is approximate at the current price. IPO terms, trading history and the 8 Dec lockup are from reporting dated 9 Dec. SpaceX's cash and debt are both at 30 September, so its net position is on one date &mdash; but it predates the $32.1B of chip-backed notes priced on 20 November, which sit in an SPV outside this table. Free cash flow of &minus;$149B in 2027 is an analyst consensus, not company guidance. The $40B further raise was reported by the FT in October and has not been confirmed by SpaceX; Bloomberg reported the talks were early and might not complete. Saturn Funding Trust: priced 20 Nov 2026; tranche sizes, yields, spreads and ratings from Moody's (final 1 Dec) and KBRA (preliminary 16 Nov) as relayed in reporting; lease terms and the 24 Oct binding commitment from SpaceX's 8-K and FT and Bloomberg coverage. Equipment value $51.3B from Moody's and the 4 Dec 8-K; an earlier Bloomberg presentation put it at $47.3B. Reported package sizes differ by scope &mdash; $32.1B of notes, $43B (FT), $43.6B of financed cost (December 8-K, against about $40B of principal expected in the October one), ~$44B (Apollo, including bank loans) &mdash; and are not alternative estimates of the same number. The chip-note versus SpaceX-note spread comparison is not like-for-like: different dates, and coupon against yield.<br><br>
 <strong>Gigawatts and the unit economics.</strong> Capacity targets for 2028 are Wells Fargo estimates (reported February 2026, on an end-2025 base); current figures for Alphabet, Amazon and Microsoft are derived by subtracting its stated additions from its targets, and cross-check against the 39 GW it reported for the three combined. Meta's and Oracle's current figures are my estimates from campus-level reporting, not disclosure; SpaceX's 1.7 GW is from its own Q3 filing. Build cost per GW: Epoch AI ~$38B, BCG ~$42B, OpenAI's CFO ~$50B (WSJ), Nvidia $50&ndash;60B with ~$35B of Nvidia content; Goldman separately assumes 1.2 PUE, $15M/MW shell and $2,500/kW power. Token output per GW and the 45% utilisation assumption are from SemiAnalysis InferenceX via Diffusion Capital; the ~$1.15 per million processed tokens is derived from Anthropic revenue against a generic token count and is rough. Revenue-per-GW layers: $12&ndash;13B contracted AI-cloud (SemiAnalysis, June 2026 scenario); $20&ndash;22B and $47&ndash;88B from Anthropic ARR divided by total and by inference-only fleet; $100B+ modelled GB300 API. Annual cost of ownership ~$8.5B/GW (Epoch). <strong>Payback figures are my arithmetic from those inputs, not anyone's published estimate</strong>, and assume capacity stays fully contracted throughout. The chain multiplies four uncertain numbers &mdash; utilisation alone moves token output threefold &mdash; so treat all of it as order-of-magnitude. Orbital capacity figures are from the 30 Jan 2026 FCC filing and Musk's public statements; the SemiAnalysis cost comparison is an independent estimate that disagrees with them sharply, and both are shown. The orbital section states its own inputs and method. Microsoft Q1 FY27 reported 28 Oct 2026. Alphabet Q3 2026. Amazon Q3 2026, price 14 Dec. Oracle fiscal Q2 reported 14 Dec 2026. Prices: Meta, Microsoft and Alphabet at the 11 Dec close; Amazon and Oracle at 14 Dec; SpaceX at 22 Dec. 2027 projections are JPMorgan and S&amp;P Global estimates and differ materially from each other &mdash; both are shown where they disagree.<br><br>
 Brand colours are each company's published palette value, used as data encoding only; ticker symbols are factual identifiers. No corporate logos or marks are reproduced. Entry levels are arithmetic from stated multiples, not price predictions. Nothing here is investment advice &mdash; verify every figure before acting on it.
 </p>
@@ -2552,7 +2553,7 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v11.3",
+ "version": "v11.4",
  "updated": "2026-12-20",
  "released": "2027-01-01",
  "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked. The SPCX record and the orbital block were refreshed on 2026-12-23; the customer_demand block was checked on 2026-12-31 and extended on 2027-01-01; Oracle cash, debt and leases are at 2026-11-30; everything else is as of the updated date.",
@@ -2646,7 +2647,7 @@ Brand colours are each company's published palette value, used as data encoding 
      {"id": "meta-coreweave", "buyer": "meta", "supplier": "CoreWeave", "ticker": null, "role": "rental", "scope": "Dedicated capacity for AI inference. It extends an existing relationship", "low": 21, "high": 21, "basis": "approximate", "start": "2026-04", "end": "2032-12", "exit": null, "disclosed": "2026-04-09", "status": "Company statement", "source": "CoreWeave", "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/ex991.htm"},
      {"id": "meta-oracle", "buyer": "meta", "supplier": "Oracle", "ticker": "ORCL", "role": "cloud", "scope": "Signed in Oracle's September to November quarter, inside $42B of new contracts with Google, Meta and others", "low": null, "high": null, "basis": "undisclosed", "start": null, "end": null, "exit": null, "disclosed": "2026-12-14", "status": "Company statement", "source": "Oracle", "url": "https://www.oracle.com/sg/news/announcement/q2fy27-earnings-release-2026-12-14/"},
      {"id": "meta-contingent", "buyer": "meta", "supplier": "Unnamed cloud provider", "ticker": null, "role": "cloud", "scope": "Contingent purchases of cloud capacity over five years", "low": null, "high": 14.72, "basis": "ceiling", "start": null, "end": null, "exit": "Shrinks if the provider sells the capacity to someone else.", "disclosed": "2026-09-30", "status": "Filing", "source": "Meta 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
-     {"id": "spacex-lease", "buyer": "spacex", "supplier": "Apollo-managed lessor", "ticker": null, "obligation_of": "SPCX", "role": "equipment", "scope": "SpaceX's own rent on GPU equipment. No reviewed source ties these chips to Anthropic", "low": null, "high": 51.3, "basis": "ceiling", "start": "2027-01", "end": "2032-01", "end_note": "Placement assumes the first batch starts in January 2027. Each batch has its own schedule of about five years.", "exit": "SpaceX can leave early only by paying the balance plus a make-whole amount.", "delivery": "Arrives in batches", "disclosed": "2026-12-01", "status": "Filing; placement assumed", "source": "SpaceX 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"},
+     {"id": "spacex-lease", "buyer": "spacex", "supplier": "Apollo-managed lessor", "ticker": null, "obligation_of": "SPCX", "role": "equipment", "scope": "SpaceX's own rent on GPU equipment: 15% of each batch up front, then about $43.6B plus interest. No reviewed source ties these chips to Anthropic", "low": null, "high": 51.3, "basis": "ceiling", "start": "2027-01", "end": "2032-01", "end_note": "Placement assumes the first batch starts in January 2027. Each batch has its own schedule of about five years.", "exit": "SpaceX can leave early only by paying the balance plus a make-whole amount.", "delivery": "Arrives in batches", "disclosed": "2026-12-01", "status": "Filing; placement assumed", "source": "SpaceX 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"},
      {"id": "oracle-supplier-loan", "buyer": "oracle", "supplier": "Broadcom", "ticker": null, "obligation_of": "ORCL", "role": "loan", "scope": "Secured loan for racks at a fixed 5.50%. Broadcom is the lender according to The Information; neither filing names the other side", "low": null, "high": 15.7, "basis": "ceiling", "start": "2026-10", "end": "2034-03", "end_note": "The end assumes a last draw in March 2029, repaid over five years.", "exit": "Oracle can repay early without a penalty. Using the loan is optional.", "delivery": "Nothing drawn at 30 November 2026", "disclosed": "2026-12-15", "status": "Filing; lender reported", "source": "Oracle 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm", "source2": "lender, reported", "url2": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026"}
    ]
  },
@@ -2713,7 +2714,7 @@ Brand colours are each company's published palette value, used as data encoding 
       return true;
     } catch (e) { return false; }
   }
-  function dl(name, text){
+  function dl(name, text, fallback){
     if (!dlNs) {
       if (blobSave(name, text)) {
         setStatus('Saved ' + name);
@@ -2729,6 +2730,7 @@ Brand colours are each company's published palette value, used as data encoding 
       setTimeout(function(){ setStatus(''); }, 4000);
     }).catch(function(err){
       var c = err && err.code;
+      if (c === 'too_large' && fallback) return dl(name, fallback);
       var msg = c === 'declined'      ? 'Download cancelled.'
               : c === 'rate_limited'  ? 'Too many downloads at once \u2014 try again in a moment.'
               : c === 'too_large'     ? 'That file is too large for this destination.'
@@ -2788,10 +2790,24 @@ Brand colours are each company's published palette value, used as data encoding 
     csv:   function(){ dl('ai-capex-scoreboard-' + stamp + '.csv', toCsv()); },
     agreements: function(){ dl('ai-capex-scoreboard-agreements-' + stamp + '.csv', agreementsCsv()); },
     html:  function(){
+             // Pictures live in art/, so a saved copy has to carry them. Each one is read and embedded;
+             // one that cannot be read (a page opened from disk) links to the live site instead.
+             var LIVE = 'https://btaira.github.io/ai-capex-scoreboard/';
              var c = document.documentElement.cloneNode(true);
              var s = c.querySelector('#export-status'); if (s) s.textContent = '';
              c.querySelectorAll('.exportbar button').forEach(function(b){ b.disabled = false; b.removeAttribute('title'); });
-             dl('ai-capex-scoreboard-' + stamp + '.html', '<!DOCTYPE html>\n' + c.outerHTML);
+             var imgs = Array.prototype.filter.call(c.querySelectorAll('img[src]'), function(i){ return !/^(data|https?):/.test(i.getAttribute('src')); });
+             var rel = imgs.map(function(i){ return i.getAttribute('src'); });
+             var page = function(){ return '<!DOCTYPE html>\n' + c.outerHTML; };
+             imgs.forEach(function(i, k){ i.setAttribute('src', LIVE + rel[k]); });
+             var linked = page();
+             if (location.protocol === 'file:') rel = [];   // browsers block these reads from disk
+             setStatus('Packing pictures\u2026');
+             Promise.all(rel.map(function(u, k){
+               return fetch(u).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+                 return new Promise(function(ok, no){ var f = new FileReader(); f.onload = function(){ ok(f.result); }; f.onerror = no; f.readAsDataURL(b); });
+               }).then(function(d){ if (/^data:image\//.test(d)) imgs[k].setAttribute('src', d); }).catch(function(){});
+             })).then(function(){ dl('ai-capex-scoreboard-' + stamp + '.html', page(), linked); });
            }
   };
   Array.prototype.forEach.call(document.querySelectorAll('.exportbar button'), function(b){
