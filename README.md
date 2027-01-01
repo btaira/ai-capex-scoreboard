@@ -60,7 +60,7 @@ Corporate income tax, financing structure and interest, lease-versus-own treatme
 
 ## Data vintage
 
-Figures are as of **20 December 2026**, except the SpaceX price, multiples and entry levels and the orbital section, which are as of **23 December 2026**, and the customer chapter, which was checked on **31 December 2026**. None are live. The board carries an *Evidence and sources* table giving, per metric, the observation date, reporting period, source, and whether the value is **reported, filed, modelled, derived or estimated**.
+Figures are as of **20 December 2026**, except the SpaceX price, multiples and entry levels and the orbital section, which are as of **23 December 2026**, and the customer chapter, which was checked on **31 December 2026**. Oracle's cash, debt, leases and supplier loan come from its 10-Q for **30 November 2026**, and the reporting on that loan was checked on **1 January 2027**. None are live. The board carries an *Evidence and sources* table giving, per metric, the observation date, reporting period, source, and whether the value is **reported, filed, modelled, derived or estimated**.
 
 Known weak points are stated on the board rather than omitted:
 
@@ -68,7 +68,8 @@ Known weak points are stated on the board rather than omitted:
 - In the orbital section, the 2027 and 2029 inputs are Deutsche Bank's as relayed in reporting; the 2032, stretch, satellite-return and chip-swap inputs are **assumptions**.
 - The token-output row does not reconcile across sources and is flagged as the least reliable line in the chain.
 - SpaceX's $38.8B debt figure differs from the ~$38.0B principal in its September filing; the scope difference is unreconciled and footnoted.
-- In the customer chapter, exit terms for OpenAI and Meta are undisclosed in the sources reviewed. SpaceX's 10-Q does not name Customer B; the Anthropic identification is Bloomberg's reporting. The status of Oracle's other OpenAI sites and the ~$300B Oracle contract value are reported, not filed.
+- Oracle's supplier loan of up to $15.7B is filed, but the lender is not named. Broadcom as the lender, and OpenAI's chips as the purpose, are The Information's reporting; Semafor had named Nvidia. Nothing had been drawn at 30 November 2026.
+- In the customer chapter, exit terms for Meta and for OpenAI's cloud contracts are undisclosed in the sources reviewed. OpenAI's Cerebras contract is the exception. SpaceX's 10-Q does not name Customer B; the Anthropic identification is Bloomberg's reporting. The status of Oracle's other OpenAI sites and the ~$300B Oracle contract value are reported, not filed.
 - Off-balance-sheet categories overlap and have not been reconciled to a clean non-overlapping total.
 
 ## Exports
@@ -81,7 +82,9 @@ The CSV carries per-record observation dates, left **blank where the exact date 
 
 `customer_demand.agreements` in the embedded `board-data` holds one record per agreement or amendment: buyer, supplier, role, scope, amount and basis, dates, exit terms, delivery, disclosure date, status and source. The tabs, supplier picker, timeline and agreements CSV all read it, so edit the record and every view follows. When terms change, add a new record and set `superseded_by` on the old one. Amounts are never added together or to the capex totals.
 
-Next checks: SpaceX's notice windows in January and March 2027.
+A supplier's own debt or rent uses the same record with `obligation_of` set to its ticker, such as SpaceX's equipment lease and Oracle's supplier loan.
+
+Next checks: SpaceX's notice windows in January and March 2027, and Oracle's 10-Q around March 2027 for loan draws.
 
 ## Versions
 

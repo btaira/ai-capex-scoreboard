@@ -394,6 +394,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dem-art .dark-img{display:block}:root:not([data-theme="light"]) .dem-art .light-img{display:none}}
 .dem-lab{position:absolute;font:700 clamp(15px,2.6vw,23px)/1.05 var(--font-hand);color:#101B45;background:#FFE34D;padding:1px 8px 3px;border-radius:8px;box-shadow:2px 2px 0 rgba(16,27,69,.35);transform:rotate(-1.2deg);white-space:nowrap}
 .dem-lab.alt{background:#FFFDF7;transform:rotate(1deg)}
+@media(max-width:340px){.dem-lab{font-size:13px;padding:1px 5px 2px}}
 
 .dem-art .wa{filter:brightness(var(--br))}
 .dem-art .in{fill:var(--ink)}
@@ -424,7 +425,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 .dem-lanes .chip,.dem-cmp .chip{white-space:normal;text-align:center}
 .dem-role{display:inline-block;font-size:13px;font-weight:700;line-height:1.25;padding:3px 9px;border-radius:8px;border:1.5px solid var(--data-navy);color:var(--data-navy);background:var(--data-row)}
 .dem-role[data-r="investment"]{border-style:dashed;background:var(--data-mint)}
-.dem-role[data-r="equipment"],.dem-role[data-r="facility"]{background:var(--data-highlight)}
+.dem-role[data-r="equipment"],.dem-role[data-r="facility"],.dem-role[data-r="loan"]{background:var(--data-highlight)}
 .dem-old{opacity:.86}
 .dem-cmp td,.dem-cmp th{white-space:normal!important;vertical-align:top}
 .dem-cmp td{min-width:128px}.dem-cmp .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -447,6 +448,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 .dem-bar.rent{background:repeating-linear-gradient(135deg,var(--data-plot-negative) 0 6px,var(--data-coral) 6px 12px);border-color:var(--data-plot-negative)}
 .dem-mark{position:absolute;top:1px;width:0;height:28px;border-left:3.5px solid var(--data-plot-negative)}
 .dem-mark::before{content:"";position:absolute;left:-8px;top:-4px;border:6.5px solid transparent;border-top:9px solid var(--data-plot-negative)}
+.dem-match td,.dem-match th{white-space:normal!important;vertical-align:top}
 .dem-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:8px 0 0}
 .dem-key span{display:inline-flex;align-items:center;gap:7px}
 .dem-key i{position:relative;display:inline-block;width:30px;height:16px;top:0}.dem-key i.dem-mark{width:0;height:16px;margin:0 8px 0 10px}
@@ -488,8 +490,9 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
   .dem-ev .cols{grid-template-columns:minmax(0,1fr)}
   .dem-phone{display:block}
   #demand[data-cust="anthropic"] .dem-tl [data-c]:not([data-c="anthropic"]):not([data-c="spacex"]),
-  #demand[data-cust="openai"] .dem-tl [data-c]:not([data-c="openai"]),
+  #demand[data-cust="openai"] .dem-tl [data-c]:not([data-c="openai"]):not([data-c="oracle"]),
   #demand[data-cust="meta"] .dem-tl [data-c]:not([data-c="meta"]){display:none}
+  .dem-match{font-size:13px}.dem-match th,.dem-match td{padding:7px 6px!important;min-width:0}
   #exit-table{font-size:13px}#exit-table th,#exit-table td{padding:7px 5px!important;white-space:normal;min-width:0}
   .dem-cmp thead{display:none}
   .dem-cmp,.dem-cmp tbody,.dem-cmp tr,.dem-cmp td{display:block}
@@ -528,10 +531,10 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
   <div class="verbar" id="verbar" role="group" aria-label="Version and data dates">
-    <span class="vb-ver">v11.2</span>
-    <span class="vb-date">Data snapshot 20 December 2026; SpaceX and orbital 23 December; customers 31 December</span>
+    <span class="vb-ver">v11.3</span>
+    <span class="vb-date">Data snapshot 20 December 2026; SpaceX and orbital 23 December; customers 31 December; Oracle 1 January 2027</span>
     <span class="vb-stale">Prices 11&ndash;14 Dec; SPCX 22 Dec</span>
-    <span class="vb-fresh">Next checks: SpaceX notice window, January 2027; Q4 earnings, late January</span>
+    <span class="vb-fresh">Next checks: SpaceX notice window, January 2027; Q4 earnings, late January; Oracle loan draws, March</span>
   </div>
   <span class="eyebrow">Research board</span>
   <h1>Who is paying for<br>the AI build-out?</h1>
@@ -985,7 +988,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr class="hi"><td><strong>AMD</strong></td><td>Warrants <em>to</em> customers</td><td>Penny warrants, 320M shares</td><td>$4.56B grant-date / $164B hypothetical intrinsic</td></tr>
         <tr class="hi"><td><strong>Marvell</strong></td><td>Warrants <em>to</em> customers</td><td>Up to 59.0M shares to Google at <strong>$206.58</strong>, plus smaller FY25/FY26 warrants</td><td>Up to $12.18B of exercise proceeds <em>if all were exercised</em></td></tr>
         <tr><td><strong>Nvidia</strong></td><td>Cash <em>into</em> customers</td><td>$30B OpenAI, $10B Anthropic, $10B+ xAI, $4.7B CoreWeave, $2B Nebius, $5B Intel, $2B Marvell</td><td>Portfolio $40.0B &rarr; $114.4B, Jan&ndash;Oct 2026</td></tr>
-        <tr><td><strong>Broadcom</strong></td><td>Guarantees, not equity</td><td>Up to <strong>$43B</strong> guaranteed on Anthropic rack financing; vendor financing to two customers via residuals</td><td>No warrants, no cross-investment on the OpenAI 10 GW deal</td></tr>
+        <tr class="hi"><td><strong>Broadcom</strong></td><td>Guarantees and loans</td><td>Guarantees capped at <strong>$43B</strong> (Anthropic racks) and $29B; <strong>$15.7B</strong> loan, reported to be Oracle's</td><td>No warrants; nothing lent at 1 Nov 2026</td></tr>
         <tr><td><span class="chip chip-msft">MSFT</span> &middot; Google &middot; TSMC &middot; Micron</td><td>Customer-stock buyers</td><td>Seven suppliers to buy ~$26B of Anthropic stock at IPO</td><td>Nvidia $10B, Google $10B, AMD $2.5B, others $0.5&ndash;1B</td></tr>
         <tr><td><strong>Arista</strong></td><td><span class="pill p-none">None found</span></td><td>Extended payment terms on some large customer arrangements; standard 30&ndash;90 days</td><td>No equity instruments disclosed</td></tr>
         <tr><td><span class="chip chip-plain">CSCO</span> &middot; HPE <em>(incl. Juniper)</em> &middot; Dell</td><td><span class="pill p-none">None found</span></td><td>Competing on product and price</td><td>Cisco took $9.3B of hyperscaler AI orders in FY2026 with no equity attached</td></tr>
@@ -1004,7 +1007,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
   <div class="note" style="background:var(--card)">
     <span class="hand">The two directions, and why it matters</span>
     <strong>AMD and Marvell give equity to customers</strong> &mdash; the customer captures the supplier's upside, and the cost lands in the supplier's revenue line. <strong>Nvidia and the IPO buyers put cash into customers</strong> &mdash; the supplier captures the customer's upside, and the cost sits in investments. The first dilutes shareholders; the second exposes them to customer solvency. Nvidia's version is far larger: roughly <strong>$530.5B of off-balance-sheet commitments and guarantees</strong> at October, of which about <strong>$164.5B</strong> is customer-directed, equal to around <strong>72% of its shareholders' equity</strong>.
-    <p style="margin:12px 0 0"><strong>Inference, not a stated fact:</strong> the striking entry in that table is Broadcom. It won a 10 GW OpenAI programme and a $43B Anthropic guarantee with <em>no equity either way</em> &mdash; which suggests the equity sweeteners are what a challenger pays to displace an incumbent, not what the market now requires. That reading, if right, cuts against a quick fall in cost per gigawatt: AMD is buying share with stock rather than with price.</p>
+    <p style="margin:12px 0 0"><strong>Inference, not a stated fact:</strong> the striking entry in that table is Broadcom. It won a 10 GW OpenAI programme and a $43B Anthropic guarantee <em>without giving customers warrants</em>. What it offers instead is credit: guarantees, and now a loan of up to $15.7B. One lessee may also issue it up to $42B of convertible notes. That suggests warrants are what a challenger pays to displace an incumbent, while the incumbent lends. That reading, if right, cuts against a quick fall in cost per gigawatt: AMD is buying share with stock rather than with price.</p>
   </div>
 
   <div class="note">
@@ -1237,13 +1240,13 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 
   <div class="card tilt2">
     <h3 style="margin-bottom:14px">Net position</h3>
-    <div class="div-row"><span class="chip chip-googl">GOOGL</span><div class="div-track"><span class="div-zero" style="left:38.8%"></span><div class="div-bar b-googl" style="left:38.8%;width:61.2%;justify-content:flex-end">+$139.0B</div></div></div>
-    <div class="div-row"><span class="chip chip-spcx">SPCX</span><div class="div-track"><span class="div-zero" style="left:38.8%"></span><div class="div-bar b-spcx" style="left:38.8%;width:22.4%;justify-content:flex-end">+$51.0B</div></div></div>
-    <div class="div-row"><span class="chip chip-msft">MSFT</span><div class="div-track"><span class="div-zero" style="left:38.8%"></span><div class="div-bar b-msft" style="left:38.8%;width:12.8%;justify-content:flex-end">+$29.0B</div></div></div>
-    <div class="div-row"><span class="chip chip-meta">META</span><div class="div-track"><span class="div-zero" style="left:38.8%"></span><div class="div-bar b-meta" style="left:38.3%;width:.5%;min-width:4px;padding:0"></div><span style="position:absolute;left:41%;top:4px;font-size:13.5px;font-weight:700">&minus;$1.2B &middot; roughly flat</span></div></div>
-    <div class="div-row"><span class="chip chip-amzn">AMZN</span><div class="div-track"><span class="div-zero" style="left:38.8%"></span><div class="div-bar b-amzn" style="left:9.9%;width:28.9%">&minus;$65.7B</div></div></div>
-    <div class="div-row"><span class="chip chip-orcl">ORCL</span><div class="div-track"><span class="div-zero" style="left:38.8%"></span><div class="div-bar b-orcl" style="left:0;width:38.8%">&minus;$88.3B</div></div></div>
-    <p class="cap">Cash and marketable securities minus debt, at each company's latest quarter end (30 Sep 2026; 31 Aug 2026 for Oracle). Debt excludes leases. The vertical line is zero.</p>
+    <div class="div-row"><span class="chip chip-googl">GOOGL</span><div class="div-track"><span class="div-zero" style="left:41.87%"></span><div class="div-bar b-googl" style="left:41.87%;width:58.13%;justify-content:flex-end">+$139.0B</div></div></div>
+    <div class="div-row"><span class="chip chip-spcx">SPCX</span><div class="div-track"><span class="div-zero" style="left:41.87%"></span><div class="div-bar b-spcx" style="left:41.87%;width:21.33%;justify-content:flex-end">+$51.0B</div></div></div>
+    <div class="div-row"><span class="chip chip-msft">MSFT</span><div class="div-track"><span class="div-zero" style="left:41.87%"></span><div class="div-bar b-msft" style="left:41.87%;width:12.13%;justify-content:flex-end">+$29.0B</div></div></div>
+    <div class="div-row"><span class="chip chip-meta">META</span><div class="div-track"><span class="div-zero" style="left:41.87%"></span><div class="div-bar b-meta" style="left:41.37%;width:.5%;min-width:4px;padding:0"></div><span style="position:absolute;left:44%;top:4px;font-size:13.5px;font-weight:700">&minus;$1.2B &middot; roughly flat</span></div></div>
+    <div class="div-row"><span class="chip chip-amzn">AMZN</span><div class="div-track"><span class="div-zero" style="left:41.87%"></span><div class="div-bar b-amzn" style="left:14.39%;width:27.48%">&minus;$65.7B</div></div></div>
+    <div class="div-row"><span class="chip chip-orcl">ORCL</span><div class="div-track"><span class="div-zero" style="left:41.87%"></span><div class="div-bar b-orcl" style="left:0;width:41.87%">&minus;$100.1B</div></div></div>
+    <p class="cap">Cash and marketable securities minus debt, at each company's latest quarter end (30 Sep 2026; 30 Nov 2026 for Oracle). Debt excludes leases. The vertical line is zero.</p>
   </div>
 
   <div class="card">
@@ -1256,9 +1259,9 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr class="hi"><td><span class="chip chip-msft">MSFT</span></td><td data-m="MSFT.cash_usd_b">$64.5B</td><td data-m="MSFT.debt_usd_b">$35.5B</td><td data-m="MSFT.net_usd_b">+$29.0B</td><td>$25.0B notes (4 Nov)</td></tr>
         <tr><td><span class="chip chip-meta">META</span></td><td data-m="META.cash_usd_b">$82.4B</td><td data-m="META.debt_usd_b">$83.7B</td><td data-m="META.net_usd_b">&minus;$1.2B</td><td>$15.0B (5 Nov) &middot; &euro;9.0B (12 Nov)</td></tr>
         <tr><td><span class="chip chip-amzn">AMZN</span></td><td data-m="AMZN.cash_usd_b">$114.2B</td><td data-m="AMZN.debt_usd_b">$180.0B</td><td data-m="AMZN.net_usd_b">&minus;$65.7B</td><td>$13.0B convertibles (1&ndash;4 Dec)</td></tr>
-        <tr><td><span class="chip chip-orcl">ORCL</span></td><td data-m="ORCL.cash_usd_b">$37.1B</td><td data-m="ORCL.debt_usd_b">$125.3B</td><td data-m="ORCL.net_usd_b">&minus;$88.3B</td><td>$10B notes + $10B stock (4 Nov)</td></tr>
+        <tr><td><span class="chip chip-orcl">ORCL</span></td><td data-m="ORCL.cash_usd_b">$34.7B</td><td data-m="ORCL.debt_usd_b">$134.9B</td><td data-m="ORCL.net_usd_b">&minus;$100.1B</td><td>Up to $15.7B supplier loan, undrawn at 30 Nov</td></tr>
         <tr><td><span class="chip chip-spcx">SPCX</span></td><td data-m="SPCX.cash_usd_b">$89.9B</td><td data-m="SPCX.debt_usd_b">$38.8B</td><!-- see footnote --><td data-m="SPCX.net_usd_b">+$51.0B</td><td>$32.1B chip-backed SPV notes (20 Nov)</td></tr>
-        <tr><td><strong>Combined</strong></td><td><strong>$653.2B</strong></td><td><strong>$589.4B</strong></td><td><strong>+$63.8B</strong></td><td><strong>~$95B in dollar terms</strong></td></tr>
+        <tr><td><strong>Combined</strong></td><td><strong>$650.8B</strong></td><td><strong>$599.0B</strong></td><td><strong>+$51.8B</strong></td><td><strong>~$75B in dollar terms</strong></td></tr>
       </tbody>
     </table>
     </div>
@@ -1283,12 +1286,12 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
   <div class="card">
     <div class="bar-row bar-v2"><span class="chip chip-msft">MSFT</span><div class="bar-track" aria-hidden="true"><div class="bar b-msft" style="width:100.00%"></div></div><span class="bar-amount">$364.6B</span></div>
     <div class="bar-row bar-v2"><span class="chip chip-meta">META</span><div class="bar-track" aria-hidden="true"><div class="bar b-meta" style="width:97.60%"></div></div><span class="bar-amount">$355.7B</span></div>
-    <div class="bar-row bar-v2"><span class="chip chip-orcl">ORCL</span><div class="bar-track" aria-hidden="true"><div class="bar b-orcl" style="width:79.00%"></div></div><span class="bar-amount">$288B</span></div>
+    <div class="bar-row bar-v2"><span class="chip chip-orcl">ORCL</span><div class="bar-track" aria-hidden="true"><div class="bar b-orcl" style="width:72.13%"></div></div><span class="bar-amount">$263B</span></div>
     <div class="bar-row bar-v2"><span class="chip chip-amzn">AMZN</span><div class="bar-track" aria-hidden="true"><div class="bar b-amzn" style="width:37.60%"></div></div><span class="bar-amount">$137.2B</span></div>
     <div class="bar-row bar-v2"><span class="chip chip-googl">GOOGL</span><div class="bar-track" aria-hidden="true"><div class="bar b-googl" style="width:23.40%"></div></div><span class="bar-amount">$85.2B</span></div>
     <div class="bar-row bar-v2"><span class="chip chip-spcx">SPCX</span><div class="bar-track bar-missing" aria-hidden="true"></div><span class="bar-amount">not disclosed</span></div>
     <p class="cap" style="margin-bottom:10px">SpaceX's grey bar is not a zero. Its obligation is structured as a chip lease inside an SPV rather than a property lease book, so it does not appear in this measure at all &mdash; which is exactly why one metric cannot rank these six.</p>
-    <p class="cap">Microsoft and Meta at 30 Sep 2026; Oracle at 31 Aug 2026; Amazon and Alphabet at 30 Jun 2026, so the last two are a quarter stale and understated. Microsoft's figure rose from $329.1B at 30 June to $364.6B at 30 September &mdash; $35B of new signings in one quarter &mdash; which puts it ahead of Meta. Across the five, Moody's counts $770B of adjusted debt against $2.8T of commitments outside it.</p>
+    <p class="cap">Microsoft and Meta at 30 Sep 2026; Oracle at 30 Nov 2026; Amazon and Alphabet at 30 Jun 2026, so the last two are a quarter stale and understated. Microsoft's figure rose from $329.1B at 30 June to $364.6B at 30 September &mdash; $35B of new signings in one quarter &mdash; which puts it ahead of Meta. Across the five, Moody's counts $770B of adjusted debt against $2.8T of commitments outside it.</p>
   </div>
 
   <div class="note">
@@ -1520,6 +1523,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 </svg>
 </div>
       <p style="font-size:15px;margin-bottom:0">Nvidia's AI financing web &mdash; reported in the hundreds of billions, including weighing a financing guarantee for OpenAI &mdash; is the focal point. Whether this is ordinary strategic investment or demand that would not otherwise exist is the live argument, and the filings alone do not settle it.</p>
+      <p style="font-size:15px;margin:10px 0 0"><strong>The newest case is a loan, not an investment.</strong> Broadcom is reported to be lending Oracle up to $15.7B to buy chips that Broadcom makes and OpenAI would rent. <a href="#loan-card">What is filed and what is only reported</a>.</p>
     </div>
   </div>
 
@@ -1900,7 +1904,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <div class="tile"><span class="lbl">Price (14 Dec)</span><span class="num" style="color:var(--orcl)">$98.60</span><span class="foot">&minus;50% YTD</span></div>
       <div class="tile"><span class="lbl">OCI growth</span><span class="num">146%</span><span class="foot">to $10B in the quarter</span></div>
       <div class="tile"><span class="lbl">Backlog</span><span class="num">$638B</span><span class="foot">down from $664B</span></div>
-      <div class="tile"><span class="lbl">Net position</span><span class="num">&minus;$88.3B</span><span class="foot">deepest net debt</span></div>
+      <div class="tile"><span class="lbl">Net position</span><span class="num">&minus;$100.1B</span><span class="foot">deepest net debt, 30 Nov</span></div>
     </div>
 
     <div class="card">
@@ -1921,11 +1925,12 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <div class="lens">
         <h4>Risk</h4>
         <ul>
-          <li><strong>Free cash flow was &minus;$24.4B in a single quarter</strong>, against $37.1B of total cash. Management guides to about &minus;$5B for the second half.</li>
-          <li><strong>$88.3B of net debt</strong> &mdash; the weakest balance sheet of the five, carrying $125.3B of debt against capex of $90&ndash;95B this fiscal year.</li>
+          <li><strong>Free cash flow was &minus;$24.4B in a single quarter</strong>, against $34.7B of total cash at the end of it. Management guides to about &minus;$5B for the second half.</li>
+          <li><strong>$100.1B of net debt</strong> &mdash; the weakest balance sheet of the five, carrying $134.9B of debt against capex of $90&ndash;95B this fiscal year.</li>
           <li><strong>Backlog fell</strong> from $664B to $638B on export controls tied to Chinese customers &mdash; the first contraction, and a reminder the pipeline is not one-directional.</li>
           <li><strong>About half the backlog is OpenAI.</strong> One counterparty, itself lossmaking, underwrites roughly $300B of contracted revenue.</li>
           <li><strong>It raised equity as well as debt</strong> &mdash; $10B of stock alongside $10B of notes on 4 Nov. Selling shares at a depressed price is what a company does when bonds alone are not enough.</li>
+          <li><strong>A supplier has agreed to lend it up to $15.7B.</strong> The filing leaves the lender unnamed. The Information reported on 29 December that it is Broadcom, and that the money buys OpenAI's chips. Nothing had been drawn by 30 November. <a href="#loan-card">See both filings side by side</a>.</li>
         </ul>
         <div class="conf"><span class="conf-num">85%</span><div class="conf-track"><div class="conf-fill" style="width:85%"></div></div><span style="font-size:13.5px;color:var(--ink-soft)">confidence</span></div>
       </div>
@@ -1962,10 +1967,10 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <text x="350" y="222" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" font-weight="700" letter-spacing=".6" fill="#FFFFFF">ORCL &middot; tenant only</text>
       </svg>
       <p class="cap">Phase one construction loan $2.3B, phase two $7.1B, both JPMorgan-led. Blue Owl described its funds as anchoring roughly $15B of project value through phase two.</p>
-      <p style="margin-top:14px">The result sits in Oracle's <strong>$288B of leases not yet commenced</strong> &mdash; third largest of the five on a far smaller company.</p>
+      <p style="margin-top:14px">The result sits in Oracle's <strong>$263B of leases not yet commenced</strong> &mdash; third largest of the five on a far smaller company.</p>
       <div class="note" style="margin-bottom:0">
         <span class="hand">What this means for risk</span>
-        Oracle gets the worst trade of the five: the full obligation, none of the equity. Meta pays rent to a vehicle it owns 20% of and keeps a share of the asset's value. Amazon keeps 25%. Oracle pays rent to a vehicle owned entirely by other people &mdash; so if Abilene turns out to be worth more than the lease, the gain belongs to Blue Owl, Crusoe and Primary Digital. That asymmetry, stacked on $88.3B of net debt, is the plainest explanation for why Oracle's credit default swaps widened even as it beat earnings.
+        Oracle gets the worst trade of the five: the full obligation, none of the equity. Meta pays rent to a vehicle it owns 20% of and keeps a share of the asset's value. Amazon keeps 25%. Oracle pays rent to a vehicle owned entirely by other people &mdash; so if Abilene turns out to be worth more than the lease, the gain belongs to Blue Owl, Crusoe and Primary Digital. That asymmetry, stacked on $100.1B of net debt, is the plainest explanation for why Oracle's credit default swaps widened even as it beat earnings.
       </div>
     </div>
 
@@ -1983,6 +1988,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <li><strong>Bonds widened 178 bps at the median</strong> over three months, against 15 for the big four clouds. Its ten-year spread has been described as resembling high-yield paper.</li>
         <li><strong>Bank loans are showing it first.</strong> About $18B on Project Jupiter in New Mexico quoted at <strong>89&ndash;91 cents</strong>. Oracle-linked bank debt repriced from SOFR+2.5% to SOFR+3&ndash;4.5%. A $38B JPMorgan and MUFG package for two Vantage sites leased to Oracle took roughly eight months to syndicate.</li>
         <li><strong>The trigger was a customer, not a quarter.</strong> OpenAI's annualised revenue stalled near $50B in November, about 20% below its internal target. Oracle's OpenAI contract is roughly <strong>$300B, about 45% of backlog</strong>.</li>
+        <li><strong>The new supplier loan goes on the books.</strong> Oracle itself is the borrower, at a fixed 5.50%, so each draw adds to the $134.9B of debt. Oracle's CFO said using it is optional. My calculation: if all $15.7B were drawn on one day, the payments would be about $0.90B a quarter for five years.</li>
       </ul>
       <div class="note" style="margin-bottom:0">
         <span class="hand">Holding both thoughts at once</span>
@@ -2180,7 +2186,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
   </div>
   <div class="note">
     <span class="hand">And the cleanest way to see the whole board at once</span>
-    Alphabet holds <strong>$75.2B of SpaceX stock</strong>, under sale restrictions, inside the $265B cash pile that makes it the safest balance sheet here. Oracle's backlog rests largely on OpenAI. Microsoft owns a large stake in OpenAI and sells it cloud. SpaceX bought xAI. Nvidia sells to all of them and has weighed financing one of their customers. These are not six independent bets &mdash; they are six positions in one interconnected trade, and the diversification on this page is thinner than six tickers makes it look.
+    Alphabet holds <strong>$75.2B of SpaceX stock</strong>, under sale restrictions, inside the $265B cash pile that makes it the safest balance sheet here. Oracle's backlog rests largely on OpenAI. Microsoft owns a large stake in OpenAI and sells it cloud. SpaceX bought xAI. Nvidia sells to all of them and has weighed financing one of their customers. Broadcom is reported to be lending Oracle the money to buy chips for OpenAI. These are not six independent bets &mdash; they are six positions in one interconnected trade, and the diversification on this page is thinner than six tickers makes it look.
   </div>
 </section>
 
@@ -2202,7 +2208,8 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <li><strong>Soonest among the six: SpaceX.</strong> Anthropic's fixed periods end in January and March 2027. Either side can then give 90 days' notice.</li>
       <li><strong>Outside the six: Lambda.</strong> Its largest Anthropic agreement, about $34.9B, could already be ended by either side on 18 November 2026. No notice had been given.</li>
       <li><strong>Hardest to stop: Amazon, Google and Microsoft.</strong> Anthropic owes them at least $278.5B between them, whether it uses the capacity or not. That is my sum of three minimums in one filing, with end dates from 2033 to 2036.</li>
-      <li><strong>Not disclosed: OpenAI and Meta.</strong> The sources reviewed here give their contract sizes but not their exit terms.</li>
+      <li><strong>Partly disclosed: OpenAI.</strong> Its Cerebras contract is the one with exit terms on record. If a block of capacity is still short 90 days after its due date, either side can end that block. Cerebras was already behind at 30 September 2026. Exit terms for OpenAI's cloud contracts are not in the sources reviewed.</li>
+      <li><strong>Not disclosed: Meta.</strong> The sources give its contract sizes but not its exit terms.</li>
     </ul>
     <p class="cap" style="margin-bottom:0">Disclosure: this page is drafted with Claude, which Anthropic makes. Anthropic's figures come from its own prospectus, so check them there.</p>
   </div>
@@ -2241,14 +2248,14 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <h3>OpenAI</h3>
         <p><strong>The question:</strong> will paid use grow as fast as the capacity opening for it?</p>
         <p>Oracle said on 14 December 2026 that the Abilene campus is complete. The 4.5 GW expansion is a separate deal. Reporting from Oracle's call says two more sites start delivering in 2027 and two have no date.</p>
-        <p style="margin-bottom:0"><strong>What would change the case:</strong> revenue was reported near $50B a year in November, against about $750B of compute commitments through the end of the decade. A supplier that builds before OpenAI needs the space carries the cost of waiting.</p>
+        <p style="margin-bottom:0"><strong>What would change the case:</strong> revenue was reported near $50B a year in November, against about $750B of compute commitments through the end of the decade. A supplier that builds before OpenAI needs the space carries the cost of waiting. Oracle may take on more of that risk by <a href="#loan-card">borrowing to buy OpenAI's own chips</a>.</p>
       </div>
     </div>
     <ol class="dem-flow" aria-label="Money path for OpenAI">
       <li><b>ChatGPT users</b>Paid plans, business customers and developers</li>
       <li><span class="via">subscriptions and usage fees</span><b>OpenAI</b>About $50B a year, as reported in November 2026</li>
-      <li><span class="via">cloud fees, GPU rental</span><b>Suppliers</b>Microsoft, Amazon, Oracle, CoreWeave</li>
-      <li><span class="via">rent on the campus</span><b>What suppliers owe</b>Oracle rents Abilene from a joint venture on a 15-year lease</li>
+      <li><span class="via">cloud fees, GPU rental</span><b>Suppliers</b>Microsoft, Amazon, Oracle, CoreWeave, Cerebras, Broadcom</li>
+      <li><span class="via">rent and loan payments</span><b>What suppliers owe</b>Oracle rents Abilene on a 15-year lease and can borrow up to $15.7B from a chip supplier</li>
     </ol>
     <ul class="dem-lanes" data-lanes="openai"></ul>
   </div>
@@ -2283,7 +2290,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <thead><tr><th>Customer</th><th>Who pays in the end</th><th>Suppliers</th><th>What is owed</th><th>Earliest exit on record</th></tr></thead>
       <tbody>
         <tr data-c="anthropic"><td>Anthropic</td><td data-l="Who pays in the end">Claude subscribers and businesses paying by use</td><td data-l="Suppliers"><div class="chips"></div></td><td data-l="What is owed">$900.9B of committed spend, nearly all for compute. About half is expected by the end of 2030.</td><td data-l="Earliest exit on record"><strong>January 2027</strong> for the first SpaceX notice. Lambda's August agreement was already open to exit.</td></tr>
-        <tr data-c="openai"><td>OpenAI</td><td data-l="Who pays in the end">ChatGPT subscribers, businesses and developers</td><td data-l="Suppliers"><div class="chips"></div></td><td data-l="What is owed">About $750B through the end of the decade, as reported</td><td data-l="Earliest exit on record"><strong>Undisclosed</strong> in the sources reviewed</td></tr>
+        <tr data-c="openai"><td>OpenAI</td><td data-l="Who pays in the end">ChatGPT subscribers, businesses and developers</td><td data-l="Suppliers"><div class="chips"></div></td><td data-l="What is owed">About $750B through the end of the decade, as reported</td><td data-l="Earliest exit on record"><strong>Late Cerebras capacity:</strong> either side can end a block still short 90 days after its due date. Undisclosed for the cloud contracts.</td></tr>
         <tr data-c="meta"><td>Meta</td><td data-l="Who pays in the end">Advertisers</td><td data-l="Suppliers"><div class="chips"></div></td><td data-l="What is owed">$454.5B that cannot be canceled, covering cloud, servers, energy and more</td><td data-l="Earliest exit on record"><strong>Undisclosed.</strong> One contingent deal shrinks if the provider resells the capacity.</td></tr>
       </tbody>
     </table>
@@ -2300,7 +2307,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     <div class="dem-axis" aria-hidden="true"><span></span><div id="dem-years"></div></div>
     <div id="dem-rows"></div>
     <div class="dem-key" aria-hidden="true">
-      <span><i class="dem-bar"></i>Owed either way</span><span><i class="dem-bar loose"></i>Can end early, or paid as delivered</span><span><i class="dem-bar unk"></i>Exit terms undisclosed</span><span><i class="dem-bar rent"></i>SpaceX's own rent</span><span><i class="dem-mark"></i>Notice can start</span>
+      <span><i class="dem-bar"></i>Owed either way</span><span><i class="dem-bar loose"></i>Can end early, or paid as delivered</span><span><i class="dem-bar unk"></i>Exit terms undisclosed</span><span><i class="dem-bar rent"></i>A supplier's own rent or loan</span><span><i class="dem-mark"></i>Notice can start</span>
     </div>
     <p class="cap">Dates are to the month where a source gives one, and to the year where it does not. Contracts with no dates in the sources are listed in the tabs above and left off here.</p>
   </div>
@@ -2318,6 +2325,62 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
       <li class="next"><b class="when">January and March 2027</b><div class="cols"><span>The fixed periods end. Either side can give 90 days' notice, so the first exits fall around April and June 2027.</span><span class="open"><strong>Last checked 31 December 2026:</strong> no public notice found. Check again in January and March.</span></div></li>
     </ol>
     <p class="cap" style="margin-bottom:0">Anthropic's payment and SpaceX's revenue are the same dollars, seen from two sides. Count them once.</p>
+  </div>
+
+  <!-- worked example: the supplier loan -->
+  <div class="card" id="loan-card" style="margin-top:28px;scroll-margin-top:16px">
+    <h3>One loan, two filings: Oracle, Broadcom and OpenAI</h3>
+    <p style="margin:8px 0 12px">As reported, a chip maker is lending a cloud company the money to buy its chips, and an AI company would rent them. The loan itself is in two filings. The names come from a news report.</p>
+    <div class="illus-scroll" tabindex="0" role="region" aria-label="Who lends, who owns and who rents (scroll horizontally on small screens)">
+    <svg color="#172D49" style="color:#172D49" class="illus" viewBox="0 0 700 322" role="img" aria-label="Broadcom lends Oracle up to 15.7 billion dollars at 5.50 percent. Oracle buys racks and repays each draw over five years. As reported, Oracle could own the chips and rent them to OpenAI. Solid lines are in the filings. Dashed lines are reported.">
+      <defs><linearGradient id="wash12-peach" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF2D7"/><stop offset="1" stop-color="#F8CEAB"/></linearGradient><linearGradient id="wash12-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EDF9F8"/><stop offset="1" stop-color="#BCE3EF"/></linearGradient><linearGradient id="wash12-mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F5F9E2"/><stop offset="1" stop-color="#C7E5BB"/></linearGradient><linearGradient id="wash12-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF4B6"/><stop offset="1" stop-color="#F9D77A"/></linearGradient>
+      <marker id="loan-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 0 6Z" fill="currentColor"/></marker></defs>
+      <rect x="0" y="0" width="700" height="322" rx="16" fill="#FFF9E9" stroke="none"/>
+      <g font-family="var(--font-body)" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" text-anchor="middle">
+        <path d="M18 22 Q20 14 30 15 L214 13 Q226 14 226 25 L228 100 Q226 112 214 111 L30 113 Q18 112 18 101 Z" fill="url(#wash12-peach)" stroke="#172D49" stroke-width="2.8"/>
+        <text x="122" y="56" font-family="var(--font-hand)" font-size="31" font-weight="700">Broadcom</text>
+        <text x="122" y="84" font-size="18">sells the racks, lends</text>
+        <path d="M474 24 Q475 14 486 14 L670 16 Q682 16 682 27 L681 101 Q681 112 670 112 L486 110 Q474 111 475 100 Z" fill="url(#wash12-sky)" stroke="#172D49" stroke-width="2.8"/>
+        <text x="578" y="56" font-family="var(--font-hand)" font-size="31" font-weight="700">Oracle</text>
+        <text x="578" y="84" font-size="18">borrows, owns racks</text>
+        <path d="M474 226 Q475 217 486 216 L670 218 Q682 218 681 229 L682 292 Q681 303 670 303 L487 302 Q475 303 475 292 Z" fill="url(#wash12-mint)" stroke="#172D49" stroke-width="2.8" stroke-dasharray="8 6"/>
+        <text x="578" y="254" font-family="var(--font-hand)" font-size="31" font-weight="700">OpenAI</text>
+        <text x="578" y="281" font-size="18">rents the chips</text>
+        <path d="M234 46 C300 41 400 42 464 46" fill="none" stroke="currentColor" stroke-width="3.2" marker-end="url(#loan-arrow)"/>
+        <text x="350" y="34" font-size="18" font-weight="700">up to $15.7B at 5.50%</text>
+        <path d="M466 84 C400 89 300 88 238 84" fill="none" stroke="currentColor" stroke-width="3.2" marker-end="url(#loan-arrow)"/>
+        <text x="350" y="73" font-size="18">none drawn by 30 Nov</text>
+        <text x="350" y="112" font-size="18" font-weight="700">repaid over five years</text>
+        <path d="M520 118 C518 150 518 180 520 208" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#loan-arrow)"/>
+        <path d="M640 210 C642 180 642 150 640 122" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#loan-arrow)"/>
+        <text x="580" y="160" font-size="18">chips out</text><text x="580" y="183" font-size="18">rent back</text>
+        <path d="M20 158 Q21 149 31 149 L424 147 Q436 148 436 158 L437 290 Q436 302 425 301 L31 303 Q20 302 20 291 Z" fill="url(#wash12-gold)" stroke="#172D49" stroke-width="2.4"/>
+        <g text-anchor="start">
+          <path d="M40 184 H84" stroke="currentColor" stroke-width="3.2"/><text x="98" y="190" font-size="18"><tspan font-weight="700">In the filings:</tspan> the loan</text>
+          <path d="M40 222 H84" stroke="currentColor" stroke-width="3.2" stroke-dasharray="8 7"/><text x="98" y="228" font-size="18"><tspan font-weight="700">Reported:</tspan> the rental to OpenAI</text>
+          <text x="40" y="262" font-size="18">Also only reported: that the two</text><text x="40" y="285" font-size="18">filings describe the same loan.</text>
+        </g>
+      </g>
+    </svg></div>
+    <div class="scroll" style="margin-top:16px"><table class="dem-match">
+      <thead><tr><th>Term</th><th>Oracle's 10-Q, filed 15 December</th><th>Broadcom's 10-K, filed 16 December</th></tr></thead>
+      <tbody>
+        <tr><td>Size</td><td>Up to $15.7B</td><td>Up to $15.7B</td></tr>
+        <tr><td>Signed</td><td>In the September to November quarter</td><td>October 2026</td></tr>
+        <tr><td>Last day to draw</td><td>29 March 2029</td><td>29 March 2029</td></tr>
+        <tr><td>Each draw</td><td>Repaid over five years in 20 equal quarterly installments</td><td>Due in five years</td></tr>
+        <tr><td>Secured by</td><td>First claim on the financed equipment</td><td>First claim on the AI racks</td></tr>
+        <tr><td>Interest</td><td>5.50% fixed</td><td>Not found in the sections read</td></tr>
+        <tr><td>Drawn so far</td><td>Nothing at 30 November</td><td>Nothing at 1 November</td></tr>
+        <tr><td>Other side</td><td>&ldquo;A supplier&rdquo;</td><td>&ldquo;A customer&rdquo;</td></tr>
+      </tbody></table></div>
+    <ul style="margin-top:16px">
+      <li><strong>What the report adds.</strong> On 29 December The Information, citing two people, named Broadcom as the lender. It said the loan would buy Jalape&ntilde;o, the inference chip OpenAI designed with Broadcom. Oracle could own the chips and rent them to OpenAI, and the full purchase could be larger than the loan.</li>
+      <li><strong>What is still disputed.</strong> Semafor had named Nvidia as the lender on 15 December. No company has confirmed either name in the sources reviewed. The matching terms favor Broadcom, which is my reading.</li>
+      <li><strong>Who carries the risk.</strong> Only OpenAI is expected to use this chip. If OpenAI stopped paying, Oracle would still owe the loan, and its chips would be hard to rent to anyone else. That is closest to the &ldquo;None is replaced&rdquo; row in the <a href="#exit-test">exit test</a> below.</li>
+      <li><strong>What would settle it.</strong> Oracle's next 10-Q, due around March 2027, should show whether anything has been drawn.</li>
+    </ul>
+    <p class="cap" style="margin-bottom:0">Oracle's finance chief told analysts in December: &ldquo;Usage of any or all of this vendor financing is at our option.&rdquo; Sources: <a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm" target="_blank" rel="noopener">Oracle 10-Q</a>, <a href="https://investors.broadcom.com/static-files/eb060c5e-fb54-4e4f-b7eb-635123acbd29" target="_blank" rel="noopener">Broadcom 10-K</a>, <a href="https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026" target="_blank" rel="noopener">Quartz on the report</a>, <a href="https://stockanalysis.com/news/oracle-broadcom-loan-openai-jalapeno-chips/" target="_blank" rel="noopener">StockAnalysis on the conflict</a>, <a href="https://finance.yahoo.com/technology/ai/articles/oracle-broadcom-line-15-7-183237547.html" target="_blank" rel="noopener">Yahoo Finance on who uses the chip</a>.</p>
   </div>
 
   <!-- 4. exit test -->
@@ -2439,7 +2502,15 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
         <tr><td>Status of Oracle&rsquo;s other OpenAI sites</td><td>Reported</td><td>Dec 2026</td><td><a href="https://fourweekmba.com/ai-oracle-finished-1-of-5-openai-sites-2-still-have-no-date/" target="_blank" rel="noopener">FourWeekMBA, citing the call</a></td></tr>
         <tr><td>CoreWeave orders from OpenAI and Meta</td><td>Filing</td><td>31 Mar and 9 Apr 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm" target="_blank" rel="noopener">CoreWeave 10-Q</a> &middot; <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/ex991.htm" target="_blank" rel="noopener">Meta announcement</a></td></tr>
         <tr><td>Meta Q3 ad pricing, impressions, margin and commitments</td><td>Filing</td><td>30 Sep 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm" target="_blank" rel="noopener">Meta 10-Q</a></td></tr>
-        <tr class="hi"><td><strong>Customer exit test, $278.5B sum, yearly revenue pace and exit months</strong></td><td><strong>My calculation</strong></td><td>31 Dec 2026</td><td><a href="#exit-test">Method in the customer chapter</a></td></tr>
+        <tr><td>Oracle supplier loan of up to $15.7B; cash, debt and leases at 30 November</td><td>Filing</td><td>30 Nov 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm" target="_blank" rel="noopener">Oracle 10-Q</a></td></tr>
+        <tr><td>Broadcom customer loan of up to $15.7B; $43B and $29B guarantee caps; $42B of convertible notes</td><td>Filing</td><td>1 Nov 2026</td><td><a href="https://investors.broadcom.com/static-files/eb060c5e-fb54-4e4f-b7eb-635123acbd29" target="_blank" rel="noopener">Broadcom 10-K</a></td></tr>
+        <tr><td>Broadcom as Oracle&rsquo;s lender, for OpenAI&rsquo;s Jalape&ntilde;o chips</td><td>Reported</td><td>29 Dec 2026</td><td><a href="https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026" target="_blank" rel="noopener">The Information via Quartz</a> &middot; <a href="https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-jalapeno-chips-cerebras-is-the-real-loser" target="_blank" rel="noopener">TIKR</a></td></tr>
+        <tr><td>Nvidia named as the lender <em>&mdash; conflicts with the row above</em>; Oracle CFO remark</td><td>Reported</td><td>15 Dec 2026</td><td><a href="https://stockanalysis.com/news/oracle-broadcom-loan-openai-jalapeno-chips/" target="_blank" rel="noopener">Semafor via StockAnalysis</a></td></tr>
+        <tr><td>Only OpenAI expected to use the chip</td><td>Reported</td><td>Jan 2027</td><td><a href="https://finance.yahoo.com/technology/ai/articles/oracle-broadcom-line-15-7-183237547.html" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td>OpenAI&ndash;Broadcom 10 GW chip programme</td><td>Company statement</td><td>13 Oct 2025</td><td><a href="https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/" target="_blank" rel="noopener">OpenAI</a></td></tr>
+        <tr><td>OpenAI&ndash;Cerebras capacity, delays and exit terms</td><td>Filing</td><td>30 Sep 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm" target="_blank" rel="noopener">Cerebras 10-Q</a></td></tr>
+        <tr><td>OpenAI&ndash;Cerebras value, more than $20B</td><td>Reported</td><td>Dec 2026</td><td><a href="https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-jalapeno-chips-cerebras-is-the-real-loser" target="_blank" rel="noopener">TIKR</a></td></tr>
+        <tr class="hi"><td><strong>Customer exit test, $278.5B sum, yearly revenue pace, exit months and loan payments</strong></td><td><strong>My calculation</strong></td><td>1 Jan 2027</td><td><a href="#exit-test">Method in the customer chapter</a></td></tr>
         <tr><td>SPCX 2027 lockup dates</td><td>Reported</td><td>2026</td><td><a href="https://www.cmelitegroup.com/knowledge-hub/spacex-earnings-date/" target="_blank" rel="noopener">CM Elite</a></td></tr>
         <tr><td>SPCX CDS 296 bps, conflicting reading</td><td>Market data</td><td>25 Nov 2026</td><td><a href="https://meridian.news/p/4343201008959933634/" target="_blank" rel="noopener">Meridian</a></td></tr>
         <tr><td>Orbital satellite mass, launch and hardware cost, 2027 and 2029</td><td>Forecast</td><td>Jul 2026</td><td><a href="https://www.bitget.com/news/detail/12560605508956" target="_blank" rel="noopener">Deutsche Bank model, as reported</a></td></tr>
@@ -2461,7 +2532,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
     </div>
   </div>
 
-  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026; the customer chapter 31 December 2026 (v11.2). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
+  <p class="cap">Research snapshot: 20 December 2026; SpaceX levels and the orbital section 23 December 2026; the customer chapter 31 December 2026; Oracle and its supplier loan 1 January 2027 (v11.3). <a href="https://github.com/btaira/ai-capex-scoreboard/commits/main/" target="_blank" rel="noopener">Version history</a> is retained separately in GitHub.</p>
 
   <div class="note">
     <span class="hand">Known gaps, stated plainly</span>
@@ -2470,7 +2541,7 @@ svg[color="#172D49"]{color:#172D49;background:#FFF9E9;border-radius:12px}
 </section>
 
 <p class="src">
-<strong>Sources &amp; as-of dates.</strong> Cash, debt and net positions at each company's latest quarter end (30 Sep 2026; 31 Aug 2026 for Oracle), with November and December issuance noted separately. Meta commitments and venture exposure: Form 10-Q for the quarter ended 30 Sep 2026, filed 22 Oct 2026. Microsoft leases not commenced: Form 10-Q note 12 at 30 Sep 2026. Alphabet backstops: Reuters, November 2026. AWS&ndash;Blackstone: Blackstone Digital Infrastructure Trust announcement, November 2026, closing expected Q4. Abilene: Bloomberg via Yahoo Finance, with Blue Owl Q3 2025 call figures. Lease-book dates are not aligned &mdash; Amazon's and Alphabet's are a quarter older than the rest and therefore understated.<br><br>
+<strong>Sources &amp; as-of dates.</strong> Cash, debt and net positions at each company's latest quarter end (30 Sep 2026; 30 Nov 2026 for Oracle), with November and December issuance noted separately. Meta commitments and venture exposure: Form 10-Q for the quarter ended 30 Sep 2026, filed 22 Oct 2026. Microsoft leases not commenced: Form 10-Q note 12 at 30 Sep 2026. Alphabet backstops: Reuters, November 2026. AWS&ndash;Blackstone: Blackstone Digital Infrastructure Trust announcement, November 2026, closing expected Q4. Abilene: Bloomberg via Yahoo Finance, with Blue Owl Q3 2025 call figures. Lease-book dates are not aligned &mdash; Amazon's and Alphabet's are a quarter older than the rest and therefore understated.<br><br>
 <strong>Credit data.</strong> CDS tiers from JPMorgan data as relayed in press reporting, snapshot pre-dating late November 2026; Oracle's 399.7 bps and the SpaceX, Broadcom and Nvidia levels are 7 Dec 2026 closes. Bond spread widening is median change over three months to 1 Dec 2026 across 110 LSEG-tracked bonds maturing 2029&ndash;2033. Ratings: S&amp;P BBB&minus;/Stable, Moody's Baa2 negative, Fitch BBB, from the November 2026 $10B note issue. Depreciation figures and the $176B estimate are Michael Burry's own analysis, which CNBC reported it could not independently verify; company useful-life assumptions are from their filings. Bank and private-credit exposure estimates come from the Chicago Fed, a Columbia academic estimate, the BIS and an FT analysis &mdash; they use different definitions and <em>must not be added together</em>. CDS-implied default probabilities embed a risk premium and systematically overstate realised default rates; treat them as direction and speed, not forecasts.<br><br>
 <strong>SpaceX.</strong> Listed on Nasdaq as SPCX since 12 June 2026. Price $150.35 at the 22 Dec close; forward multiples use consensus earnings of $3.33 for 2027 and $6.20 for 2028; fundamentals and the 52-week range from a 4&ndash;5 Dec snapshot, so the market cap shown is approximate at the current price. IPO terms, trading history and the 8 Dec lockup are from reporting dated 9 Dec. SpaceX's cash and debt are both at 30 September, so its net position is on one date &mdash; but it predates the $32.1B of chip-backed notes priced on 20 November, which sit in an SPV outside this table. Free cash flow of &minus;$149B in 2027 is an analyst consensus, not company guidance. The $40B further raise was reported by the FT in October and has not been confirmed by SpaceX; Bloomberg reported the talks were early and might not complete. Saturn Funding Trust: priced 20 Nov 2026; tranche sizes, yields, spreads and ratings from Moody's (final 1 Dec) and KBRA (preliminary 16 Nov) as relayed in reporting; lease terms and the 24 Oct binding commitment from SpaceX's 8-K and FT and Bloomberg coverage. Equipment value $51.3B from Moody's and the 4 Dec 8-K; an earlier Bloomberg presentation put it at $47.3B. Reported package sizes differ by scope &mdash; $32.1B of notes, ~$40B of principal, $43B (FT), ~$44B (Apollo, including bank loans) &mdash; and are not alternative estimates of the same number. The chip-note versus SpaceX-note spread comparison is not like-for-like: different dates, and coupon against yield.<br><br>
 <strong>Gigawatts and the unit economics.</strong> Capacity targets for 2028 are Wells Fargo estimates (reported February 2026, on an end-2025 base); current figures for Alphabet, Amazon and Microsoft are derived by subtracting its stated additions from its targets, and cross-check against the 39 GW it reported for the three combined. Meta's and Oracle's current figures are my estimates from campus-level reporting, not disclosure; SpaceX's 1.7 GW is from its own Q3 filing. Build cost per GW: Epoch AI ~$38B, BCG ~$42B, OpenAI's CFO ~$50B (WSJ), Nvidia $50&ndash;60B with ~$35B of Nvidia content; Goldman separately assumes 1.2 PUE, $15M/MW shell and $2,500/kW power. Token output per GW and the 45% utilisation assumption are from SemiAnalysis InferenceX via Diffusion Capital; the ~$1.15 per million processed tokens is derived from Anthropic revenue against a generic token count and is rough. Revenue-per-GW layers: $12&ndash;13B contracted AI-cloud (SemiAnalysis, June 2026 scenario); $20&ndash;22B and $47&ndash;88B from Anthropic ARR divided by total and by inference-only fleet; $100B+ modelled GB300 API. Annual cost of ownership ~$8.5B/GW (Epoch). <strong>Payback figures are my arithmetic from those inputs, not anyone's published estimate</strong>, and assume capacity stays fully contracted throughout. The chain multiplies four uncertain numbers &mdash; utilisation alone moves token output threefold &mdash; so treat all of it as order-of-magnitude. Orbital capacity figures are from the 30 Jan 2026 FCC filing and Musk's public statements; the SemiAnalysis cost comparison is an independent estimate that disagrees with them sharply, and both are shown. The orbital section states its own inputs and method. Microsoft Q1 FY27 reported 28 Oct 2026. Alphabet Q3 2026. Amazon Q3 2026, price 14 Dec. Oracle fiscal Q2 reported 14 Dec 2026. Prices: Meta, Microsoft and Alphabet at the 11 Dec close; Amazon and Oracle at 14 Dec; SpaceX at 22 Dec. 2027 projections are JPMorgan and S&amp;P Global estimates and differ materially from each other &mdash; both are shown where they disagree.<br><br>
@@ -2481,10 +2552,10 @@ Brand colours are each company's published palette value, used as data encoding 
 
 <script id="board-data" type="application/json">
 {
- "version": "v11.2",
+ "version": "v11.3",
  "updated": "2026-12-20",
- "released": "2026-12-31",
- "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked. The SPCX record and the orbital block were refreshed on 2026-12-23; the customer_demand block was checked on 2026-12-31; everything else is as of the updated date.",
+ "released": "2027-01-01",
+ "note": "Figures as of each company's latest reported period; see the source table on the page for status and as-of dates. Derived rows are marked. The SPCX record and the orbital block were refreshed on 2026-12-23; the customer_demand block was checked on 2026-12-31 and extended on 2027-01-01; Oracle cash, debt and leases are at 2026-11-30; everything else is as of the updated date.",
  "assumptions": {
    "build_cost_per_gw_usd_b": {"epoch": 38, "bcg": 42, "openai_cfo": 50, "nvidia": [50,60], "working": 50},
    "cash_opex_per_gw_usd_b_yr": 0.9,
@@ -2524,8 +2595,9 @@ Brand colours are each company's published palette value, used as data encoding 
   {"ticker":"META","capex_2026_usd_b":[135,145],"fcf_latest_q_usd_b":-2.1,"cash_usd_b":82.4,"debt_usd_b":83.7,
    "net_usd_b":-1.2,"leases_not_commenced_usd_b":355.7,"cds_bps":160,"credit_tier":"stretched",
    "gw_now":5,"gw_2028":21,"gpu_life_yrs":5.5,"pe_trailing":28,"pe_forward":23.8,"price_usd":687.34},
-  {"ticker":"ORCL","capex_2026_usd_b":[90,95],"fcf_latest_q_usd_b":-24.4,"cash_usd_b":37.1,"debt_usd_b":125.3,
-   "net_usd_b":-88.3,"leases_not_commenced_usd_b":288,"cds_bps":399.7,"credit_tier":"credit-dependent",
+  {"ticker":"ORCL","capex_2026_usd_b":[90,95],"fcf_latest_q_usd_b":-24.4,"cash_usd_b":34.7,"debt_usd_b":134.9,
+   "net_usd_b":-100.1,"leases_not_commenced_usd_b":263,"balance_sheet_as_of":"2026-11-30",
+   "supplier_loan":{"max_usd_b":15.7,"rate_pct":5.5,"last_draw":"2029-03-29","drawn_usd_b":0,"drawn_as_of":"2026-11-30","lender_reported":"Broadcom"},"cds_bps":399.7,"credit_tier":"credit-dependent",
    "gw_now":2,"gw_2028":11,"gpu_life_yrs":null,"pe_trailing":null,"pe_forward":13,"price_usd":98.60,
    "rating_sp":"BBB-"},
   {"ticker":"SPCX","capex_2026_usd_b":[83,88],"fcf_latest_q_usd_b":-9.96,"cash_usd_b":89.9,"debt_usd_b":38.8,
@@ -2544,7 +2616,7 @@ Brand colours are each company's published palette value, used as data encoding 
  "amd_second_source_gw": {"basis":"maximum potential scope announced, not firm orders; initial 1 GW commitments with the remainder contingent",
    "openai":6,"meta":6,"anthropic":2,"microsoft":null,"total_potential_scope":14},
  "customer_demand": {
-   "last_checked": "2026-12-31",
+   "last_checked": "2027-01-01",
    "notice_found": "No public notice to end the Anthropic and SpaceX agreements was found on 2026-12-31. December delivery of the full capacity is not confirmed.",
    "rules": "One record per agreement or amendment. A superseded record stays for history and is never counted. Amounts have different bases and periods, so they are not added together or to the capex totals. A blank means undisclosed in the sources reviewed.",
    "customers": {"anthropic": {"name": "Anthropic", "revenue_q3_2026_usd_b": 17.0, "revenue_q3_annualised_usd_b": 68.0, "commitments_due_12m_from_2026_09_30_usd_b": 70.7, "committed_spend_total_usd_b": 900.9, "status": "Filing; annualised figure derived"}, "openai": {"name": "OpenAI", "revenue_annualised_nov_2026_usd_b": 50, "status": "Reported"}, "meta": {"name": "Meta", "ticker": "META", "revenue_q3_2026_usd_b": 64.601, "advertising_q3_2026_usd_b": 63.061, "income_from_operations_q3_2026_usd_b": 12.988, "ad_impressions_growth_pct": 10, "price_per_ad_growth_pct": 14, "noncancelable_commitments_usd_b": 454.52, "ai_contribution_usd_b": null, "status": "Filing"}},
@@ -2566,13 +2638,16 @@ Brand colours are each company's published palette value, used as data encoding 
      {"id": "openai-oracle-abilene", "buyer": "openai", "supplier": "Oracle", "ticker": "ORCL", "role": "cloud", "scope": "Abilene, Texas campus. Oracle calls it gigawatt-scale and complete", "low": null, "high": null, "basis": "undisclosed", "start": null, "end": null, "exit": null, "delivery": "Complete, announced 14 December 2026", "disclosed": "2026-12-14", "status": "Company statement", "source": "Oracle", "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion"},
      {"id": "openai-oracle-expansion", "buyer": "openai", "supplier": "Oracle", "ticker": "ORCL", "role": "cloud", "scope": "4.5 GW more US capacity, separate from Abilene. The contract value is reported, not announced", "low": 300, "high": 300, "basis": "reported", "start": "2025-07", "end": null, "exit": null, "delivery": "Reported in December 2026: two more sites start delivering in 2027 and two have no date", "disclosed": "2025-07-22", "status": "Company statement; value and delivery reported", "source": "OpenAI", "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/", "source2": "site status, reported", "url2": "https://fourweekmba.com/ai-oracle-finished-1-of-5-openai-sites-2-still-have-no-date/"},
      {"id": "openai-coreweave", "buyer": "openai", "supplier": "CoreWeave", "ticker": null, "role": "rental", "scope": "September 2025 order form only. Earlier OpenAI orders are not counted here", "low": null, "high": 6.5, "basis": "ceiling", "start": "2025-09", "end": "2031-05", "exit": null, "disclosed": "2026-03-31", "status": "Filing", "source": "CoreWeave 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000222/crwv-20260331.htm"},
+     {"id": "openai-cerebras", "buyer": "openai", "supplier": "Cerebras", "ticker": null, "role": "cloud", "scope": "750 MW of AI inference capacity, with an option for 1.25 GW more by the end of 2030. OpenAI also lent Cerebras about $1.0B in January 2026", "low": 20, "high": null, "basis": "reported minimum", "start": null, "end": null, "exit": "If a block is still short 90 days after its due date, either side can end that block. Cerebras expected under 5% of the capacity to reach that point in 2026.", "delivery": "Due in stages from 2026 to 2028, three or four years each. Behind schedule at 30 September 2026", "disclosed": "2026-09-30", "status": "Filing; value reported", "source": "Cerebras 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm", "source2": "value, reported", "url2": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-jalapeno-chips-cerebras-is-the-real-loser"},
+     {"id": "openai-broadcom", "buyer": "openai", "supplier": "Broadcom", "ticker": null, "role": "chips", "scope": "10 GW of accelerators designed by OpenAI. The first chip is called Jalapeño. Oracle may buy some of them and rent them to OpenAI", "low": null, "high": null, "basis": "undisclosed", "start": "2026-07", "end": "2029-12", "end_note": "Planned rollout, not a contract term. It was announced as the second half of 2026 to the end of 2029.", "end_label": "planned", "exit": null, "delivery": null, "disclosed": "2025-10-13", "status": "Company statement", "source": "OpenAI", "url": "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/"},
      {"id": "amazon-invests-openai", "buyer": "openai", "supplier": "Amazon", "ticker": "AMZN", "role": "investment", "scope": "$15B first. The other $35B follows if conditions are met", "low": null, "high": 50, "basis": "investment", "start": null, "end": null, "exit": null, "disclosed": "2026-02-27", "status": "Company statement", "source": "OpenAI", "url": "https://openai.com/index/amazon-partnership/"},
      {"id": "microsoft-owns-openai", "buyer": "openai", "supplier": "Microsoft", "ticker": "MSFT", "role": "investment", "scope": "Stake of about 27%, valued near $135B in October 2025", "low": null, "high": null, "basis": "stake", "start": null, "end": null, "exit": null, "disclosed": "2025-10-28", "status": "Company statement", "source": "OpenAI", "url": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/"},
      {"id": "meta-own", "buyer": "meta", "supplier": "Meta", "ticker": "META", "role": "internal", "scope": "Its own data centers. Third-quarter capex, including finance lease principal", "low": 34.91, "high": 34.91, "basis": "spent", "start": null, "end": null, "exit": "No outside supplier to leave. Signed leases are still owed.", "disclosed": "2026-09-30", "status": "Filing", "source": "Meta 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
      {"id": "meta-coreweave", "buyer": "meta", "supplier": "CoreWeave", "ticker": null, "role": "rental", "scope": "Dedicated capacity for AI inference. It extends an existing relationship", "low": 21, "high": 21, "basis": "approximate", "start": "2026-04", "end": "2032-12", "exit": null, "disclosed": "2026-04-09", "status": "Company statement", "source": "CoreWeave", "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/ex991.htm"},
      {"id": "meta-oracle", "buyer": "meta", "supplier": "Oracle", "ticker": "ORCL", "role": "cloud", "scope": "Signed in Oracle's September to November quarter, inside $42B of new contracts with Google, Meta and others", "low": null, "high": null, "basis": "undisclosed", "start": null, "end": null, "exit": null, "disclosed": "2026-12-14", "status": "Company statement", "source": "Oracle", "url": "https://www.oracle.com/sg/news/announcement/q2fy27-earnings-release-2026-12-14/"},
      {"id": "meta-contingent", "buyer": "meta", "supplier": "Unnamed cloud provider", "ticker": null, "role": "cloud", "scope": "Contingent purchases of cloud capacity over five years", "low": null, "high": 14.72, "basis": "ceiling", "start": null, "end": null, "exit": "Shrinks if the provider sells the capacity to someone else.", "disclosed": "2026-09-30", "status": "Filing", "source": "Meta 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"},
-     {"id": "spacex-lease", "buyer": "spacex", "supplier": "Apollo-managed lessor", "ticker": null, "obligation_of": "SPCX", "role": "equipment", "scope": "SpaceX's own rent on GPU equipment. No reviewed source ties these chips to Anthropic", "low": null, "high": 51.3, "basis": "ceiling", "start": "2027-01", "end": "2032-01", "end_note": "Placement assumes the first batch starts in January 2027. Each batch has its own schedule of about five years.", "exit": "SpaceX can leave early only by paying the balance plus a make-whole amount.", "delivery": "Arrives in batches", "disclosed": "2026-12-01", "status": "Filing; placement assumed", "source": "SpaceX 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"}
+     {"id": "spacex-lease", "buyer": "spacex", "supplier": "Apollo-managed lessor", "ticker": null, "obligation_of": "SPCX", "role": "equipment", "scope": "SpaceX's own rent on GPU equipment. No reviewed source ties these chips to Anthropic", "low": null, "high": 51.3, "basis": "ceiling", "start": "2027-01", "end": "2032-01", "end_note": "Placement assumes the first batch starts in January 2027. Each batch has its own schedule of about five years.", "exit": "SpaceX can leave early only by paying the balance plus a make-whole amount.", "delivery": "Arrives in batches", "disclosed": "2026-12-01", "status": "Filing; placement assumed", "source": "SpaceX 8-K", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm"},
+     {"id": "oracle-supplier-loan", "buyer": "oracle", "supplier": "Broadcom", "ticker": null, "obligation_of": "ORCL", "role": "loan", "scope": "Secured loan for racks at a fixed 5.50%. Broadcom is the lender according to The Information; neither filing names the other side", "low": null, "high": 15.7, "basis": "ceiling", "start": "2026-10", "end": "2034-03", "end_note": "The end assumes a last draw in March 2029, repaid over five years.", "exit": "Oracle can repay early without a penalty. Using the loan is optional.", "delivery": "Nothing drawn at 30 November 2026", "disclosed": "2026-12-15", "status": "Filing; lender reported", "source": "Oracle 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm", "source2": "lender, reported", "url2": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026"}
    ]
  },
  "data_quality": {
@@ -3108,8 +3183,8 @@ Brand colours are each company's published palette value, used as data encoding 
       return (a[2] ? +a[2] + ' ' : '') + (a[1] ? MON[a[1]-1] + ' ' : '') + a[0];
     };
     var ROLE = { cloud:'Cloud fees', rental:'GPU rental', equipment:'Equipment lease', facility:'Building leases',
-                 internal:'Own data centers', investment:'Investment' };
-    var NAME = { anthropic:'Anthropic', openai:'OpenAI', meta:'Meta', spacex:'SpaceX' };
+                 internal:'Own data centers', investment:'Investment', chips:'Custom chips', loan:'Supplier loan' };
+    var NAME = { anthropic:'Anthropic', openai:'OpenAI', meta:'Meta', spacex:'SpaceX', oracle:'Oracle' };
     var usd = function(v){ return '$' + (Number.isInteger(v) && v >= 20 ? v : v.toFixed(v * 10 % 1 ? 2 : 1)) + 'B'; };
     function amount(a){
       if (a.basis === 'minimum') return 'At least ' + usd(a.low) + (a.high ? ', up to ' + usd(a.high) : '');
@@ -3118,6 +3193,7 @@ Brand colours are each company's published palette value, used as data encoding 
       if (a.basis === 'investment') return a.low ? usd(a.low) + ' invested' : 'Up to ' + usd(a.high) + ' invested';
       if (a.basis === 'stake') return 'Owns a stake';
       if (a.basis === 'spent') return usd(a.low) + ' in the quarter';
+      if (a.basis === 'reported minimum') return 'More than ' + usd(a.low) + ', reported';
       if (a.basis === 'reported') return 'About ' + usd(a.low) + ', reported';
       if (a.basis === 'announced') return usd(a.low) + ', announced';
       if (a.low) return 'About ' + usd(a.low);
@@ -3174,7 +3250,7 @@ Brand colours are each company's published palette value, used as data encoding 
     // --- supplier picker: the same records, read from the other side
     var provs = [];
     live.forEach(function(a){
-      if (a.buyer === 'spacex' || /landlord|Unnamed/.test(a.supplier)) return;
+      if (a.obligation_of || /landlord|Unnamed/.test(a.supplier)) return;
       if (!provs.some(function(p){ return p.supplier === a.supplier; })) provs.push(a);
     });
     provs.sort(function(a, b){ return (a.ticker ? 0 : 1) - (b.ticker ? 0 : 1); });
@@ -3197,7 +3273,7 @@ Brand colours are each company's published palette value, used as data encoding 
       var who = []; mine.forEach(function(a){ if (who.indexOf(NAME[a.buyer]) < 0) who.push(NAME[a.buyer]); });
       var tk = mine[0].ticker, owes = D.agreements.filter(function(a){ return tk && a.obligation_of === tk; });
       var old = D.agreements.filter(function(a){ return a.superseded_by && a.supplier === s; });
-      picked.innerHTML = '<h4 style="margin:18px 0 4px">' + (both ? 'Meta: runs its own, and rents from others' : 'Who pays ' + esc(s) + ': ' + who.join(' and ')) + '</h4>'
+      picked.innerHTML = '<h4 style="margin:18px 0 4px">' + (both ? 'Meta: runs its own, and rents from others' : 'Who pays ' + esc(s) + ': ' + who.join(', ').replace(/, ([^,]*)$/, ' and $1')) + '</h4>'
         + '<ul class="dem-lanes">' + mine.concat(old).map(function(a){ return lane(a, !both); }).join('')
         + owes.map(function(a){ return lane(a, true); }).join('') + '</ul>'
         + (tk ? '<button type="button" class="dem-open" data-dive="' + tk.toLowerCase() + '">Open the ' + tk + ' deep dive</button>'
@@ -3219,19 +3295,20 @@ Brand colours are each company's published palette value, used as data encoding 
     document.getElementById('dem-years').innerHTML = [0,2,4,6,8,10].map(function(k){
       return '<span style="left:' + (k / YN * 100) + '%">' + (Y0 + k) + '</span>'; }).join('');
     var barHtml = function(cls, a, b){ return '<i class="dem-bar ' + cls + '" style="left:' + a.toFixed(2) + '%;width:' + Math.max(1, b - a).toFixed(2) + '%"></i>'; };
-    document.getElementById('dem-rows').innerHTML = ['anthropic','spacex','openai','meta'].map(function(c){
+    document.getElementById('dem-rows').innerHTML = ['anthropic','spacex','openai','oracle','meta'].map(function(c){
+      var owed = { spacex:'SpaceX owes its lessor', oracle:'Oracle can owe its lender' }[c];
       var rows = live.filter(function(a){ return a.buyer === c && a.start && a.end; });
       if (!rows.length) return '';
-      return (c === 'spacex' ? '' : '<h4 data-c="' + c + '">' + NAME[c] + '</h4>') + rows.map(function(a){
+      return (owed ? '' : '<h4 data-c="' + c + '">' + NAME[c] + '</h4>') + rows.map(function(a){
         var s = pos(a.start), e = pos(a.end, true), h;
-        if (c === 'spacex') h = barHtml('rent', s, pos(a.end));
+        if (owed) h = barHtml('rent', s, pos(a.end));
         else if (a.fixed_until === a.end) h = barHtml('', s, e);
         else if (a.fixed_until) h = barHtml('', s, pos(a.fixed_until, true)) + barHtml('loose', pos(a.fixed_until, true), e)
           + [a.fixed_until, a.second_fixed_until].filter(Boolean).map(function(d){ return '<i class="dem-mark" style="left:' + pos(d, true).toFixed(2) + '%"></i>'; }).join('');
         else h = barHtml(a.exit ? 'loose' : 'unk', s, e);
         return '<div class="dem-row" data-c="' + c + '" data-row="' + a.id + '"><span><strong>'
-          + (c === 'spacex' ? 'SpaceX owes its lessor' : esc(a.supplier)) + '</strong><small>' + amount(a) + '<br>' + when(a.start) + ' to ' + when(a.end)
-          + (a.end_note ? ' <em>(assumed)</em>' : '') + '</small></span><div class="dem-track">' + h + '</div></div>';
+          + (owed || esc(a.supplier)) + '</strong><small>' + amount(a) + '<br>' + when(a.start) + ' to ' + when(a.end)
+          + (a.end_note ? ' <em>(' + (a.end_label || 'assumed') + ')</em>' : '') + '</small></span><div class="dem-track">' + h + '</div></div>';
       }).join('');
     }).join('');
 
